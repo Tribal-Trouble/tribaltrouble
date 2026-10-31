@@ -3,6 +3,9 @@ package com.oddlabs.tt.trigger;
 import com.oddlabs.matchmaking.Game;
 import com.oddlabs.matchmaking.MatchmakingServerInterface;
 import com.oddlabs.tt.animation.Animated;
+import com.oddlabs.tt.gamemode.GameModeRegistry;
+import com.oddlabs.tt.gamemode.GameModeRules;
+import com.oddlabs.tt.gamemode.WinCondition;
 import com.oddlabs.tt.gui.GUIRoot;
 import com.oddlabs.tt.net.PeerHub;
 import com.oddlabs.tt.player.AdvancedAI;
@@ -15,6 +18,7 @@ import com.oddlabs.tt.viewer.WorldViewer;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Arrays;
+import java.util.OptionalInt;
 import java.util.ResourceBundle;
 
 public final class GameOverTrigger implements Animated {
@@ -41,7 +45,7 @@ public final class GameOverTrigger implements Animated {
     public void animate(float t) {
         Player[] players = viewer.getWorld().getPlayers();
         Player local_player = viewer.getLocalPlayer();
-        boolean enemy_alive = false;
+        GameModeRules rules = GameModeRegistry.get(viewer.getWorld().getGameMode());
 
         for (int i = 0; i < players.length; i++) {
             Player current = players[i];
@@ -52,18 +56,24 @@ public final class GameOverTrigger implements Animated {
                         return;
                     } else {
                         dead_tribes[i] = true;
-                        String defeat_message = i18n("defeat_message", current.getPlayerInfo().getName());
+                        String defeat_message = i18n(rules.getEliminationMessageKey(),
+                                current.getPlayerInfo().getName());
                         viewer.getPeerHub().receiveChat(PeerHub.SYSTEM_NAME, defeat_message, false);
                     }
-                } else if (local_player.isEnemy(current)) {
-                    enemy_alive = true;
                 }
             }
         }
-        if (!enemy_alive) {
-            tryUnlockAchievements(local_player, players);
-            doGameWon();
-            return;
+        for (WinCondition condition : rules.getWinConditions()) {
+            OptionalInt winner = condition.winningTeam(viewer.getWorld(), viewer.getPeerHub()::isAlive);
+            if (winner.isPresent()) {
+                if (winner.getAsInt() == local_player.getPlayerInfo().getTeam()) {
+                    tryUnlockAchievements(local_player, players);
+                    doGameWon();
+                } else {
+                    doGameOver(countTeams(players));
+                }
+                return;
+            }
         }
         if (countTeams(players) < 2) {
             stop();
