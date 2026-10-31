@@ -69,6 +69,13 @@ public abstract class AI implements Animated {
                 List<Ship> ships = Ship.newStartingShips(owner, grid_start_x, grid_start_y,
                         unit_info.numPeonsAndWarriors());
                 Ship ship = ships.get(0);
+                // The chief goes first: its seat on a ship needs the two seats beside it empty.
+                if (unit_info.hasChieftain()) {
+                    Unit chieftain = new Unit(owner, ship.getPositionX(), ship.getPositionY(), null,
+                            owner.getRace().getUnitTemplate(Race.UNIT_CHIEFTAIN));
+                    owner.setActiveChieftain(chieftain);
+                    Ship.board(ships, chieftain);
+                }
                 for (int i = 0; i < unit_info.numPeons(); i++) {
                     Unit unit = new Unit(owner, ship.getPositionX(), ship.getPositionY(), null,
                             owner.getRace().getUnitTemplate(

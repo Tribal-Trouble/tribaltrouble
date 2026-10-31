@@ -339,6 +339,26 @@ public final class WorldViewer implements Animated, AutoCloseable {
                 int y = UnitGrid.toGridCoordinate(starting_location[1]);
                 ships = Ship.newStartingShips(player, x, y, unit_info.numPeonsAndWarriors());
             }
+            // The chief goes first: its seat on a ship needs the two seats beside it empty.
+            if (unit_info.hasChieftain()) {
+                Unit chieftain;
+                if (player.getRace().getChieftainAI() instanceof VikingChieftainAI)
+                    chieftain = new Unit(player, starting_location[0], starting_location[1], null,
+                            player.getRace().getUnitTemplate(Race.UNIT_CHIEFTAIN), Utils.getBundleString(bundle,
+                                    "chieftain_name"), false);
+                else if (player.getRace().getChieftainAI() instanceof NativeChieftainAI)
+                    chieftain = new Unit(player, starting_location[0], starting_location[1], null,
+                            player.getRace().getUnitTemplate(Race.UNIT_CHIEFTAIN), Utils.getBundleString(bundle,
+                                    "native_chieftain_name"), false);
+                else
+                    throw new RuntimeException("Unknown chieftain AI");
+                chieftain.increaseMagicEnergy(0, 1000);
+                chieftain.increaseMagicEnergy(1, 1000);
+                player.setActiveChieftain(chieftain);
+                if (ships != null) {
+                    Ship.board(ships, chieftain);
+                }
+            }
             int i = 0;
             for (int j = 0; j < unit_info.numPeons(); j++, i++) {
                 Unit unit = new Unit(player, starting_location[2 * i], starting_location[2 * i + 1], null,
@@ -367,23 +387,6 @@ public final class WorldViewer implements Animated, AutoCloseable {
                 if (ships != null) {
                     Ship.board(ships, unit);
                 }
-            }
-            if (unit_info.hasChieftain()) {
-                Unit chieftain;
-                if (player.getRace().getChieftainAI() instanceof VikingChieftainAI)
-                    chieftain = new Unit(player, starting_location[2 * i], starting_location[2 * i + 1], null,
-                            player.getRace().getUnitTemplate(Race.UNIT_CHIEFTAIN), Utils.getBundleString(bundle,
-                                    "chieftain_name"), false);
-                else if (player.getRace().getChieftainAI() instanceof NativeChieftainAI)
-                    chieftain = new Unit(player, starting_location[2 * i], starting_location[2 * i + 1], null,
-                            player.getRace().getUnitTemplate(Race.UNIT_CHIEFTAIN), Utils.getBundleString(bundle,
-                                    "native_chieftain_name"), false);
-                else
-                    throw new RuntimeException("Unknown chieftain AI");
-                chieftain.increaseMagicEnergy(0, 1000);
-                chieftain.increaseMagicEnergy(1, 1000);
-                player.setActiveChieftain(chieftain);
-                i++;
             }
         }
     }
