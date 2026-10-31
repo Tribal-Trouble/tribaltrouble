@@ -11,6 +11,8 @@ import com.oddlabs.net.ConnectionInterface;
 import com.oddlabs.net.IllegalARMIEventException;
 import com.oddlabs.net.NetworkSelector;
 import com.oddlabs.tt.form.ProgressForm;
+import com.oddlabs.tt.gamemode.GameModeRegistry;
+import com.oddlabs.tt.gamemode.GameModeRules;
 import com.oddlabs.tt.global.Globals;
 import com.oddlabs.tt.gui.GUI;
 import com.oddlabs.tt.landscape.WorldParameters;
@@ -67,8 +69,10 @@ public final class Client implements ARMIEventBroker, GameClientInterface, Conne
         gameserver_interface = (GameServerInterface) ARMIEvent.createProxy(connection, GameServerInterface.class);
 
         this.unit_infos = new UnitInfo[MatchmakingServerInterface.MAX_PLAYERS];
+        GameModeRules rules = GameModeRegistry.get(world_params.getModeOptions().getMode());
         for (int i = 0; i < unit_infos.length; i++) {
-            unit_infos[i] = new UnitInfo(false, false, 0, false, world_params.getInitialUnitCount(), 0, 0, 0);
+            unit_infos[i] = rules.startingUnits(
+                    new UnitInfo(false, false, 0, false, world_params.getInitialUnitCount(), 0, 0, 0));
         }
     }
 
