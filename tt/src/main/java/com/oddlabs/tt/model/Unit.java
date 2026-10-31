@@ -84,6 +84,7 @@ public class Unit extends Selectable<UnitTemplate> implements Occupant, Movable 
 
     private @Nullable BalancedParametricEmitter stun_marker;
     private int hit_points;
+    private int max_hit_points;
     private @NonNull int animation = Animation.IDLING;
     private float anim_speed;
     private float anim_time;
@@ -127,7 +128,8 @@ public class Unit extends Selectable<UnitTemplate> implements Occupant, Movable 
         this.imaginary = imaginary;
         getAbilities().addAbilities(unit_template.getAbilities());
         register();
-        hit_points = unit_template.getMaxHitPoints();
+        max_hit_points = unit_template.getMaxHitPoints();
+        hit_points = max_hit_points;
         this.path_tracker = new PathTracker(getUnitGrid(), this);
         UnitSupplyContainerFactory factory = unit_template.getUnitSupplyContainerFactory();
         supply_container = factory != null ? (UnitSupplyContainer) factory.createContainer(this) : null;
@@ -289,9 +291,20 @@ public class Unit extends Selectable<UnitTemplate> implements Occupant, Movable 
         return hit_points;
     }
 
+    public final int getMaxHitPoints() {
+        return max_hit_points;
+    }
+
+    /** Replaces the template's maximum hit points for this unit and restores it to full. */
+    public final void setMaxHitPoints(int max_hit_points) {
+        assert !isDead();
+        this.max_hit_points = max_hit_points;
+        hit_points = max_hit_points;
+    }
+
     public final void heal(int amount) {
         assert !isDead();
-        hit_points = Math.min(hit_points + amount, getTemplate().getMaxHitPoints());
+        hit_points = Math.min(hit_points + amount, max_hit_points);
     }
 
     public final void drown() {
@@ -548,7 +561,7 @@ public class Unit extends Selectable<UnitTemplate> implements Occupant, Movable 
         if (mounted && !on_ship) {
             mounted_building.hit(damage, direction_x, direction_y, owner);
         } else if (!isDead()) {
-            hit_points = Math.clamp(hit_points - damage, 0, getTemplate().getMaxHitPoints());
+            hit_points = Math.clamp(hit_points - damage, 0, max_hit_points);
             if (hit_points == 0) {
                 owner.unitKilled();
                 if (mounted_building instanceof Ship ship) {

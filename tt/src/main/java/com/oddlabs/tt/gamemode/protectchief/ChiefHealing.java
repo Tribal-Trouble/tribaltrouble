@@ -39,7 +39,7 @@ final class ChiefHealing implements Animated {
             } else if (seconds_unhurt[i] < HEAL_DELAY_SECONDS) {
                 seconds_unhurt[i] = Math.min(seconds_unhurt[i] + t, HEAL_DELAY_SECONDS);
             } else {
-                heal_carry[i] += chieftain.getTemplate().getMaxHitPoints() * t / FULL_HEAL_SECONDS;
+                heal_carry[i] += chieftain.getMaxHitPoints() * t / FULL_HEAL_SECONDS;
                 int heal = (int) heal_carry[i];
                 if (heal > 0) {
                     chieftain.heal(heal);

@@ -8,6 +8,8 @@ import com.oddlabs.tt.gamemode.LastTeamStanding;
 import com.oddlabs.tt.gamemode.WinCondition;
 import com.oddlabs.tt.global.Globals;
 import com.oddlabs.tt.landscape.World;
+import com.oddlabs.tt.model.RacesResources;
+import com.oddlabs.tt.model.Unit;
 import com.oddlabs.tt.player.Player;
 import com.oddlabs.tt.player.UnitInfo;
 import com.oddlabs.tt.viewer.WorldViewer;
@@ -20,6 +22,8 @@ import java.util.List;
  * be rebuilt, so losing it is final whatever units or buildings remain.
  */
 public final class ProtectChiefModeRules implements GameModeRules {
+    // Both races get the Viking chieftain's hit points, so neither tribe is easier to knock out.
+    private static final int CHIEFTAIN_HIT_POINTS = RacesResources.VIKING_CHIEFTAIN_HIT_POINTS;
     private static final @NonNull List<@NonNull WinCondition> WIN_CONDITIONS = List.of(new LastTeamStanding());
 
     @Override
@@ -36,6 +40,10 @@ public final class ProtectChiefModeRules implements GameModeRules {
     public void onWorldStart(@NonNull World world) {
         for (Player player : world.getPlayers()) {
             player.enableChieftains(false);
+            Unit chieftain = player.getChieftain();
+            if (chieftain != null) {
+                chieftain.setMaxHitPoints(CHIEFTAIN_HIT_POINTS);
+            }
         }
         world.getAnimationManagerGameTime().registerAnimation(new ChiefHealing(world));
     }
