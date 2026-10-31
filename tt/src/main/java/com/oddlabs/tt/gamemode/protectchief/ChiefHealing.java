@@ -11,8 +11,8 @@ import org.jspecify.annotations.NonNull;
  * {@link #FULL_HEAL_SECONDS}, so both races recover at the same pace.
  */
 final class ChiefHealing implements Animated {
-    private static final float HEAL_DELAY_SECONDS = 30f;
-    private static final float FULL_HEAL_SECONDS = 450f;
+    private static final float HEAL_DELAY_SECONDS = 120f;
+    private static final float FULL_HEAL_SECONDS = 360f;
 
     private final Player @NonNull [] players;
     private final int @NonNull [] last_hit_points;
