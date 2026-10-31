@@ -1,7 +1,11 @@
 package com.oddlabs.tt.landscape;
 
 import com.oddlabs.matchmaking.Game;
+import com.oddlabs.matchmaking.GameModeOptions;
+import com.oddlabs.matchmaking.GameModeOptionsJson;
+import com.oddlabs.matchmaking.StandardOptions;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -17,6 +21,7 @@ public final class WorldParameters implements Serializable {
     private final int max_building_count;
     private final boolean ships;
     private final boolean night;
+    private final @Nullable String mode_options;
 
     public WorldParameters(int initial_game_speed, @NonNull String map_code, int initial_unit_count,
             int max_unit_count) {
@@ -38,6 +43,7 @@ public final class WorldParameters implements Serializable {
         this.max_building_count = b.max_building_count;
         this.ships = b.ships;
         this.night = b.night;
+        this.mode_options = GameModeOptionsJson.write(b.mode_options);
     }
 
     public static @NonNull Builder builder() {
@@ -76,6 +82,14 @@ public final class WorldParameters implements Serializable {
         return night;
     }
 
+    public @NonNull GameModeOptions getModeOptions() {
+        GameModeOptions options = GameModeOptionsJson.read(mode_options);
+        if (options == null) {
+            throw new IllegalStateException("Unknown game mode options: " + mode_options);
+        }
+        return options;
+    }
+
     public static final class Builder {
         private @NonNull String mapcode = "";
         private int initial_unit_count;
@@ -85,6 +99,7 @@ public final class WorldParameters implements Serializable {
         private int max_building_count = Game.DEFAULT_MAX_BUILDING_COUNT;
         private boolean ships;
         private boolean night;
+        private @NonNull GameModeOptions mode_options = StandardOptions.defaults();
 
         private Builder() {
         }
@@ -126,6 +141,11 @@ public final class WorldParameters implements Serializable {
 
         public @NonNull Builder night(boolean v) {
             this.night = v;
+            return this;
+        }
+
+        public @NonNull Builder modeOptions(@NonNull GameModeOptions v) {
+            this.mode_options = v;
             return this;
         }
 

@@ -1,6 +1,7 @@
 package com.oddlabs.tt.delegate;
 
 import com.oddlabs.matchmaking.Game;
+import com.oddlabs.matchmaking.GameModeOptions;
 import com.oddlabs.matchmaking.MatchmakingServerInterface;
 import com.oddlabs.net.NetworkSelector;
 import com.oddlabs.tt.camera.Camera;
@@ -304,6 +305,11 @@ public abstract class Menu extends CameraDelegate<Camera> {
     public final @NonNull GameNetwork joinGame(@NonNull NetworkSelector network, GUI gui, int host_id,
             @NonNull Game game, SelectGameMenu owner) {
         GUIRoot gui_root = getGUIRoot();
+        GameModeOptions mode_options = game.getModeOptions();
+        // A new mode bumps SIM_VERSION and SelectGameMenu refuses games on another one, so the mode is always known.
+        if (mode_options == null) {
+            throw new IllegalStateException("Joining a game with an unknown mode");
+        }
         // spotless:off
         WorldParameters world_params = WorldParameters.builder()
                 .initialGameSpeed(game.getGamespeed())
@@ -314,6 +320,7 @@ public abstract class Menu extends CameraDelegate<Camera> {
                 .maxBuildingCount(game.getMaxBuildingCount())
                 .ships(game.isShips())
                 .night(game.isNight())
+                .modeOptions(mode_options)
                 .build();
         // spotless:on
         Client client = new Client(null, network, gui, host_id, world_params,

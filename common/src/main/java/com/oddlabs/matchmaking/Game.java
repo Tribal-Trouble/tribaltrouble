@@ -1,6 +1,7 @@
 package com.oddlabs.matchmaking;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -48,6 +49,7 @@ public final class Game implements Serializable {
     private final int max_building_count;
     private final boolean ships;
     private final boolean night;
+    private final @Nullable String mode_options;
 
     private int database_id;
 
@@ -67,6 +69,7 @@ public final class Game implements Serializable {
         this.max_building_count = b.max_building_count;
         this.ships = b.ships;
         this.night = b.night;
+        this.mode_options = GameModeOptionsJson.write(b.mode_options);
         assert isValid() : game_name.length();
     }
 
@@ -142,6 +145,11 @@ public final class Game implements Serializable {
         return night;
     }
 
+    /** The mode options, Standard defaults when the host predates game modes, or null for a mode this build lacks. */
+    public @Nullable GameModeOptions getModeOptions() {
+        return GameModeOptionsJson.read(mode_options);
+    }
+
     public void setDatabaseID(int database_id) {
         this.database_id = database_id;
     }
@@ -166,6 +174,7 @@ public final class Game implements Serializable {
         private int max_building_count = DEFAULT_MAX_BUILDING_COUNT;
         private boolean ships;
         private boolean night;
+        private @NonNull GameModeOptions mode_options = StandardOptions.defaults();
 
         private Builder() {
         }
@@ -242,6 +251,11 @@ public final class Game implements Serializable {
 
         public @NonNull Builder night(boolean night) {
             this.night = night;
+            return this;
+        }
+
+        public @NonNull Builder modeOptions(@NonNull GameModeOptions mode_options) {
+            this.mode_options = mode_options;
             return this;
         }
 
