@@ -6,10 +6,13 @@ import com.oddlabs.tt.model.Unit;
 import com.oddlabs.tt.player.Player;
 import org.jspecify.annotations.NonNull;
 
-/** Heals each player's chieftain once it has gone {@link #HEAL_DELAY_SECONDS} without losing hit points. */
+/**
+ * Once a chieftain has gone {@link #HEAL_DELAY_SECONDS} without losing hit points, it heals from empty to full over
+ * {@link #FULL_HEAL_SECONDS}, so both races recover at the same pace.
+ */
 final class ChiefHealing implements Animated {
-    private static final float HEAL_DELAY_SECONDS = 15f;
-    private static final float HEAL_PER_SECOND = 1f;
+    private static final float HEAL_DELAY_SECONDS = 30f;
+    private static final float FULL_HEAL_SECONDS = 120f;
 
     private final Player @NonNull [] players;
     private final int @NonNull [] last_hit_points;
@@ -36,7 +39,7 @@ final class ChiefHealing implements Animated {
             } else if (seconds_unhurt[i] < HEAL_DELAY_SECONDS) {
                 seconds_unhurt[i] = Math.min(seconds_unhurt[i] + t, HEAL_DELAY_SECONDS);
             } else {
-                heal_carry[i] += HEAL_PER_SECOND * t;
+                heal_carry[i] += chieftain.getTemplate().getMaxHitPoints() * t / FULL_HEAL_SECONDS;
                 int heal = (int) heal_carry[i];
                 if (heal > 0) {
                     chieftain.heal(heal);
