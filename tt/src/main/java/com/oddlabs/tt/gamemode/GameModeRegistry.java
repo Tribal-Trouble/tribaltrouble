@@ -4,7 +4,9 @@ import com.oddlabs.matchmaking.GameMode;
 import com.oddlabs.tt.gamemode.standard.StandardModeRules;
 import org.jspecify.annotations.NonNull;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -32,5 +34,16 @@ public final class GameModeRegistry {
 
     public static boolean isRegistered(@NonNull GameMode mode) {
         return REGISTRY.containsKey(mode);
+    }
+
+    /** The modes the create-game dialog offers, in declaration order. */
+    public static @NonNull List<@NonNull GameMode> enabledModes() {
+        List<GameMode> modes = new ArrayList<>();
+        for (Map.Entry<GameMode, GameModeRules> entry : REGISTRY.entrySet()) {
+            if (entry.getValue().isEnabled()) {
+                modes.add(entry.getKey());
+            }
+        }
+        return modes;
     }
 }

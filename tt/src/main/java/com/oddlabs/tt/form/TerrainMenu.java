@@ -2,6 +2,7 @@ package com.oddlabs.tt.form;
 
 import com.oddlabs.matchmaking.Game;
 import com.oddlabs.matchmaking.GameMode;
+import com.oddlabs.matchmaking.GameModeOptions;
 import com.oddlabs.matchmaking.GameSession;
 import com.oddlabs.matchmaking.MatchmakingServerInterface;
 import com.oddlabs.matchmaking.Preset;
@@ -13,6 +14,7 @@ import com.oddlabs.registration.RegistrationKey;
 import com.oddlabs.registration.RegistrationKeyFormatException;
 import com.oddlabs.tt.delegate.Menu;
 import com.oddlabs.tt.event.LocalEventQueue;
+import com.oddlabs.tt.gamemode.GameModeRegistry;
 import com.oddlabs.tt.gamemode.PresetLibrary;
 import com.oddlabs.tt.global.Globals;
 import com.oddlabs.tt.global.Settings;
@@ -132,6 +134,7 @@ public final class TerrainMenu extends Group {
     private int seed;
     private AdvancedSettingsForm.@NonNull Values advanced_settings = AdvancedSettingsForm.Values.defaults();
     private @Nullable Preset current_preset;
+    private @NonNull GameModeOptions mode_options = StandardOptions.defaults();
     private boolean modified;
     private boolean apply_in_progress;
     private boolean initialized;
@@ -204,8 +207,7 @@ public final class TerrainMenu extends Group {
         cb_rated = new CheckBox(false, i18n("rated_game"), rated_tip);
         if (multiplayer) {
             standard.addChild(cb_rated);
-            cb_rated.setDisabled(Network.getMatchmakingClient().getProfile() == null
-                    || Network.getMatchmakingClient().getProfile().getWins() < GameSession.MIN_WINS_FOR_RANKING);
+            cb_rated.setDisabled(!profileCanRate());
         }
 
         // gamespeed
@@ -492,6 +494,20 @@ public final class TerrainMenu extends Group {
             advanced_settings = values;
             markModified();
         }
+    }
+
+    private static boolean profileCanRate() {
+        return Network.getMatchmakingClient().getProfile() != null
+                && Network.getMatchmakingClient().getProfile().getWins() >= GameSession.MIN_WINS_FOR_RANKING;
+    }
+
+    private void setModeOptions(@NonNull GameModeOptions options) {
+        mode_options = options;
+        boolean allows_rated = GameModeRegistry.get(options.getMode()).allowsRated();
+        if (!allows_rated) {
+            cb_rated.setMarked(false);
+        }
+        cb_rated.setDisabled(!allows_rated || !profileCanRate());
     }
 
     private void markModified() {
@@ -866,6 +882,7 @@ public final class TerrainMenu extends Group {
                     .maxBuildingCount(settings.maxBuildings())
                     .ships(ships)
                     .night(night)
+                    .modeOptions(snapshotModeOptions())
                     .build();
             // spotless:on
         } else {
@@ -909,6 +926,7 @@ public final class TerrainMenu extends Group {
                 .maxBuildingCount(settings.maxBuildings())
                 .ships(ships)
                 .night(night)
+                .modeOptions(snapshotModeOptions())
                 .build();
         // spotless:on
         GameNetwork game_network = Menu.startNewGame(network, gui_root,
@@ -1017,6 +1035,8 @@ public final class TerrainMenu extends Group {
     private final class PresetsHandler implements ModeAndPresetsHandler {
         @Override
         public void modeChosen(@NonNull GameMode mode) {
+            setModeOptions(GameModeRegistry.get(mode).defaultOptions());
+            markModified();
         }
 
         @Override
@@ -1115,8 +1135,11 @@ public final class TerrainMenu extends Group {
         }
     }
 
-    private @NonNull StandardOptions snapshotModeOptions() {
-        return StandardOptions.builder().rated(cb_rated.isMarked()).build();
+    private @NonNull GameModeOptions snapshotModeOptions() {
+        if (mode_options instanceof StandardOptions) {
+            return StandardOptions.builder().rated(cb_rated.isMarked()).build();
+        }
+        return mode_options;
     }
 
     private @NonNull WorldConfig snapshotWorldConfig() {
@@ -1189,6 +1212,7 @@ public final class TerrainMenu extends Group {
     private void applyPreset(@NonNull Preset preset) {
         applyWorldConfig(preset.getWorld());
         applyRoster(preset.getRoster());
+        setModeOptions(preset.getModeOptions());
         if (preset.getModeOptions() instanceof StandardOptions opts) {
             cb_rated.setMarked(opts.isRated());
         }

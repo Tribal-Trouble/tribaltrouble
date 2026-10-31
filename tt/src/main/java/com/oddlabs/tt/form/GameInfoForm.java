@@ -1,6 +1,7 @@
 package com.oddlabs.tt.form;
 
 import com.oddlabs.matchmaking.Game;
+import com.oddlabs.matchmaking.GameModeOptions;
 import com.oddlabs.tt.global.Globals;
 import com.oddlabs.tt.gui.FocusDirection;
 import com.oddlabs.tt.gui.Form;
@@ -45,6 +46,13 @@ public final class GameInfoForm extends Form {
         Label label_name_value = new Label(game.getName(), Skin.getSkin().getEditFont());
         types.addChild(label_name);
         values.addChild(label_name_value);
+
+        GameModeOptions mode_options = game.getModeOptions();
+        Label label_mode = new Label(i18n("mode"), Skin.getSkin().getEditFont());
+        Label label_mode_value = new Label(mode_options != null ? ModeAndPresetsPanel.modeTitle(
+                mode_options.getMode()) : i18n("mode_unknown"), Skin.getSkin().getEditFont());
+        types.addChild(label_mode);
+        values.addChild(label_mode_value);
 
         Label label_size = new Label(i18n("size"), Skin.getSkin().getEditFont());
         Label label_size_value = new Label(ServerMessageBundler.getSizeString(game.getSize()),
@@ -132,7 +140,8 @@ public final class GameInfoForm extends Form {
         values.addChild(label_version_value);
 
         label_name.place();
-        label_rated.place(label_name, BOTTOM_LEFT);
+        label_mode.place(label_name, BOTTOM_LEFT);
+        label_rated.place(label_mode, BOTTOM_LEFT);
         label_gamespeed.place(label_rated, BOTTOM_LEFT);
         label_terrain_type.place(label_gamespeed, BOTTOM_LEFT);
         label_time_of_day.place(label_terrain_type, BOTTOM_LEFT);
@@ -154,7 +163,8 @@ public final class GameInfoForm extends Form {
         addChild(types);
 
         label_name_value.place();
-        label_rated_value.place(label_name_value, BOTTOM_LEFT);
+        label_mode_value.place(label_name_value, BOTTOM_LEFT);
+        label_rated_value.place(label_mode_value, BOTTOM_LEFT);
         label_gamespeed_value.place(label_rated_value, BOTTOM_LEFT);
         label_terrain_type_value.place(label_gamespeed_value, BOTTOM_LEFT);
         label_time_of_day_value.place(label_terrain_type_value, BOTTOM_LEFT);

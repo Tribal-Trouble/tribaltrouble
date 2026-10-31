@@ -3,6 +3,7 @@ package com.oddlabs.tt.form;
 import com.oddlabs.matchmaking.GameMode;
 import com.oddlabs.matchmaking.Preset;
 import com.oddlabs.tt.font.Font;
+import com.oddlabs.tt.gamemode.GameModeRegistry;
 import com.oddlabs.tt.gamemode.PresetLibrary;
 import com.oddlabs.tt.gui.GUIObject;
 import com.oddlabs.tt.gui.GUIRoot;
@@ -31,7 +32,7 @@ import static com.oddlabs.tt.gui.Placement.BOTTOM_LEFT;
 import static com.oddlabs.tt.gui.Placement.RIGHT_MID;
 
 /**
- * Tab 1 of the MP create-game dialog. Renders the mode pulldown (Standard only at v1), a banner showing which preset
+ * Tab 1 of the MP create-game dialog. Renders the pulldown of enabled modes, a banner showing which preset
  * (if any) is currently applied and whether the form has drifted from it, the grid of user-saved preset cards, and the
  * {@code +Save current as preset} action card. {@link #refreshPresets} rebuilds the grid after the host saves or
  * deletes a preset; {@link #setPresetState} updates the banner.
@@ -49,6 +50,7 @@ public final class ModeAndPresetsPanel extends Panel {
     private final @NonNull PresetBanner banner;
     private @Nullable ScrollableGroup preset_grid;
     private @Nullable String selected_preset_id;
+    private @NonNull GameMode selected_mode = GameMode.STANDARD;
 
     public ModeAndPresetsPanel(@NonNull GUIRoot gui_root, @NonNull PresetLibrary library,
             @NonNull ModeAndPresetsHandler handler) {
@@ -59,11 +61,15 @@ public final class ModeAndPresetsPanel extends Panel {
         mode_row = new Group();
         Label mode_label = new Label(i18n("mode_label"), Skin.getSkin().getEditFont());
         PulldownMenu<GameMode> mode_menu = new PulldownMenu<>();
-        mode_menu.addItem(new PulldownItem<>(i18n("standard_title"), GameMode.STANDARD));
+        for (GameMode mode : GameModeRegistry.enabledModes()) {
+            mode_menu.addItem(new PulldownItem<>(modeTitle(mode), mode));
+        }
         PulldownButton<GameMode> mode_button = new PulldownButton<>(gui_root, mode_menu, 0, MODE_PULLDOWN_WIDTH);
         mode_menu.addItemChosenListener((menu, index) -> {
             GameMode mode = menu.getItem(index).getAttachment();
-            if (mode != null) {
+            if (mode != null && mode != selected_mode) {
+                selected_mode = mode;
+                rebuildGrid();
                 handler.modeChosen(mode);
             }
         });
@@ -104,7 +110,7 @@ public final class ModeAndPresetsPanel extends Panel {
         RadioButtonGroup preset_group = new RadioButtonGroup();
 
         List<GUIObject> cards = new ArrayList<>();
-        for (Preset preset : library.forMode(GameMode.STANDARD)) {
+        for (Preset preset : library.forMode(selected_mode)) {
             boolean marked = preset.getId().equals(selected_preset_id);
             cards.add(new PresetCard(preset, CARD_WIDTH, marked, preset_group, handler::presetChosen,
                     handler::presetDeleted));
@@ -147,6 +153,10 @@ public final class ModeAndPresetsPanel extends Panel {
     public void setPresetState(@Nullable Preset preset, boolean modified) {
         selected_preset_id = preset != null ? preset.getId() : null;
         banner.setState(preset, modified);
+    }
+
+    public static @NonNull String modeTitle(@NonNull GameMode mode) {
+        return i18n(GameModeRegistry.get(mode).getTitleKey());
     }
 
     private static @NonNull String i18n(@NonNull String key, @NonNull Object @NonNull... args) {
