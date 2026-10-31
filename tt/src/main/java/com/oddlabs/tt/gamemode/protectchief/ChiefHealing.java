@@ -12,7 +12,7 @@ import org.jspecify.annotations.NonNull;
  */
 final class ChiefHealing implements Animated {
     private static final float HEAL_DELAY_SECONDS = 30f;
-    private static final float FULL_HEAL_SECONDS = 120f;
+    private static final float FULL_HEAL_SECONDS = 450f;
 
     private final Player @NonNull [] players;
     private final int @NonNull [] last_hit_points;
