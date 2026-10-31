@@ -259,6 +259,7 @@ database is migrated by hand, so a merged migration is not a deployed migration.
 - [docs/development-workflow.md](docs/development-workflow.md): branch model, who merges where
 - [docs/releasing.md](docs/releasing.md): release cut, promotion, Steam and itch publishing
 - [docs/llm-play-testing.md](docs/llm-play-testing.md): driving the game from a script or an agent
+- [docs/game-modes.md](docs/game-modes.md): adding a game mode, its rules and win conditions
 - [docs/event-logs.md](docs/event-logs.md): per-run logs and `--eventload` replay. A crash report
   carries the run's event log, so a filed bug is reproduced by replaying it on the reported commit
 - [bugserver/deploy/README.md](bugserver/deploy/README.md): running the bug server locally and deploying it
