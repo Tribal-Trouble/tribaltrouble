@@ -37,6 +37,7 @@ public final class ProtectChiefModeRules implements GameModeRules {
         for (Player player : world.getPlayers()) {
             player.enableChieftains(false);
         }
+        world.getAnimationManagerGameTime().registerAnimation(new ChiefHealing(world));
     }
 
     @Override

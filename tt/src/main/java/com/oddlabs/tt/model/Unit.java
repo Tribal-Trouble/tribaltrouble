@@ -289,6 +289,11 @@ public class Unit extends Selectable<UnitTemplate> implements Occupant, Movable 
         return hit_points;
     }
 
+    public final void heal(int amount) {
+        assert !isDead();
+        hit_points = Math.min(hit_points + amount, getTemplate().getMaxHitPoints());
+    }
+
     public final void drown() {
         if (isDead()) {
             return;
