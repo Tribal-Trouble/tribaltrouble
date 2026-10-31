@@ -9,6 +9,7 @@ import com.oddlabs.router.SessionID;
 import com.oddlabs.tt.animation.AnimationManager;
 import com.oddlabs.tt.form.LoadCallback;
 import com.oddlabs.tt.gamemode.GameModeRegistry;
+import com.oddlabs.tt.gamemode.GameModeRules;
 import com.oddlabs.tt.global.Settings;
 import com.oddlabs.tt.gui.GUIRoot;
 import com.oddlabs.tt.landscape.WorldParameters;
@@ -73,7 +74,9 @@ final class WorldStarter implements LoadCallback {
         Vector4fc[] colors = color_list.toArray(new Vector4fc[0]);
         WorldViewer viewer = new WorldViewer(network, gui_root, world_params, ingame_info, generator, player_slots,
                 corrected_unit_infos, corrected_player_slot, new SessionID(session_id), colors);
-        GameModeRegistry.get(viewer.getWorld().getGameMode()).onGameStart(viewer);
+        GameModeRules rules = GameModeRegistry.get(viewer.getWorld().getGameMode());
+        rules.onWorldStart(viewer.getWorld());
+        rules.onViewerStart(viewer);
         if (initial_action != null)
             initial_action.run(viewer);
         Participant[] participants = getParticipants(viewer, player_slots);
