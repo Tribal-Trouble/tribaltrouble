@@ -17,6 +17,12 @@ class GameModeOptionsJsonTest {
     }
 
     @Test
+    void roundTripsProtectChiefOptions() {
+        String json = GameModeOptionsJson.write(ProtectChiefOptions.defaults());
+        assertInstanceOf(ProtectChiefOptions.class, GameModeOptionsJson.read(json));
+    }
+
+    @Test
     void missingOptionsReadAsStandard() {
         assertInstanceOf(StandardOptions.class, GameModeOptionsJson.read(null));
     }

@@ -1,6 +1,7 @@
 package com.oddlabs.tt.gamemode;
 
 import com.oddlabs.matchmaking.GameMode;
+import com.oddlabs.tt.gamemode.protectchief.ProtectChiefModeRules;
 import com.oddlabs.tt.gamemode.standard.StandardModeRules;
 import org.jspecify.annotations.NonNull;
 
@@ -19,6 +20,7 @@ public final class GameModeRegistry {
 
     static {
         REGISTRY.put(GameMode.STANDARD, new StandardModeRules());
+        REGISTRY.put(GameMode.PROTECT_CHIEF, new ProtectChiefModeRules());
     }
 
     private GameModeRegistry() {
