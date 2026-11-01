@@ -125,7 +125,7 @@ public final class TerrainMenu extends Group {
     private final @NonNull NetworkSelector network;
     private final @NonNull PresetLibrary preset_library = new PresetLibrary();
     private final @Nullable RosterPanel roster_panel;
-    private final @Nullable ModeAndPresetsPanel mode_and_presets;
+    private final @NonNull ModeAndPresetsPanel mode_and_presets;
     private final @NonNull ScrollablePulldownMenu<Void> pulldown_menu_slots;
     private static final int DEFAULT_PLAYER_COUNT = 6;
     private static final int DAY = 0;
@@ -180,10 +180,8 @@ public final class TerrainMenu extends Group {
         // headline
         Label label_headline = new Label(i18n(multiplayer ? "new_game" : "skirmish"), Skin.getSkin().getHeadlineFont());
         addChild(label_headline);
-        if (multiplayer) {
-            preset_library.load(Renderer.getLocalInput().getGameDir().resolve(Globals.getPresetsFileName()));
-        }
-        mode_and_presets = multiplayer ? new ModeAndPresetsPanel(gui_root, preset_library, new PresetsHandler()) : null;
+        preset_library.load(Renderer.getLocalInput().getGameDir().resolve(Globals.getPresetsFileName()));
+        mode_and_presets = new ModeAndPresetsPanel(gui_root, preset_library, new PresetsHandler());
         Panel standard = new Panel(i18n("standard_options"));
         Panel advanced = new Panel(i18n("advanced_options"));
         roster_panel = multiplayer ? new RosterPanel() : null;
@@ -444,7 +442,7 @@ public final class TerrainMenu extends Group {
         advanced.compileCanvas();
 
         PanelGroup panel_group = multiplayer ? new PanelGroup(1, mode_and_presets, standard, advanced,
-                roster_panel) : new PanelGroup(standard, advanced);
+                roster_panel) : new PanelGroup(1, mode_and_presets, standard, advanced);
         addChild(panel_group);
         var playersChangedListener = new PulldownUpdatePlayersChangedListener(standard);
         playersChangedListener.setCurrentGroup(group_race_team);
@@ -521,9 +519,7 @@ public final class TerrainMenu extends Group {
     }
 
     private void updateBanner() {
-        if (mode_and_presets != null) {
-            mode_and_presets.setPresetState(current_preset, modified);
-        }
+        mode_and_presets.setPresetState(current_preset, modified);
     }
 
     private void setMapcode() {
@@ -1061,9 +1057,7 @@ public final class TerrainMenu extends Group {
         }
 
         private void revertSelection() {
-            if (mode_and_presets != null) {
-                mode_and_presets.refreshPresets();
-            }
+            mode_and_presets.refreshPresets();
         }
 
         @Override
@@ -1080,9 +1074,7 @@ public final class TerrainMenu extends Group {
                 modified = false;
                 updateBanner();
             }
-            if (mode_and_presets != null) {
-                mode_and_presets.refreshPresets();
-            }
+            mode_and_presets.refreshPresets();
         }
 
         @Override
@@ -1115,9 +1107,7 @@ public final class TerrainMenu extends Group {
             current_preset = updated;
             modified = false;
             updateBanner();
-            if (mode_and_presets != null) {
-                mode_and_presets.refreshPresets();
-            }
+            mode_and_presets.refreshPresets();
         }
 
         private void saveNewPreset(@NonNull String name) {
@@ -1129,9 +1119,7 @@ public final class TerrainMenu extends Group {
             current_preset = preset;
             modified = false;
             updateBanner();
-            if (mode_and_presets != null) {
-                mode_and_presets.refreshPresets();
-            }
+            mode_and_presets.refreshPresets();
         }
     }
 

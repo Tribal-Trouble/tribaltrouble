@@ -12,6 +12,10 @@ section when a release is cut.
 
 ## [Unreleased]
 
+### Added
+
+- Skirmish now has the Mode & presets tab, so you can save a skirmish setup as a preset and load it again.
+
 ## [2.2.207] - 2026-10-31
 
 ### Added
