@@ -307,6 +307,19 @@
                 <texture name="pumpkins" emissive="pumpkins_emissive" light_color="#ff8a3b" light_strength="1.5" light_reach="16"/>
             </model>
         </sprite>
+        <sprite name="peon_xmas" skin="xmas" replaces="peon" base="peon" event="xmas">
+            <model path="vikings/peon/peon_xmas.xml" r="90" g="60" b="30">
+                <texture name="viking_peon_xmas" team="viking_peon_xmas_team"/>
+            </model>
+            <model path="vikings/peon/peon_low_poly_mesh.xml" r="90" g="60" b="30">
+                <texture name="viking_peon" team="viking_peon_team"/>
+            </model>
+        </sprite>
+        <sprite name="peon_xmas_hat" base="peon" slot="hat" event="xmas" default="true">
+            <model path="vikings/peon/xmas_hat.xml" r="90" g="60" b="30">
+                <texture name="xmas"/>
+            </model>
+        </sprite>
     </group>
     <group name="natives">
         <sprite name="chieftain">
@@ -605,6 +618,19 @@
         <sprite name="rally_point_pumpkin" base="rally_point" slot="prop" event="halloween">
             <model path="natives/misc/pumpkin.xml" r="90" g="60" b="30">
                 <texture name="pumpkins" emissive="pumpkins_emissive" light_color="#ff8a3b" light_strength="1.5" light_reach="16"/>
+            </model>
+        </sprite>
+        <sprite name="peon_xmas" skin="xmas" replaces="peon" base="peon" event="xmas">
+            <model path="natives/peon/peon_xmas.xml" r="90" g="60" b="30">
+                <texture name="native_peon_xmas" team="native_peon_xmas_team"/>
+            </model>
+            <model path="natives/peon/native_peon_low_poly_mesh.xml" r="90" g="60" b="30">
+                <texture name="native_peon" team="native_peon_team"/>
+            </model>
+        </sprite>
+        <sprite name="peon_xmas_hat" base="peon" slot="hat" event="xmas" default="true">
+            <model path="natives/peon/peon_xmas_hat.xml" r="90" g="60" b="30">
+                <texture name="xmas"/>
             </model>
         </sprite>
     </group>
