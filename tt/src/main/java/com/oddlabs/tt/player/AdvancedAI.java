@@ -1,5 +1,6 @@
 package com.oddlabs.tt.player;
 
+import com.oddlabs.tt.gamemode.AITactics;
 import com.oddlabs.tt.landscape.LandscapeTarget;
 import com.oddlabs.tt.model.Abilities;
 import com.oddlabs.tt.model.Action;
@@ -63,6 +64,7 @@ public final class AdvancedAI extends AI {
     private static final int FLEET_SIZE = 3;
 
     private final int difficulty;
+    private final @NonNull AITactics tactics;
 
     private final int[] NUM_WARRIORS = new int[]{3, 7, 10};
     private final int[] NUM_WARRIORS_INCREASE = new int[]{1, 3, 5};
@@ -80,8 +82,13 @@ public final class AdvancedAI extends AI {
     private DensityMap density_map;
 
     public AdvancedAI(@NonNull Player owner, UnitInfo unit_info, int difficulty) {
+        this(owner, unit_info, difficulty, AITactics.STANDARD);
+    }
+
+    public AdvancedAI(@NonNull Player owner, UnitInfo unit_info, int difficulty, @NonNull AITactics tactics) {
         super(owner, unit_info);
         this.difficulty = difficulty;
+        this.tactics = tactics;
         this.density_map = new DensityMap(owner.getWorld(), owner.getPlayerInfo().getTeam());
     }
 
@@ -115,8 +122,8 @@ public final class AdvancedAI extends AI {
         }
 
         reclassify();
-        nodeAttackWithWarriorsAndChieftain(NUM_WARRIORS[difficulty],
-                NUM_WARRIORS[difficulty] >= NUM_WARRIORS_FOR_CHIEFTAIN[difficulty]);
+        nodeAttackWithWarriorsAndChieftain(NUM_WARRIORS[difficulty], tactics.chieftainJoinsAttacks()
+                && NUM_WARRIORS[difficulty] >= NUM_WARRIORS_FOR_CHIEFTAIN[difficulty]);
         nodeAssignIdlePeons();
         if (getOwner().hasActiveChieftain()) {
             getOwner().getRace().getChieftainAI().decide(getOwner().getChieftain());

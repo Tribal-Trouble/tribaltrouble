@@ -14,6 +14,8 @@ import com.oddlabs.tt.delegate.GameStatsDelegate;
 import com.oddlabs.tt.delegate.InGameMainMenu;
 import com.oddlabs.tt.delegate.SelectionDelegate;
 import com.oddlabs.tt.event.LocalEventQueue;
+import com.oddlabs.tt.gamemode.GameModeRegistry;
+import com.oddlabs.tt.gamemode.GameModeRules;
 import com.oddlabs.tt.global.Globals;
 import com.oddlabs.tt.gui.ActionButtonPanel;
 import com.oddlabs.tt.gui.GUIRoot;
@@ -313,10 +315,14 @@ public final class WorldViewer implements Animated, AutoCloseable {
             @NonNull Player player, @NonNull UnitInfo unit_info, int initial_gamespeed) {
         if (slot.getType() == PlayerSlot.AI) {
             AI ai = null;
+            GameModeRules rules = GameModeRegistry.get(world.getGameMode());
             switch (slot.getAIDifficulty()) {
-                case PlayerSlot.AI_NORMAL -> ai = new AdvancedAI(player, unit_info, AdvancedAI.DIFFICULTY_NORMAL);
-                case PlayerSlot.AI_HARD -> ai = new AdvancedAI(player, unit_info, AdvancedAI.DIFFICULTY_HARD);
-                case PlayerSlot.AI_EASY -> ai = new AdvancedAI(player, unit_info, AdvancedAI.DIFFICULTY_EASY);
+                case PlayerSlot.AI_NORMAL -> ai = new AdvancedAI(player, unit_info, AdvancedAI.DIFFICULTY_NORMAL,
+                        rules.getAITactics(AdvancedAI.DIFFICULTY_NORMAL));
+                case PlayerSlot.AI_HARD -> ai = new AdvancedAI(player, unit_info, AdvancedAI.DIFFICULTY_HARD,
+                        rules.getAITactics(AdvancedAI.DIFFICULTY_HARD));
+                case PlayerSlot.AI_EASY -> ai = new AdvancedAI(player, unit_info, AdvancedAI.DIFFICULTY_EASY,
+                        rules.getAITactics(AdvancedAI.DIFFICULTY_EASY));
                 case PlayerSlot.AI_BATTLE_TUTORIAL -> ai = new PassiveAI(player, unit_info, true);
                 case PlayerSlot.AI_TOWER_TUTORIAL -> {
                 }
