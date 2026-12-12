@@ -62,6 +62,8 @@ public final class AdvancedAI extends AI {
     private static final float SHIP_MIN_HEALTH = 0.5f;
     private static final int SHIP_HOME_RANGE = 50;
     private static final int FLEET_SIZE = 3;
+    // Grid units from Quarters; covers where the starting chief spawns.
+    private static final int CHIEFTAIN_HOME_RADIUS = 20;
 
     private final int difficulty;
     private final @NonNull AITactics tactics;
@@ -125,6 +127,7 @@ public final class AdvancedAI extends AI {
         nodeAttackWithWarriorsAndChieftain(NUM_WARRIORS[difficulty], tactics.chieftainJoinsAttacks()
                 && NUM_WARRIORS[difficulty] >= NUM_WARRIORS_FOR_CHIEFTAIN[difficulty]);
         nodeAssignIdlePeons();
+        nodeReturnChieftainHome();
         if (getOwner().hasActiveChieftain()) {
             getOwner().getRace().getChieftainAI().decide(getOwner().getChieftain());
         }
@@ -315,6 +318,22 @@ public final class AdvancedAI extends AI {
             } else if (getQuarters() != null && !getQuarters()[0].isDead()) {
                 getOwner().setTarget(getIdlePeons(), getQuarters()[0], Action.DEFAULT, false);
             }
+        }
+    }
+
+    private void nodeReturnChieftainHome() {
+        Selectable<?>[] idle_chieftains = getIdleChieftains();
+        Selectable<?>[] quarters = getQuarters();
+        if (!tactics.guardsChieftain() || idle_chieftains == null || quarters == null)
+            return;
+        Selectable<?> chieftain = idle_chieftains[0];
+        Selectable<?> home = quarters[0];
+        if (chieftain.getIslandId() != home.getIslandId())
+            return;
+        int dx = chieftain.getGridX() - home.getGridX();
+        int dy = chieftain.getGridY() - home.getGridY();
+        if (dx * dx + dy * dy > CHIEFTAIN_HOME_RADIUS * CHIEFTAIN_HOME_RADIUS) {
+            getOwner().setLandscapeTarget(idle_chieftains, home.getGridX(), home.getGridY(), Action.MOVE, false);
         }
     }
 
