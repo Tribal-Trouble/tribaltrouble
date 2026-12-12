@@ -3,6 +3,7 @@ package com.oddlabs.tt.gamemode.standard;
 import com.oddlabs.matchmaking.GameModeOption;
 import com.oddlabs.matchmaking.GameModeOptions;
 import com.oddlabs.matchmaking.StandardOptions;
+import com.oddlabs.tt.gamemode.AITactics;
 import com.oddlabs.tt.gamemode.GameModeRules;
 import com.oddlabs.tt.gamemode.LastTeamStanding;
 import com.oddlabs.tt.gamemode.WinCondition;
@@ -75,5 +76,10 @@ public final class StandardModeRules implements GameModeRules {
     @Override
     public @NonNull String getEliminationMessageKey() {
         return "defeat_message";
+    }
+
+    @Override
+    public @NonNull AITactics getAITactics(int difficulty) {
+        return AITactics.STANDARD;
     }
 }

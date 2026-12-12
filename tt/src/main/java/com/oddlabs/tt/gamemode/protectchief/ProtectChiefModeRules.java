@@ -3,6 +3,7 @@ package com.oddlabs.tt.gamemode.protectchief;
 import com.oddlabs.matchmaking.GameModeOption;
 import com.oddlabs.matchmaking.GameModeOptions;
 import com.oddlabs.matchmaking.ProtectChiefOptions;
+import com.oddlabs.tt.gamemode.AITactics;
 import com.oddlabs.tt.gamemode.GameModeRules;
 import com.oddlabs.tt.gamemode.LastTeamStanding;
 import com.oddlabs.tt.gamemode.WinCondition;
@@ -10,6 +11,7 @@ import com.oddlabs.tt.global.Globals;
 import com.oddlabs.tt.landscape.World;
 import com.oddlabs.tt.model.RacesResources;
 import com.oddlabs.tt.model.Unit;
+import com.oddlabs.tt.player.AdvancedAI;
 import com.oddlabs.tt.player.Player;
 import com.oddlabs.tt.player.UnitInfo;
 import com.oddlabs.tt.viewer.WorldViewer;
@@ -25,6 +27,10 @@ public final class ProtectChiefModeRules implements GameModeRules {
     // Both races get the Viking chieftain's hit points, so neither tribe is easier to knock out.
     private static final int CHIEFTAIN_HIT_POINTS = RacesResources.VIKING_CHIEFTAIN_HIT_POINTS;
     private static final @NonNull List<@NonNull WinCondition> WIN_CONDITIONS = List.of(new LastTeamStanding());
+    // The chieftain stays home at every difficulty; harder AIs rescue it sooner and hunt nearby enemy chieftains.
+    private static final @NonNull AITactics EASY_TACTICS = new AITactics(false, true, 0, 0);
+    private static final @NonNull AITactics NORMAL_TACTICS = new AITactics(false, true, 50, 15);
+    private static final @NonNull AITactics HARD_TACTICS = new AITactics(false, true, 75, 30);
 
     @Override
     public @NonNull List<@NonNull GameModeOption> getOptions() {
@@ -87,5 +93,15 @@ public final class ProtectChiefModeRules implements GameModeRules {
     @Override
     public @NonNull String getEliminationMessageKey() {
         return "chief_fallen";
+    }
+
+    @Override
+    public @NonNull AITactics getAITactics(int difficulty) {
+        return switch (difficulty) {
+            case AdvancedAI.DIFFICULTY_EASY -> EASY_TACTICS;
+            case AdvancedAI.DIFFICULTY_NORMAL -> NORMAL_TACTICS;
+            case AdvancedAI.DIFFICULTY_HARD -> HARD_TACTICS;
+            default -> throw new IllegalArgumentException("unexpected difficulty: " + difficulty);
+        };
     }
 }

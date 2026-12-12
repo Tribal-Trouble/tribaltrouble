@@ -28,6 +28,7 @@ Keep `isEnabled()` false until the mode is ready to be seen.
 | `isPlayerAlive` | Simulation | Whether a player is still in the game |
 | `getWinConditions` | Simulation | Checked in order; the first to name a winning team ends the game |
 | `getEliminationMessageKey` | Screen | Chat line when a player is out |
+| `getAITactics` | Simulation | How computer players adapt to the mode, per difficulty; `AITactics.STANDARD` plays the original AI |
 | `onViewerStart` | Screen | HUD and other presentation; never touches game state |
 
 Rules classes are stateless. State that lasts the whole game, like a wave counter or a

@@ -59,4 +59,8 @@ public interface GameModeRules {
     /** Key in {@code GameOverTrigger.properties} announcing that player {0} is out. */
     @NonNull
     String getEliminationMessageKey();
+
+    /** How computer players adapt to this mode at one of the {@code AdvancedAI} difficulties. Simulation data. */
+    @NonNull
+    AITactics getAITactics(int difficulty);
 }
