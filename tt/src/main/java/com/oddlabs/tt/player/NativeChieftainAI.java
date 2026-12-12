@@ -13,12 +13,12 @@ public final class NativeChieftainAI extends ChieftainAI {
     private static final int NUM_UNITS_FOR_POISON = 5;
 
     @Override
-    public void decide(@NonNull Unit chieftain) {
-        nodeLightningCloud(chieftain);
-        nodePoisonFog(chieftain);
+    public void decide(@NonNull Unit chieftain, int panic_hit_points) {
+        nodeLightningCloud(chieftain, panic_hit_points);
+        nodePoisonFog(chieftain, panic_hit_points);
     }
 
-    private void nodeLightningCloud(@NonNull Unit chieftain) {
+    private void nodeLightningCloud(@NonNull Unit chieftain, int panic_hit_points) {
         if (chieftain.getMagicProgress(RacesResources.INDEX_MAGIC_LIGHTNING) < 1)
             return;
 
@@ -27,12 +27,12 @@ public final class NativeChieftainAI extends ChieftainAI {
         int num_enemy_units_close = getNumEnemyUnitsClose(chieftain, hit_radius);
         if (num_enemy_units_close >= NUM_UNITS_FOR_LIGHTNING
                 || (num_enemy_units < NUM_UNITS_FOR_LIGHTNING && num_enemy_units_close > 1)
-                || (chieftain.getHitPoints() <= 2 && num_enemy_units_close > 1)) {
+                || (chieftain.getHitPoints() <= panic_hit_points && num_enemy_units_close > 1)) {
             chieftain.doMagic(RacesResources.INDEX_MAGIC_LIGHTNING, false);
         }
     }
 
-    private void nodePoisonFog(@NonNull Unit chieftain) {
+    private void nodePoisonFog(@NonNull Unit chieftain, int panic_hit_points) {
         if (chieftain.getMagicProgress(RacesResources.INDEX_MAGIC_POISON) < 1)
             return;
 
@@ -44,7 +44,7 @@ public final class NativeChieftainAI extends ChieftainAI {
         if (2 * num_friendly_units_close < num_enemy_units_close
                 && (num_enemy_units_close >= NUM_UNITS_FOR_POISON
                         || (num_enemy_units < NUM_UNITS_FOR_POISON && num_enemy_units_close > 1)
-                        || (chieftain.getHitPoints() <= 2 && num_enemy_units_close > 1))) {
+                        || (chieftain.getHitPoints() <= panic_hit_points && num_enemy_units_close > 1))) {
             chieftain.doMagic(RacesResources.INDEX_MAGIC_POISON, false);
         }
     }

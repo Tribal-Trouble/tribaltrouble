@@ -128,8 +128,11 @@ public final class AdvancedAI extends AI {
                 && NUM_WARRIORS[difficulty] >= NUM_WARRIORS_FOR_CHIEFTAIN[difficulty]);
         nodeAssignIdlePeons();
         nodeReturnChieftainHome();
-        if (getOwner().hasActiveChieftain()) {
-            getOwner().getRace().getChieftainAI().decide(getOwner().getChieftain());
+        Unit chieftain = getOwner().getChieftain();
+        if (chieftain != null) {
+            int rescue_hit_points = chieftain.getMaxHitPoints() * tactics.chieftainRescuePercent() / 100;
+            getOwner().getRace().getChieftainAI().decide(chieftain,
+                    Math.max(ChieftainAI.PANIC_HIT_POINTS, rescue_hit_points));
         }
     }
 

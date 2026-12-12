@@ -13,12 +13,12 @@ public final class VikingChieftainAI extends ChieftainAI {
     private static final int NUM_UNITS_FOR_BLAST = 7;
 
     @Override
-    public void decide(@NonNull Unit chieftain) {
-        nodeBlast(chieftain);
-        nodeStun(chieftain);
+    public void decide(@NonNull Unit chieftain, int panic_hit_points) {
+        nodeBlast(chieftain, panic_hit_points);
+        nodeStun(chieftain, panic_hit_points);
     }
 
-    private void nodeStun(@NonNull Unit chieftain) {
+    private void nodeStun(@NonNull Unit chieftain, int panic_hit_points) {
         if (chieftain.getMagicProgress(RacesResources.INDEX_MAGIC_STUN) < 1)
             return;
 
@@ -27,12 +27,12 @@ public final class VikingChieftainAI extends ChieftainAI {
         int num_enemy_units_close = getNumEnemyUnitsClose(chieftain, hit_radius, Unit.class);
         if (num_enemy_units_close >= NUM_UNITS_FOR_STUN
                 || (num_enemy_units < NUM_UNITS_FOR_STUN && num_enemy_units_close > 1)
-                || (chieftain.getHitPoints() <= 2 && num_enemy_units_close > 1)) {
+                || (chieftain.getHitPoints() <= panic_hit_points && num_enemy_units_close > 1)) {
             chieftain.doMagic(RacesResources.INDEX_MAGIC_STUN, false);
         }
     }
 
-    private void nodeBlast(@NonNull Unit chieftain) {
+    private void nodeBlast(@NonNull Unit chieftain, int panic_hit_points) {
         if (chieftain.getMagicProgress(RacesResources.INDEX_MAGIC_BLAST) < 1)
             return;
 
@@ -44,7 +44,7 @@ public final class VikingChieftainAI extends ChieftainAI {
         if (2 * num_friendly_units_close < num_enemy_units_close
                 && (num_enemy_units_close >= NUM_UNITS_FOR_BLAST
                         || (num_enemy_units < NUM_UNITS_FOR_BLAST && num_enemy_units_close > 1)
-                        || (chieftain.getHitPoints() <= 2 && num_enemy_units_close > 1))) {
+                        || (chieftain.getHitPoints() <= panic_hit_points && num_enemy_units_close > 1))) {
             chieftain.doMagic(RacesResources.INDEX_MAGIC_BLAST, false);
         }
     }

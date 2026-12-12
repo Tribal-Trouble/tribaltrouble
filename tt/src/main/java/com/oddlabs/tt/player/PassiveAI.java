@@ -34,7 +34,7 @@ public final class PassiveAI extends AI {
                 }
             }
             if (getOwner().hasActiveChieftain()) {
-                getOwner().getRace().getChieftainAI().decide(getOwner().getChieftain());
+                getOwner().getRace().getChieftainAI().decide(getOwner().getChieftain(), ChieftainAI.PANIC_HIT_POINTS);
             }
         }
     }
