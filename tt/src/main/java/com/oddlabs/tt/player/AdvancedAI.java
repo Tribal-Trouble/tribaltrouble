@@ -362,7 +362,13 @@ public final class AdvancedAI extends AI {
             System.arraycopy(getIdleWarriors(), 0, warriors, 0, num_warriors);
             Target target = findTarget(warriors[0].getGridX(), warriors[0].getGridY());
             if (target != null) {
-                getOwner().setLandscapeTarget(warriors, target.getGridX(), target.getGridY(), Action.ATTACK, true);
+                Unit enemy_chieftain = findEnemyChieftainNear(target);
+                if (enemy_chieftain != null) {
+                    getOwner().setTarget(warriors, enemy_chieftain, Action.ATTACK, true);
+                } else {
+                    getOwner().setLandscapeTarget(warriors, target.getGridX(), target.getGridY(), Action.ATTACK,
+                            true);
+                }
                 if (NUM_WARRIORS[difficulty] < NUM_WARRIORS_MAX[difficulty])
                     NUM_WARRIORS[difficulty] += NUM_WARRIORS_INCREASE[difficulty];
             }
@@ -375,6 +381,22 @@ public final class AdvancedAI extends AI {
             if (use_chieftain)
                 nodeTrainChieftain();
         }
+    }
+
+    private @Nullable Unit findEnemyChieftainNear(@NonNull Target target) {
+        int radius = tactics.enemyChieftainRadius();
+        if (radius == AITactics.NO_CHIEFTAIN_HUNT)
+            return null;
+        for (Player player : getOwner().getWorld().getPlayers()) {
+            Unit chieftain = player.getChieftain();
+            if (chieftain == null || !chieftain.isEnabled() || !getOwner().isEnemy(player))
+                continue;
+            int dx = chieftain.getGridX() - target.getGridX();
+            int dy = chieftain.getGridY() - target.getGridY();
+            if (dx * dx + dy * dy <= radius * radius)
+                return chieftain;
+        }
+        return null;
     }
 
     private void nodeTrainChieftain() {

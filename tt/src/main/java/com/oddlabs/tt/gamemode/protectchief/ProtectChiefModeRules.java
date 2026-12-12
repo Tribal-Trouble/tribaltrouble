@@ -28,7 +28,8 @@ public final class ProtectChiefModeRules implements GameModeRules {
     private static final int CHIEFTAIN_HIT_POINTS = RacesResources.VIKING_CHIEFTAIN_HIT_POINTS;
     private static final @NonNull List<@NonNull WinCondition> WIN_CONDITIONS = List.of(new LastTeamStanding());
     // The chieftain stays home at every difficulty; harder AIs rescue it sooner and hunt nearby enemy chieftains.
-    private static final @NonNull AITactics EASY_TACTICS = new AITactics(false, true, 0, 0);
+    private static final @NonNull AITactics EASY_TACTICS = new AITactics(false, true, AITactics.NO_RESCUE,
+            AITactics.NO_CHIEFTAIN_HUNT);
     private static final @NonNull AITactics NORMAL_TACTICS = new AITactics(false, true, 50, 15);
     private static final @NonNull AITactics HARD_TACTICS = new AITactics(false, true, 75, 30);
 

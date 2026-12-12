@@ -14,5 +14,7 @@ import org.jspecify.annotations.NonNull;
  */
 public record AITactics(boolean chieftainJoinsAttacks, boolean guardsChieftain, int chieftainRescuePercent,
                         int enemyChieftainRadius) {
-    public static final @NonNull AITactics STANDARD = new AITactics(true, false, 0, 0);
+    public static final int NO_RESCUE = 0;
+    public static final int NO_CHIEFTAIN_HUNT = 0;
+    public static final @NonNull AITactics STANDARD = new AITactics(true, false, NO_RESCUE, NO_CHIEFTAIN_HUNT);
 }
