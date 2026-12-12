@@ -132,7 +132,11 @@ public final class AdvancedAI extends AI {
 
     private void nodeDefendBase() {
         int enemy_score = 0;
-        if (getQuarters() != null) {
+        Unit chieftain = getOwner().getChieftain();
+        if (tactics.guardsChieftain() && chieftain != null && chieftain.isEnabled()) {
+            enemy_score = scanForEnemies(chieftain);
+        }
+        if (getQuarters() != null && enemy_score == 0) {
             enemy_score = scanForEnemies(getQuarters()[0]);
         }
         if (getArmory() != null && enemy_score == 0) {
