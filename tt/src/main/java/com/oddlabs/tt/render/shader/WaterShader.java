@@ -228,7 +228,7 @@ public final class WaterShader extends ShaderProgram implements FogShader, LitSh
                 vec3 reflectionColor = u_fogColor.rgb;
                 if (u_hasReflection && v_reflectionClipPos.w > 0.0) {
                     vec2 reflUV = v_reflectionClipPos.xy / v_reflectionClipPos.w * 0.5 + 0.5;
-                    reflUV += (mat3(u_viewMatrix) * vec3(rippleNormal, 0.0)).xy * 0.2;
+                    reflUV += (mat3(u_viewMatrix) * vec3(rippleNormal * 0.2, 0.0)).xy * 0.2;
                     vec2 edgeDist = min(reflUV, 1.0 - reflUV);
                     float edgeFade = clamp(min(edgeDist.x, edgeDist.y) / 0.1, 0.0, 1.0);
                     if (edgeFade > 0.0) {
