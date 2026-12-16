@@ -54,16 +54,16 @@ public final class Sky implements SceneRenderer, AutoCloseable {
             /* Native */ new Vector4f(0.90f, 0.95f, 1f, 1f),
             /* Viking */ new Vector4f(1.50f, 0.90f, 0.65f, 1f),
             /* a desaturated color for the reflection pass */
-            /* Native */ new Vector4f(0.00f, 0.00f, 0f, 1f),
-            /* Viking */ new Vector4f(0.00f, 0.00f, 0.00f, 1f)
+            /* Native */ new Vector4f(1f, 1f, 1f, 1f),
+            /* Viking */ new Vector4f(1.5f, 1.4f, 1.3f, 1f)
     };
 
     private static final Vector4fc[] SKYDOME_GRADIENT = {
             /* Native */ new Vector4f(0.75f, 0.825f, 0.95f, 1f),
             /* Viking */ new Vector4f(0.6f, 0.6f, 0.85f, 1f),
             /* a desaturated color for the reflection pass */
-            /* Native */ new Vector4f(0.00f, 0.00f, 0.00f, 1f),
-            /* Viking */ new Vector4f(0.00f, 0.00f, 0.00f, 1f)
+            /* Native */ new Vector4f(0.9f, 0.94f, 0.96f, 1f),
+            /* Viking */ new Vector4f(0.8f, 0.8f, 0.85f, 1f)
     };
 
     private static final Vector4fc[] tex_env_color = {
