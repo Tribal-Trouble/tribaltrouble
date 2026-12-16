@@ -320,6 +320,46 @@
                 <texture name="xmas"/>
             </model>
         </sprite>
+        <sprite name="chieftain_xmas" skin="xmas" replaces="chieftain" base="chieftain" event="xmas">
+            <model path="vikings/chieftain/viking_chief.xml" r="90" g="60" b="30">
+                <texture name="viking_chief_xmas" team="viking_chief_xmas_team"/>
+            </model>
+            <model path="vikings/chieftain/viking_chief_lo.xml" r="90" g="60" b="30">
+                <texture name="viking_chieftain" team="viking_chieftain_team"/>
+            </model>
+        </sprite>
+        <sprite name="warrior_xmas_hat" base="warrior" slot="hat" event="xmas" default="true">
+            <model path="vikings/warrior/xmas_hat.xml" r="90" g="60" b="30">
+                <texture name="xmas_2"/>
+            </model>
+        </sprite>
+        <sprite name="warrior_xmas" skin="xmas" replaces="warrior" base="warrior" event="xmas">
+            <model path="vikings/warrior/warrior_xmas.xml" r="90" g="60" b="30">
+                <texture name="viking_warrior_rock" team="viking_warrior_rock_team"/>
+                <texture name="viking_warrior_iron" team="viking_warrior_iron_team"/>
+                <texture name="viking_warrior_rubber" team="viking_warrior_rubber_team"/>
+            </model>
+            <model path="vikings/warrior/warrior_low_poly_mesh.xml" r="90" g="60" b="30">
+                <texture name="viking_warrior_rock" team="viking_warrior_rock_team"/>
+                <texture name="viking_warrior_iron" team="viking_warrior_iron_team"/>
+                <texture name="viking_warrior_rubber" team="viking_warrior_rubber_team"/>
+            </model>
+        </sprite>
+        <sprite name="armory_xmas" base="armory" slot="prop" event="xmas">
+            <model path="vikings/armory/xmas.xml" r="90" g="60" b="30">
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffdeb0" light_strength="1" light_reach="8"/>
+            </model>
+        </sprite>
+        <sprite name="quarters_xmas" base="quarters" slot="prop" event="xmas">
+            <model path="vikings/quarters/xmas.xml" r="90" g="60" b="30">
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffdeb0" light_strength="1.25" light_reach="10"/>
+            </model>
+        </sprite>
+        <sprite name="tower_xmas" base="tower" slot="prop" event="xmas">
+            <model path="vikings/tower/xmas.xml" r="90" g="60" b="30">
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffdeb0" light_strength="0.8" light_reach="6"/>
+            </model>
+        </sprite>
     </group>
     <group name="natives">
         <sprite name="chieftain">
@@ -630,7 +670,60 @@
         </sprite>
         <sprite name="peon_xmas_hat" base="peon" slot="hat" event="xmas" default="true">
             <model path="natives/peon/peon_xmas_hat.xml" r="90" g="60" b="30">
-                <texture name="xmas"/>
+                <texture name="xmas" emissive="xmas_emissive"/>
+            </model>
+        </sprite>
+        <sprite name="warrior_xmas_hat" base="warrior" slot="hat" event="xmas" default="true">
+            <model path="natives/warrior/warrior_xmas_hat.xml" r="90" g="60" b="30">
+                <texture name="xmas" emissive="xmas_emissive"/>
+            </model>
+        </sprite>
+        <sprite name="warrior_xmas" skin="xmas" replaces="warrior" base="warrior" event="xmas">
+            <model path="natives/warrior/warrior_xmas.xml" r="90" g="60" b="30">
+                <texture name="native_warrior_rock" team="native_warrior_rock_team"/>
+                <texture name="native_warrior_iron" team="native_warrior_iron_team"/>
+                <texture name="native_warrior_rubber" team="native_warrior_rubber_team"/>
+            </model>
+            <model path="natives/warrior/native_warrior_low_poly_mesh.xml" r="90" g="60" b="30">
+                <texture name="native_warrior_rock" team="native_warrior_rock_team"/>
+                <texture name="native_warrior_iron" team="native_warrior_iron_team"/>
+                <texture name="native_warrior_rubber" team="native_warrior_rubber_team"/>
+            </model>
+        </sprite>
+        <sprite name="chieftain_xmas_hat" base="chieftain" slot="hat" event="xmas" default="true">
+            <model path="natives/chieftain/xmas_hat.xml" r="90" g="60" b="30">
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive"/>
+            </model>
+        </sprite>
+        <sprite name="chieftain_xmas" skin="xmas" replaces="chieftain" base="chieftain" event="xmas">
+            <model path="natives/chieftain/native_chieftain_mesh.xml" r="90" g="60" b="30">
+                <texture name="native_chief_xmas" team="native_chieftain_team" emissive="native_chief_xmas_emissive"/>
+            </model>
+            <model path="natives/chieftain/native_chieftain_low_poly_mesh.xml" r="90" g="60" b="30">
+                <texture name="native_chieftain" team="native_chieftain_team"/>
+            </model>
+        </sprite>
+        <sprite name="quarters_xmas" skin="xmas" replaces="quarters" event="xmas">
+            <model path="natives/quarters/quarters_xmas.xml" r="90" g="60" b="30">
+                <texture name="native_building_hi" team="native_building_hi_team"/>
+            </model>
+            <model path="natives/quarters/native_built_lo.xml" r="90" g="60" b="30">
+                <texture name="native_building_lo" team="native_building_lo_team"/>
+            </model>
+        </sprite>
+        <sprite name="quarters_xmas_decorations" base="quarters" slot="prop" event="xmas">
+            <model path="natives/quarters/xmas_decorations.xml" r="90" g="60" b="30">
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffa54f" light_strength="1.5" light_reach="10"/>
+            </model>
+        </sprite>
+        <sprite name="armory_xmas_decorations" base="armory" slot="prop" event="xmas">
+            <model path="natives/armory/xmas_decorations.xml" r="90" g="60" b="30">
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffa54f" light_strength="1.25" light_reach="8"/>
+            </model>
+        </sprite>
+        <sprite name="tower_xmas_decorations" base="tower" slot="prop" event="xmas">
+            <model path="natives/tower/xmas_decorations.xml" r="90" g="60" b="30">
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffa54f" light_strength="1.0" light_reach="6"/>
             </model>
         </sprite>
     </group>
