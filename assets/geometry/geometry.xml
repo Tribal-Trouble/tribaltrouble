@@ -360,6 +360,11 @@
                 <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffdeb0" light_strength="0.8" light_reach="6"/>
             </model>
         </sprite>
+        <sprite name="rally_point_xmas_decorations" base="rally_point" slot="prop" event="xmas">
+            <model path="vikings/misc/xmas_decorations.xml" r="90" g="60" b="30">
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffdeb0" light_strength="1" light_reach="8"/>
+            </model>
+        </sprite>
     </group>
     <group name="natives">
         <sprite name="chieftain">
@@ -655,7 +660,7 @@
                 <texture name="native_tower" team="native_tower_team"/>
             </model>
         </sprite>
-        <sprite name="rally_point_pumpkin" base="rally_point" slot="prop" event="halloween">
+        <sprite name="rally_point_pumpkin" base="rally_point" slot="prop" event="halloween" default="true">
             <model path="natives/misc/pumpkin.xml" r="90" g="60" b="30">
                 <texture name="pumpkins" emissive="pumpkins_emissive" light_color="#ff8a3b" light_strength="1.5" light_reach="16"/>
             </model>
@@ -692,12 +697,12 @@
         </sprite>
         <sprite name="chieftain_xmas_hat" base="chieftain" slot="hat" event="xmas" default="true">
             <model path="natives/chieftain/xmas_hat.xml" r="90" g="60" b="30">
-                <texture name="xmas_decorations" emissive="xmas_decorations_emissive"/>
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffa54f" light_strength="0.33" light_reach="8"/>
             </model>
         </sprite>
         <sprite name="chieftain_xmas" skin="xmas" replaces="chieftain" base="chieftain" event="xmas">
             <model path="natives/chieftain/native_chieftain_mesh.xml" r="90" g="60" b="30">
-                <texture name="native_chief_xmas" team="native_chieftain_team" emissive="native_chief_xmas_emissive"/>
+                <texture name="native_chief_xmas" team="native_chief_xmas_team" emissive="native_chief_xmas_emissive"/>
             </model>
             <model path="natives/chieftain/native_chieftain_low_poly_mesh.xml" r="90" g="60" b="30">
                 <texture name="native_chieftain" team="native_chieftain_team"/>
@@ -724,6 +729,11 @@
         <sprite name="tower_xmas_decorations" base="tower" slot="prop" event="xmas">
             <model path="natives/tower/xmas_decorations.xml" r="90" g="60" b="30">
                 <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffa54f" light_strength="1.0" light_reach="6"/>
+            </model>
+        </sprite>
+        <sprite name="rally_point_xmas_decorations" base="rally_point" slot="prop" event="xmas" default="true">
+            <model path="natives/misc/xmas_decorations.xml" r="90" g="60" b="30">
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffa54f" light_strength="1" light_reach="8"/>
             </model>
         </sprite>
     </group>
@@ -924,6 +934,11 @@
         <sprite name="mushroom" decoration="grass,dirt,snow" count="20" event="halloween">
             <model path="misc/mushroom/mushroom.xml" r="90" g="60" b="30">
                 <texture name="pumpkins" emissive="pumpkins_emissive"/>
+            </model>
+        </sprite>
+        <sprite name="chicken_xmas_hat" base="chicken" slot="prop" event="xmas" default="true">
+            <model path="misc/chicken/xmas_hat.xml" r="90" g="60" b="30">
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive"/>
             </model>
         </sprite>
     </group>
