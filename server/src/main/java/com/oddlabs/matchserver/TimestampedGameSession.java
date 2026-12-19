@@ -546,7 +546,7 @@ public final class TimestampedGameSession {
         }
         updatePlayerStreaks(team_result);
         updateSteamAchievements(team_result);
-        if (session.isRated() && all_5_wins)
+        if (session.isRated() && all_5_wins && hasOnlyRatedTeams(participants))
             rerateParticipants(server, team_result);
     }
 
@@ -622,6 +622,14 @@ public final class TimestampedGameSession {
                         "Game " + database_id + ". SQLException while reading stats for Steam achievements for " + nick + ": " + e.getMessage());
             }
         }
+    }
+
+    private static boolean hasOnlyRatedTeams(Participant[] participants) {
+        for (Participant participant : participants) {
+            if (participant.getTeam() >= GameSession.RATED_TEAMS)
+                return false;
+        }
+        return true;
     }
 
     private void rerateParticipants(MatchmakingServer server, int[] team_result) {
