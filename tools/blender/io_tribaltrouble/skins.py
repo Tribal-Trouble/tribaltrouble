@@ -5,22 +5,22 @@ import re
 import xml.etree.ElementTree as ET
 
 import bpy
-from bpy.props import StringProperty, BoolProperty
+from bpy.props import StringProperty, BoolProperty, EnumProperty
 
 from .textures import (apply_team_preview, ensure_emission_in_repo, ensure_texture_in_repo, get_atlas_material,
                        image_texture_name, mesh_texture_image, models_texture_path, race_texture_name, save_png,
                        short_labels, show_emission, show_light)
 from .mesh_io import mesh_record_from_xml, replace_mesh_data, write_text
 from .rig import body_rig, item_point, POINT_LABELS
-from .registry import (append_registry_entries, GEOMETRY_DIR, glow_changes, level_textures, read_registry,
-                       REGISTRY_FILE, repo_root, SCENERY_GROUP, sprite_skins, sprite_text, team_attribute,
+from .registry import (append_registry_entries, CARRY_SLOT, GEOMETRY_DIR, glow_changes, level_textures, PROP_SLOT,
+                       read_registry, REGISTRY_FILE, repo_root, SCENERY_GROUP, sprite_skins, sprite_text, team_attribute,
                        glow_attributes)
 from .scene import (attach_object, attachment_obj_poll, BROWSER_TAG, detach_object, export_texts, loaded_body,
                     model_levels, refresh_units, saved_hash, set_item_visible, skin_body, skin_item, skin_parts,
                     snap_to_bone)
 from .publish import check_mesh, store_findings
-from .forms import (chosen_event, draw_confirm, draw_event, event_property, form_title, mesh_problem, name_problem,
-                    open_form, own_mesh_search)
+from .forms import (chosen_event, draw_confirm, draw_event, event_property, form_title, known_events, mesh_problem,
+                    name_problem, NO_EVENT, open_form, own_mesh_search)
 from .models import RemoveFromRegistry
 
 
@@ -177,6 +177,80 @@ class ShowSkin(bpy.types.Operator):
         for o, e in parts:
             if covered[o] is not None or o.get("tt_skin") or o == body:
                 show_skin(context, o, e, covered[o])
+        return {"FINISHED"}
+
+
+_look_items = []
+
+
+def look_items(self, context):
+    """The Show dropdown: the look with no event on, then each event geometry.xml names."""
+    _look_items[:] = [(NO_EVENT, "Default", "How the game looks with no event on")] + [
+        (e, e, f"How the game looks during {e}") for e in known_events(context)]
+    return _look_items
+
+
+def event_items_shown(registry, event):
+    """{item: whether the game shows it} with only this event on. Carried things are left out; the clip picks those."""
+    shown, slots = {}, {}
+    sprites = {(s["group"], s["name"]): s for s in registry}
+    for o in bpy.data.objects:
+        if not o.get(BROWSER_TAG) or o.get("tt_detail") or o.get("tt_slot") in (None, CARRY_SLOT):
+            continue
+        entry = sprites.get((o.get("tt_group"), o.get("tt_sprite")))
+        if entry is None:
+            continue
+        on = entry["event"] in ("", event)
+        shown[o] = on and o["tt_slot"] == PROP_SLOT
+        if on and entry["default"] and o["tt_slot"] != PROP_SLOT:
+            slots.setdefault(o["tt_slot"], []).append(o)
+    for items in slots.values():
+        shown[min(items, key=lambda o: o["tt_sprite"])] = True  # the order the game picks a slot's item in
+    return shown
+
+
+def event_skin_switches(context, registry, event):
+    """(object, entry, skin or None) for the loaded model and each item whose skin changes when this event shows."""
+    body, entry = skin_body(context)
+    if body is None:
+        return []
+    wanted = [(o, e, next((s for s in sprite_skins(registry, e) if event and s["event"] == event), None))
+              for o, e in skin_parts(body, entry, registry)]
+    return [(o, e, skin) for o, e, skin in wanted if o.get("tt_skin", "") != (skin["name"] if skin else "")]
+
+
+def show_event(context, event):
+    """Show the loaded model the way players see it with only this event on; '' for none."""
+    registry = read_registry(repo_root(context))
+    for o, entry, skin in event_skin_switches(context, registry, event):
+        show_skin(context, o, entry, skin)
+    for o, shown in event_items_shown(registry, event).items():
+        set_item_visible(o, shown)
+
+
+class ShowEvent(bpy.types.Operator):
+    """Show the model the way players see it, with no event on or during one. Models loaded next show the same"""
+    bl_idname = "object.tt_show_event"
+    bl_label = "Show Event"
+    bl_options = {"REGISTER", "UNDO"}
+    event: EnumProperty(name="Show", items=look_items, options={"SKIP_SAVE"})
+
+    @classmethod
+    def poll(cls, context):
+        return loaded_body() is not None and skin_editing(context)[0] is None
+
+    def invoke(self, context, event):
+        switches = event_skin_switches(context, read_registry(repo_root(context)), chosen_event(self))
+        changes = list(dict.fromkeys(c for o, _, _ in switches for c in switch_drops(context, o.name)))
+        if not changes:
+            return self.execute(context)
+        return context.window_manager.invoke_confirm(self, event, title="Switch the look?", confirm_text="Switch",
+                                                     icon="WARNING", message=f"Not published: {', '.join(changes)}")
+
+    def execute(self, context):
+        leave_texture_paint(context)
+        context.scene.tt_event = chosen_event(self)
+        show_event(context, context.scene.tt_event)
         return {"FINISHED"}
 
 

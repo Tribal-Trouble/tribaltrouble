@@ -1743,6 +1743,9 @@ class Recorder:
         self.log.append((idname, kwargs.get("text")))
         return types.SimpleNamespace()
 
+    def operator_menu_enum(self, idname, prop, text="", **kwargs):
+        self.log.append((idname, text))
+
     def label(self, text="", **kwargs):
         self.log.append(("label", text))
 
@@ -2691,6 +2694,90 @@ def a_clip_started_from_the_rest_position_starts_at_rest():
     off = max(abs(x - y) for pb in a.pose.bones for r, s in zip(pb.matrix, pb.bone.matrix_local)
               for x, y in zip(r, s))
     assert off < 1e-4, f"the new clip starts {off} away from the rest position"
+
+
+def event_sprite(name, attributes, model):
+    return (name, f'''        <sprite name="{name}" {attributes}>
+            <model path="{model}" r="90" g="60" b="30">
+                <texture name="viking_peon_hammer"/>
+            </model>
+        </sprite>''')
+
+
+def event_fixtures():
+    hat = "vikings/peon/pumpkin_hat.xml"
+    addon.append_registry_entries(registry_path, "vikings", [
+        event_sprite("look_hat_plain", 'base="warrior" slot="look_hat" default="true"', hat),
+        event_sprite("look_hat_fall", 'base="warrior" slot="look_hat" event="look_fall" default="true"', hat),
+        event_sprite("look_hat_off", 'base="warrior" slot="look_hat" event="look_fall"', hat),
+        event_sprite("warrior_look_fall", 'skin="look_fall" replaces="warrior" base="warrior" event="look_fall"',
+                     "vikings/warrior/warrior_mesh.xml"),
+        event_sprite("armory_look_fall", 'base="armory" slot="prop" event="look_fall"', hat),
+        event_sprite("armory_look_snow", 'base="armory" slot="prop" event="look_snow"', hat),
+        event_sprite("armory_look_always", 'base="armory" slot="prop"', hat)])
+
+
+def look_shown():
+    return sorted(o["tt_sprite"] for o in bpy.data.objects
+                  if o.get("tt_slot") and "look_" in o["tt_sprite"] and addon.item_shown(o))
+
+
+@test
+def show_picks_the_default_look_or_one_event_and_the_next_model_keeps_it():
+    event_fixtures()
+    armory = load_building("vikings", "armory")
+    assert look_shown() == ["armory_look_always"], look_shown()
+    assert ("object.tt_show_event", "Show: Default") in drawn(addon.VIEW3D_PT_tt_units)
+    for event in ("look_fall", "look_snow"):
+        assert bpy.ops.object.tt_show_event(event=event) == {"FINISHED"}
+        assert look_shown() == ["armory_look_always", f"armory_{event}"], look_shown()
+    assert bpy.ops.object.tt_show_event(event="look_fall") == {"FINISHED"}
+    assert not addon.unpublished_changes(bpy.context), "showing an event counted as an edit"
+    body = addon.browsed_unit(load("vikings", "warrior"))
+    assert look_shown() == ["look_hat_fall"] and body["tt_skin"] == "warrior_look_fall", look_shown()
+    assert bpy.ops.object.tt_show_event(event="ALL_YEAR") == {"FINISHED"}
+    assert look_shown() == ["look_hat_plain"] and "tt_skin" not in body, look_shown()
+    assert not addon.unpublished_changes(bpy.context)
+
+
+@test
+def show_asks_before_a_skin_switch_drops_mesh_edits():
+    body = addon.browsed_unit(load("vikings", "warrior"))
+    asked = []
+
+    class Manager:
+        def invoke_confirm(self, *args, message, **kwargs):
+            asked.append(message)
+
+        def __getattr__(self, name):
+            return getattr(wm, name)
+
+    class Context:
+        window_manager = Manager()
+
+        def __getattr__(self, name):
+            return getattr(bpy.context, name)
+
+    def pick(event):
+        form = types.SimpleNamespace(event=event, execute=lambda context: "switched")
+        return addon.ShowEvent.invoke(form, Context(), None)
+
+    assert pick("look_fall") == "switched" and not asked, asked
+    body.data.vertices[0].co.z += 0.1
+    assert pick("look_snow") == "switched" and not asked, "asked though this event leaves the edited mesh alone"
+    assert pick("look_fall") is None and asked == ["Not published: 1 mesh"], asked
+    load("vikings", "warrior")
+
+
+@test
+def show_skips_an_event_that_is_gone_and_waits_while_a_skin_is_made():
+    bpy.context.scene.tt_event = "look_gone"
+    load("vikings", "warrior")
+    assert look_shown() == ["look_hat_plain"], look_shown()
+    assert bpy.ops.object.tt_new_skin(skin_name="look_mine") == {"FINISHED"}
+    assert not addon.ShowEvent.poll(bpy.context)
+    assert bpy.ops.object.tt_cancel_skin() == {"FINISHED"}
+    assert bpy.ops.object.tt_show_event(event="ALL_YEAR") == {"FINISHED"} and bpy.context.scene.tt_event == ""
 
 
 @test

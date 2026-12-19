@@ -18,7 +18,7 @@ section when a release is cut.
 
 ### Changed
 
-- The sea now ripples instead of looking veiny, with rougher water around Northern islands and calmer water around Tropical ones. Ground detail is also sharper.
+- The sea now ripples instead of looking veiny, with rougher water around Northern islands and calmer water around Tropical ones. Ground detail is also sharper. On Low graphical detail the ripples are off, so the game runs lighter on older computers.
 - Chieftain magic activation now starts immediately and takes priority over walking or attacking.
 - Peons rallied into a damaged quarters now enter it instead of repairing it.
 - You can now place a building on ground your own units are walking over. Units in the way step aside to the nearest free spot.

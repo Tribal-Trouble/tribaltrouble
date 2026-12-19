@@ -3,6 +3,7 @@ package com.oddlabs.tt.scenery;
 import com.oddlabs.tt.camera.CameraState;
 import com.oddlabs.tt.event.LocalEventQueue;
 import com.oddlabs.tt.global.Globals;
+import com.oddlabs.tt.global.Settings;
 import com.oddlabs.tt.landscape.HeightMap;
 import com.oddlabs.tt.landscape.LandscapeLeaf;
 import com.oddlabs.tt.procedural.GeneratorOcean;
@@ -307,7 +308,8 @@ public final class Water implements AutoCloseable {
                 case NATIVE -> 0.0f;
             };
             waterShader.setUniform(WaterShader.Uniforms.ANGER, seaAnger);
-            waterShader.setUniform(WaterShader.Uniforms.ENABLE_RIPPLES, !state.inNoDetailMode());
+            waterShader.setUniform(WaterShader.Uniforms.ENABLE_RIPPLES, !state.inNoDetailMode()
+                    && Settings.getSettings().graphic_detail != Globals.DETAIL_LOW);
 
             // Render Sky Water (Infinite Plane). u_waterHeight = 0 because Z is baked in.
             waterShader.setUniform(WaterShader.Uniforms.WATER_HEIGHT, heightMap.getSeaLevelMeters());

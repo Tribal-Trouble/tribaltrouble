@@ -416,6 +416,8 @@ def load_unit(context, group, name, report):
     context.view_layer.objects.active = active
     active.select_set(True)
     apply_team_preview(context)
+    from .skins import show_event  # skins imports this module
+    show_event(context, context.scene.tt_event)
     refresh_skins(context)
     report({"INFO"}, f"{group} / {name}: {len(rig['clips'])} clip(s), {len(items)} registry attachment(s)")
     return active

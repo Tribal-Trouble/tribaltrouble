@@ -682,6 +682,8 @@ class VIEW3D_PT_tt_units(bpy.types.Panel):
         if body is not None:
             remove = row.operator(RemoveFromRegistry.bl_idname, text="", icon="TRASH")
             remove.group, remove.sprite = body["tt_group"], body["tt_sprite"]
+            layout.operator_menu_enum("object.tt_show_event", "event", icon="HIDE_OFF",
+                                      text=f"Show: {context.scene.tt_event or 'Default'}")
         if wm.tt_unpublished:
             row = layout.row()
             row.scale_y = 1.4
