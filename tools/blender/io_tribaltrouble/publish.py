@@ -14,8 +14,8 @@ from .rig import (armature_actions, clip_copy, clip_keys, clip_prefix, clip_shor
 from .registry import (append_registry_entries, find_base_sprite, GEOMETRY_DIR, glow_changes, item_slot, read_registry,
                        registry_entries, REGISTRY_FILE, repo_root, rig_in_repo, rig_registry, set_clip_line,
                        listed_light, set_model_glow, set_sprite_textures)
-from .scene import (browsed_unit, BROWSER_TAG, file_clashes, glow_models, item_shown, model_levels, set_item_visible,
-                    unit_height, unit_items, unit_meshes, visible_attachments, world_box, write_changed)
+from .scene import (browsed_unit, BROWSER_TAG, file_clashes, glow_models, item_shown, mark_loaded, model_levels,
+                    set_item_visible, unit_height, unit_items, unit_meshes, visible_attachments, world_box, write_changed)
 
 
 def export_visible(context, arm, report):
@@ -92,7 +92,7 @@ def publish_items(context, arm, report):
         obj["tt_sprite"] = f"{base}_{obj.name}"
         obj["tt_source"] = os.path.join(unit_dir, obj.name + ".xml")
         obj["tt_texture"] = object_texture(obj)
-        obj[BROWSER_TAG] = True
+        mark_loaded(context, obj)
         x.prev_name = ""  # hand the mesh over to the unit's buttons instead of letting it go
         x.obj = None
         for other in unit_items(arm).get(obj["tt_slot"], []):

@@ -2616,6 +2616,49 @@ def work_not_yet_published_is_listed_before_another_model_loads():
     bpy.data.objects.remove(hat)
 
 
+def copied(obj, name):
+    """What Duplicate and Separate leave behind: a new object with every custom property of the old one."""
+    copy = obj.copy()
+    copy.data = obj.data.copy()
+    copy.name = name
+    bpy.context.collection.objects.link(copy)
+    return copy
+
+
+@test
+def a_copy_of_a_loaded_mesh_is_the_artists_own():
+    assert bpy.ops.wm.tt_load_unit(group="vikings", sprite="armory") == {"FINISHED"}
+    body = addon.loaded_body()
+    loaded = set(addon.loaded_models())
+    copy = copied(body, "a_decoration")  # sorts before the armory, as bpy.data.objects is by name
+    assert not addon.attachment_obj_poll(None, copy)
+    addon.release_copies(bpy.context)
+    assert copy.name in addon.own_mesh_search(None, bpy.context, ""), "the picker does not offer the copy"
+    assert addon.loaded_body() == body and set(addon.loaded_models()) == loaded, "Publish would write the copy"
+    bpy.data.objects.remove(copy)
+
+
+@test
+def a_renamed_loaded_mesh_stays_loaded_when_it_is_copied():
+    assert bpy.ops.wm.tt_load_unit(group="vikings", sprite="armory") == {"FINISHED"}
+    body = addon.loaded_body()
+    body.name = "renamed"
+    copy = copied(body, "a_decoration")
+    assert addon.release_copies(bpy.context) == [copy] and addon.loaded_body() == body
+    bpy.data.objects.remove(copy)
+
+
+@test
+def a_mesh_pasted_from_another_file_is_the_artists_own():
+    assert bpy.ops.wm.tt_load_unit(group="vikings", sprite="quarters") == {"FINISHED"}
+    pasted = copied(addon.loaded_body(), "pasted")
+    pasted["tt_loaded_name"], pasted["tt_load_id"] = "pasted", "another file"
+    assert addon.release_copies(bpy.context) == [pasted]
+    assert bpy.ops.wm.tt_load_unit(group="vikings", sprite="armory") == {"FINISHED"}
+    assert pasted.name in addon.own_mesh_search(None, bpy.context, ""), "loading another model deleted it"
+    bpy.data.objects.remove(pasted)
+
+
 @test
 def every_registry_attribute_is_declared_in_the_schema():
     """docs/blender-plugin/registry.md: a new registry attribute goes into geometry.rng in the same commit."""

@@ -15,8 +15,8 @@ from .registry import (append_registry_entries, CATEGORY_ICONS, GEOMETRY_DIR, re
                        remove_registry_entry, repo_root, rig_registry, root_holder, SCENERY_GROUP, sprite_skins,
                        set_sprite_attributes, sprite_text, team_attribute, glow_attributes)
 from .scene import (add_reference, attachment_obj_poll, BROWSER_TAG, clear_references, has_low_detail, load_unit,
-                    loaded_body, loaded_models, REFERENCE_TAG, references, refresh_units, root_update,
-                    unpublished_changes, write_changed)
+                    loaded_body, loaded_models, REFERENCE_TAG, references, refresh_units, release_copies,
+                    root_update, unpublished_changes, write_changed)
 from .publish import (check_mesh, preflight, publish_changed_clips, publish_items, publish_own_textures,
                       publish_glow, publish_paint, store_findings, texture_clashes)
 from .glow import draw_glow
@@ -152,6 +152,7 @@ class PublishModel(bpy.types.Operator):
         return bool(repo_root(context)) and bool(loaded_models())
 
     def execute(self, context):
+        release_copies(context)
         arm = next((o for o in bpy.data.objects if o.type == "ARMATURE" and o.get(BROWSER_TAG)), None)
         added = []
         if arm is not None and any(x.obj is not None and x.visible for x in arm.tt_attachments):
@@ -442,6 +443,7 @@ class RegisterModel(bpy.types.Operator):
         return bool(repo_root(context))
 
     def invoke(self, context, event):
+        release_copies(context)
         active = context.active_object
         if active is not None and attachment_obj_poll(self, active):
             self.mesh = active.name
