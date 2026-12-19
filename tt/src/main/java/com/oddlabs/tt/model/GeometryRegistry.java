@@ -32,6 +32,7 @@ import java.util.regex.Pattern;
 public final class GeometryRegistry {
     public static final String AUTUMN = "autumn";
     public static final String HALLOWEEN = "halloween";
+    public static final String XMAS = "xmas";
     private static final int LAST_AUTUMN_ONLY_DAY = 15;
     private static final String PROP_SLOT = "prop";
     private static final String GEOMETRY_DIR = "/geometry/";
@@ -49,12 +50,14 @@ public final class GeometryRegistry {
     private GeometryRegistry() {
     }
 
-    // Autumn through October, Halloween from the 16th; com.oddlabs.tt.event=a,b overrides the date.
+    // Autumn through October, Halloween from the 16th, Christmas through December; com.oddlabs.tt.event=a,b overrides the date.
     private static @NonNull Set<String> activeEvents() {
         String forced = System.getProperty("com.oddlabs.tt.event");
         if (forced != null)
             return Set.copyOf(List.of(forced.split(",")));
         LocalDate today = LocalDate.now(ZoneId.systemDefault());
+        if (today.getMonth() == Month.DECEMBER)
+            return Set.of(XMAS);
         if (today.getMonth() != Month.OCTOBER)
             return Set.of();
         return today.getDayOfMonth() <= LAST_AUTUMN_ONLY_DAY ? Set.of(AUTUMN) : Set.of(AUTUMN, HALLOWEEN);

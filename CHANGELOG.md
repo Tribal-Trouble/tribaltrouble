@@ -12,6 +12,10 @@ section when a release is cut.
 
 ## [Unreleased]
 
+### Added
+
+- Christmas looks through December: festive outfits and hats on units, hats on chickens, and decorations on buildings and rally points.
+
 ### Changed
 
 - The sea now ripples instead of looking veiny, with rougher water around Northern islands and calmer water around Tropical ones. Ground detail is also sharper.

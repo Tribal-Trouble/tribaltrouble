@@ -88,7 +88,7 @@ Anything other than an item, a prop, a skin or a scattered decoration still need
 
 ## Events and seasons
 
-Every form with an **Event** dropdown offers All year, the events the registry already has, and any you made this session. The **+** next to it makes a new event. The game turns `autumn` on through October and `halloween` from October 16 to 31. To see another event in game, start it with `-Dcom.oddlabs.tt.event=<event>`.
+Every form with an **Event** dropdown offers All year, the events the registry already has, and any you made this session. The **+** next to it makes a new event. The game turns `autumn` on through October, `halloween` from October 16 to 31 and `xmas` through December. To see another event in game, start it with `-Dcom.oddlabs.tt.event=<event>`.
 
 ## When Publish refuses
 
