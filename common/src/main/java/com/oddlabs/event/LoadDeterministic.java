@@ -6,6 +6,7 @@ import org.jspecify.annotations.Nullable;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.ObjectInputFilter;
 import java.io.ObjectInputStream;
 import java.io.UncheckedIOException;
 import java.nio.ByteBuffer;
@@ -16,6 +17,10 @@ import java.nio.file.Path;
 import java.util.zip.GZIPInputStream;
 
 public final class LoadDeterministic extends Deterministic {
+    private static final ObjectInputFilter ALLOWED_CLASSES = ObjectInputFilter.Config.createFilter(
+            "com.oddlabs.**;org.joml.*;" + "java.lang.*;java.io.*;java.net.*;java.nio.**;" + "java.util.ArrayList;java.util.Collections$EmptyList;" + "java.security.KeyPair;java.security.KeyRep;java.security.KeyRep$Type;" + "com.sun.crypto.provider.DHPublicKey;com.sun.crypto.provider.DHPrivateKey;" + "javax.crypto.SealedObject;" + "!*");
+    private static final ObjectInputFilter REPLAY_FILTER = LoadDeterministic::checkClass;
+
     private final ReadableByteChannel channel;
     private final @NonNull ByteBuffer buffer;
 
@@ -25,6 +30,9 @@ public final class LoadDeterministic extends Deterministic {
     private int num_defaults = MIN_DEFAULTS;
 
     public LoadDeterministic(@NonNull Path logging_file, boolean zipped) {
+        // Process-wide, so it also covers objects loaded while the replay runs.
+        if (ObjectInputFilter.Config.getSerialFilter() != REPLAY_FILTER)
+            ObjectInputFilter.Config.setSerialFilter(REPLAY_FILTER);
         try {
             buffer = ByteBuffer.allocateDirect(BUFFER_SIZE);
             buffer.limit(0);
@@ -36,6 +44,13 @@ public final class LoadDeterministic extends Deterministic {
         }
         isDefault(0);
         getDefaults();
+    }
+
+    private static ObjectInputFilter.Status checkClass(ObjectInputFilter.@NonNull FilterInfo info) {
+        ObjectInputFilter.Status status = ALLOWED_CLASSES.checkInput(info);
+        if (status == ObjectInputFilter.Status.REJECTED)
+            IO.println("Event log replay refused to load " + info.serialClass());
+        return status;
     }
 
     @Override

@@ -593,8 +593,9 @@ public final class Renderer implements AutoCloseable {
                 logger.warning(
                         "Replaying with " + BuildInfo.DESCRIPTION + "; the replay may diverge unless the code matches the recording");
         }
-        game_dir = deterministic.log(game_dir);
-        event_log_dir = deterministic.log(event_log_dir);
+        // The recorded folders are skipped, so a log cannot choose where a replay reads or writes.
+        deterministic.log(game_dir);
+        deterministic.log(event_log_dir);
         settings = deterministic.log(settings);
         String default_language = deterministic.log(Locale.getDefault().getLanguage());
         String language = settings.language;

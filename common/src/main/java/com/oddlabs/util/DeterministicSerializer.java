@@ -15,13 +15,14 @@ public final class DeterministicSerializer {
 
     public static <T> void save(@NonNull Deterministic deterministic, final Object object, final @NonNull Path file,
             final @NonNull DeterministicSerializerLoopbackInterface<T> callback_loopback) {
-        IOException exception;
-        try {
-            ObjectOutputStream os = new ObjectOutputStream(Files.newOutputStream(file));
-            os.writeObject(object);
-            exception = null;
-        } catch (IOException e) {
-            exception = e;
+        IOException exception = null;
+        if (!deterministic.isPlayback()) {
+            try {
+                ObjectOutputStream os = new ObjectOutputStream(Files.newOutputStream(file));
+                os.writeObject(object);
+            } catch (IOException e) {
+                exception = e;
+            }
         }
         if (deterministic.log(exception != null))
             callback_loopback.failed(deterministic.log(exception));
@@ -31,16 +32,16 @@ public final class DeterministicSerializer {
 
     public static <T> void load(@NonNull Deterministic deterministic, final @NonNull Path file,
             final @NonNull DeterministicSerializerLoopbackInterface<T> callback_loopback) {
-        T object;
-        Throwable throwable;
-        try {
-            ObjectInputStream is = new ObjectInputStream(Files.newInputStream(file));
-            //noinspection unchecked
-            object = (T) is.readObject();
-            throwable = null;
-        } catch (Throwable all) {
-            throwable = all;
-            object = null;
+        T object = null;
+        Throwable throwable = null;
+        if (!deterministic.isPlayback()) {
+            try {
+                ObjectInputStream is = new ObjectInputStream(Files.newInputStream(file));
+                //noinspection unchecked
+                object = (T) is.readObject();
+            } catch (Throwable all) {
+                throwable = all;
+            }
         }
         if (deterministic.log(throwable != null)) {
             callback_loopback.failed(deterministic.log(throwable));
