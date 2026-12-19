@@ -362,7 +362,7 @@
         </sprite>
         <sprite name="rally_point_xmas_decorations" base="rally_point" slot="prop" event="xmas">
             <model path="vikings/misc/xmas_decorations.xml" r="90" g="60" b="30">
-                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffdeb0" light_strength="1" light_reach="8"/>
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffdeb0" light_strength="0.6" light_reach="4"/>
             </model>
         </sprite>
     </group>
@@ -733,7 +733,7 @@
         </sprite>
         <sprite name="rally_point_xmas_decorations" base="rally_point" slot="prop" event="xmas" default="true">
             <model path="natives/misc/xmas_decorations.xml" r="90" g="60" b="30">
-                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffa54f" light_strength="1" light_reach="8"/>
+                <texture name="xmas_decorations" emissive="xmas_decorations_emissive" light_color="#ffa54f" light_strength="0.5" light_reach="6"/>
             </model>
         </sprite>
     </group>
