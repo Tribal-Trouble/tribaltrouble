@@ -2,6 +2,7 @@ package com.oddlabs.routerserver;
 
 import com.oddlabs.event.Deterministic;
 import com.oddlabs.event.NotDeterministic;
+import com.oddlabs.net.DefaultARMIArgumentReader;
 import com.oddlabs.net.NetworkSelector;
 import com.oddlabs.router.Router;
 import com.oddlabs.matchserver.ServerConfiguration;
@@ -72,6 +73,7 @@ public final class RouterServer {
 
     public static void main(String[] args) throws Exception {
         try {
+            DefaultARMIArgumentReader.installProcessFilter();
             run();
         } catch (Throwable t) {
             logger.throwing("Router", "main", t);

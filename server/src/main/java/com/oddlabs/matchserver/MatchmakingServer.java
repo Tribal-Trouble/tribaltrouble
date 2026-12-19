@@ -7,6 +7,7 @@ import com.oddlabs.net.AbstractConnection;
 import com.oddlabs.net.AbstractConnectionListener;
 import com.oddlabs.net.ConnectionListener;
 import com.oddlabs.net.ConnectionListenerInterface;
+import com.oddlabs.net.DefaultARMIArgumentReader;
 import com.oddlabs.net.NetworkSelector;
 import com.oddlabs.net.SecureConnection;
 import com.oddlabs.matchserver.discord.DiscordBotService;
@@ -156,6 +157,7 @@ public final class MatchmakingServer implements ConnectionListenerInterface {
 
     public static void main(String[] args) {
         try {
+            DefaultARMIArgumentReader.installProcessFilter();
             tryInitializeDiscordBot();
             new MatchmakingServer();
         } catch (Throwable t) {
