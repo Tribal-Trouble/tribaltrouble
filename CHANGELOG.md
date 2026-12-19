@@ -26,6 +26,7 @@ section when a release is cut.
 
 ### Fixed
 
+- Rally points now show their seasonal decorations, such as the Halloween pumpkins, and the decorations glow at night.
 - Fixed a crash at startup on some graphics cards, right after the game window opened.
 - On Archipelago maps, every island now has a shore ships can dock at. Sending a ship to a very small or steep island used to crash the game, and units landed there could get stuck.
 - On Archipelago maps, land connected to an island only diagonally now counts as part of that island, since units can walk across diagonal connections. Ships and computer players no longer treat it as a separate island.

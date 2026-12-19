@@ -5,6 +5,7 @@ import com.oddlabs.tt.global.Globals;
 import com.oddlabs.tt.util.Target;
 import com.oddlabs.util.Color;
 import org.joml.Matrix4f;
+import org.joml.Vector4fc;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -53,6 +54,14 @@ public final class SpriteRenderer {
         } else {
             sprite_list_renderer.addToRenderList(model, index, tex_index);
         }
+    }
+
+    /** Queues the most detailed sprite in its first pose, for things drawn without a model in the world. */
+    void addStatic(@NonNull Matrix4f transform, @NonNull Vector4fc team_color) {
+        for (GlowLights.Light light : lights)
+            glow_lights.add(transform, light);
+        instancedSpriteRenderer.add(sprite_list, 0, 0, 0f, tex_index, false, false, true, true, transform, Color.WHITE,
+                team_color);
     }
 
     int getTriangleCount(@NonNull PolyDetail detail) {
