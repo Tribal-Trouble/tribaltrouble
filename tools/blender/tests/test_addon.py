@@ -2660,6 +2660,40 @@ def a_mesh_pasted_from_another_file_is_the_artists_own():
 
 
 @test
+def a_clip_saved_while_the_rest_position_shows_keeps_its_animation():
+    a = load("vikings", "peon")
+    clip = a.animation_data.action
+    texts = []
+    for position in ("POSE", "REST"):
+        a.data.pose_position = position
+        path = os.path.join(TEMP, f"{position}.xml")
+        addon.write_animation_xml(bpy.context, a, clip, path)
+        assert a.data.pose_position == position
+        texts.append(open(path).read())
+    assert texts[0] == texts[1], "the rest position was written over the clip"
+
+
+@test
+def picking_a_clip_leaves_the_rest_position():
+    a = load("vikings", "peon")
+    a.data.pose_position = "REST"
+    assert bpy.ops.object.tt_set_clip(clip=a.animation_data.action.name) == {"FINISHED"}
+    assert a.data.pose_position == "POSE"
+
+
+@test
+def a_clip_started_from_the_rest_position_starts_at_rest():
+    a = load("vikings", "peon")
+    a.data.pose_position = "REST"
+    assert bpy.ops.object.tt_new_clip(clip_name="from_rest", start="POSE") == {"FINISHED"}
+    bpy.context.view_layer.update()
+    assert a.data.pose_position == "POSE"
+    off = max(abs(x - y) for pb in a.pose.bones for r, s in zip(pb.matrix, pb.bone.matrix_local)
+              for x, y in zip(r, s))
+    assert off < 1e-4, f"the new clip starts {off} away from the rest position"
+
+
+@test
 def every_registry_attribute_is_declared_in_the_schema():
     """docs/blender-plugin/registry.md: a new registry attribute goes into geometry.rng in the same commit."""
     import xml.etree.ElementTree as ET

@@ -253,6 +253,8 @@ def write_animation_xml(context, arm, action, filepath):
     anim = arm.animation_data
     previous = anim.action if anim is not None else None
     previous_frame = context.scene.frame_current
+    previous_position = arm.data.pose_position
+    arm.data.pose_position = "POSE"
     assign_action(arm, action)
     start, end = action.frame_range
     bones = sorted(arm.pose.bones, key=lambda b: b.name)
@@ -267,6 +269,7 @@ def write_animation_xml(context, arm, action, filepath):
     write_lines(filepath, lines)
     if previous is not None:
         assign_action(arm, previous)
+    arm.data.pose_position = previous_position
     context.scene.frame_set(previous_frame)
 
 
@@ -343,7 +346,7 @@ def item_clips(arm, obj):
 
 def item_hidden_here(arm, obj):
     """The clips obj shows in when the clip on the rig is not one of them; None otherwise."""
-    if arm is None:
+    if arm is None or arm.data.pose_position == "REST":
         return None
     current = arm.animation_data.action if arm.animation_data is not None else None
     clips = item_clips(arm, obj)

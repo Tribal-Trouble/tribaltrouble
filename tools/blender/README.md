@@ -19,7 +19,7 @@ All of them live in the Tribal Trouble tab of the N sidebar.
 
 - **Models**: pick a category, click a model to load it. Publish, Reload, New Model and the glow controls live here.
 - **Skins**: other looks for the loaded model.
-- **Preview**: clips, texture tiers, high or low detail, team color. Only for models that have clips.
+- **Preview**: clips, pose or rest position, texture tiers, high or low detail, team color. Only for models that have clips.
 - **Props**: the hats, weapons, carried things and decorations on the loaded model.
 
 Loading a model brings in its mesh, skeleton, every clip and every item the game knows about. Your own objects are never removed. Right click a row for **Add To Scene** to put a second model next to the loaded one for comparison.
