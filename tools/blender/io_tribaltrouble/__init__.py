@@ -44,8 +44,8 @@ from .preview import (clip_button_menu, DeleteClip, MaterialPreview, NewClip, Se
                       VIEW3D_PT_tt_preview)
 from .by_hand import (AddToRegistry, CopyRegistrySnippet, ExportAttachments, ExportToRepo, SetupAttachments,
                       VIEW3D_PT_tt_attachments_more)
-from .skins import (CancelSkin, NewSkin, PaintSkin, pick_skin_row, PickSkin, SaveSkin, shown_skin_index, ShowSkin,
-                    TT_UL_skins, TTSkinEntry, VIEW3D_PT_tt_skins)
+from .skins import (CancelSkin, NewSkin, PaintSkin, pick_skin_row, PickSkin, SaveSkin, ShowEvent, shown_skin_index,
+                    ShowSkin, TT_UL_skins, TTSkinEntry, VIEW3D_PT_tt_skins)
 from .props import (CloseItem, DonePainting, item_index_update, MakeTexture, NewItem, NewProp, OwnTexture, PaintItem,
                     PutOnBone, ShowItem, TT_UL_items, VIEW3D_PT_tt_attachments)
 
@@ -64,8 +64,8 @@ bl_info = {
 classes = (TTPreferences, ImportTTMesh, ExportTTMesh, SplitByBone, ImportTTSkeleton, ExportTTSkeleton, TTAttachmentSlot,
            TTUnitEntry, TT_UL_units, RefreshUnits, LoadUnit, PublishModel, PickUnit, AddToScene, RemoveAdded, ShowItem,
            ShowItemClip, ExportToRepo, AddToRegistry, RegisterModel, EditScatter, AddGlow, RemoveGlow, TTCheck, SetClip,
-           SetTier, MaterialPreview, Preflight, RemoveFromRegistry, UpdateAddon, NewEvent, NewProp, ShowSkin, PaintSkin,
-           TTSkinEntry, TT_UL_skins, PickSkin, NewSkin, CancelSkin, SaveSkin, CloseItem, NewClip, DeleteClip,
+           SetTier, MaterialPreview, Preflight, RemoveFromRegistry, UpdateAddon, NewEvent, NewProp, ShowSkin, ShowEvent,
+           PaintSkin, TTSkinEntry, TT_UL_skins, PickSkin, NewSkin, CancelSkin, SaveSkin, CloseItem, NewClip, DeleteClip,
            SetupAttachments, ExportAttachments, CopyRegistrySnippet, MakeTexture, NewItem, OwnTexture, PutOnBone,
            PaintItem, DonePainting, TT_UL_items, VIEW3D_PT_tt_units, VIEW3D_PT_tt_skins, VIEW3D_PT_tt_preview,
            VIEW3D_PT_tt_attachments, VIEW3D_PT_tt_attachments_more)
@@ -86,6 +86,7 @@ def register():
     bpy.types.Object.tt_light_strength = FloatProperty(name="Strength", min=0.1, max=5.0, default=1.0, precision=2,
                                                        update=lambda obj, context: unsaved.schedule(),
                                                        description="How bright the light is")
+    bpy.types.Scene.tt_event = StringProperty(description="The event the loaded model is shown in; blank for none")
     wm = bpy.types.WindowManager
     wm.tt_repo_root = StringProperty(name="Repo Folder", subtype="DIR_PATH", update=root_update)
     wm.tt_units = CollectionProperty(type=TTUnitEntry)
@@ -132,6 +133,7 @@ def unregister():
     bpy.types.TOPBAR_MT_file_export.remove(menu_export)
     bpy.app.handlers.load_post.remove(refresh_units_on_load)
     unsaved.unregister()
+    del bpy.types.Scene.tt_event
     del bpy.types.Object.tt_attachments
     del bpy.types.Object.tt_light
     del bpy.types.Object.tt_light_color

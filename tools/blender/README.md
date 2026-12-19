@@ -18,6 +18,7 @@ When someone updates the add-on, pull and press **Update add-on to x.y.z** in th
 All of them live in the Tribal Trouble tab of the N sidebar.
 
 - **Models**: pick a category, click a model to load it. Publish, Reload, New Model and the glow controls live here.
+- **Show** (in Models): the model as players see it, with no event on (Default) or during one. Models you load next show the same. The eyes in Props and Skins still switch single things.
 - **Skins**: other looks for the loaded model.
 - **Preview**: clips, pose or rest position, texture tiers, high or low detail, team color. Only for models that have clips.
 - **Props**: the hats, weapons, carried things and decorations on the loaded model.
