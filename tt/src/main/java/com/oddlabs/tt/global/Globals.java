@@ -29,7 +29,7 @@ public final class Globals {
 
     public static final boolean SHIPS_ENABLED = true;
 
-    public static final boolean PROTECT_CHIEF_ENABLED = false;
+    public static final boolean PROTECT_CHIEF_ENABLED = true;
 
     public static final String GAME_NAME = "TribalTrouble";
     private static final String SETTINGS_FILE_NAME = "settings";
