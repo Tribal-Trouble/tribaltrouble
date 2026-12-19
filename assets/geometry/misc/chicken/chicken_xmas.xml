@@ -1,0 +1,1470 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<!DOCTYPE mesh [
+        <!ELEMENT mesh       (polygons, skeleton?)>
+        <!ELEMENT polygons   (polygon+)>
+        <!ELEMENT polygon    (vertex, vertex, vertex)>
+        <!ELEMENT vertex     (skin+)>
+        <!ELEMENT skin        EMPTY>
+        <!ELEMENT skeleton   (bones, init_pose)>
+        <!ELEMENT bones      (bone+)>
+        <!ELEMENT init_pose  (transform+)>
+        <!ELEMENT bone        EMPTY>
+        <!ELEMENT transform   EMPTY>
+        <!ATTLIST mesh texture CDATA #IMPLIED>
+        <!ATTLIST vertex x CDATA #REQUIRED>
+        <!ATTLIST vertex y CDATA #REQUIRED>
+        <!ATTLIST vertex z CDATA #REQUIRED>
+        <!ATTLIST vertex r CDATA #REQUIRED>
+        <!ATTLIST vertex g CDATA #REQUIRED>
+        <!ATTLIST vertex b CDATA #REQUIRED>
+        <!ATTLIST vertex a CDATA #REQUIRED>
+        <!ATTLIST vertex nx CDATA #REQUIRED>
+        <!ATTLIST vertex ny CDATA #REQUIRED>
+        <!ATTLIST vertex nz CDATA #REQUIRED>
+        <!ATTLIST vertex u CDATA #REQUIRED>
+        <!ATTLIST vertex v CDATA #REQUIRED>
+        <!ATTLIST vertex u2 CDATA #IMPLIED>
+        <!ATTLIST vertex v2 CDATA #IMPLIED>
+        <!ATTLIST skin bone CDATA #REQUIRED>
+        <!ATTLIST skin weight CDATA #REQUIRED>
+        <!ATTLIST transform name CDATA #REQUIRED>
+        <!ATTLIST transform m00 CDATA #REQUIRED>
+        <!ATTLIST transform m01 CDATA #REQUIRED>
+        <!ATTLIST transform m02 CDATA #REQUIRED>
+        <!ATTLIST transform m03 CDATA #REQUIRED>
+        <!ATTLIST transform m10 CDATA #REQUIRED>
+        <!ATTLIST transform m11 CDATA #REQUIRED>
+        <!ATTLIST transform m12 CDATA #REQUIRED>
+        <!ATTLIST transform m13 CDATA #REQUIRED>
+        <!ATTLIST transform m20 CDATA #REQUIRED>
+        <!ATTLIST transform m21 CDATA #REQUIRED>
+        <!ATTLIST transform m22 CDATA #REQUIRED>
+        <!ATTLIST transform m23 CDATA #REQUIRED>
+        <!ATTLIST transform m30 CDATA #REQUIRED>
+        <!ATTLIST transform m31 CDATA #REQUIRED>
+        <!ATTLIST transform m32 CDATA #REQUIRED>
+        <!ATTLIST transform m33 CDATA #REQUIRED>
+        ]>
+
+<mesh>
+    <polygons>
+        <polygon>
+            <vertex x="0.121007" y="-0.105592" z="0.84271" r="1" g="1" b="1" a="1" nx="0.433912" ny="-0.88405" nz="0.173714" u="0.158143" v="0.720961">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0626325" y="-0.105592" z="0.869913" r="1" g="1" b="1" a="1" nx="-0.324852" ny="-0.871543" nz="0.367266" u="0.0830975" v="0.742483">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0331896" y="-0.105591" z="0.753087" r="1" g="1" b="1" a="1" nx="-0.333125" ny="-0.758765" nz="-0.559736" u="0.0767209" v="0.699374">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0626325" y="-0.105592" z="0.869913" r="1" g="1" b="1" a="1" nx="-0.324852" ny="-0.871543" nz="0.367266" u="0.164658" v="0.808143">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.150614" y="-2.07124e-07" z="0.89984" r="1" g="1" b="1" a="1" nx="-0.883403" ny="-3.27238e-06" nz="0.468614" u="0.217653" v="0.848779">
+                <skin bone="chicken Spine" weight="0.184843"/>
+                <skin bone="chicken Tail" weight="0.815157"/>
+            </vertex>
+            <vertex x="-0.0563359" y="3.50627e-07" z="0.705854" r="1" g="1" b="1" a="1" nx="-0.471628" ny="1.51918e-06" nz="-0.881798" u="0.124979" v="0.890873">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0563359" y="3.50627e-07" z="0.705854" r="1" g="1" b="1" a="1" nx="-0.471628" ny="1.51918e-06" nz="-0.881798" u="0.124979" v="0.890873">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0331896" y="-0.105591" z="0.753087" r="1" g="1" b="1" a="1" nx="-0.333125" ny="-0.758765" nz="-0.559736" u="0.115857" v="0.836067">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0626325" y="-0.105592" z="0.869913" r="1" g="1" b="1" a="1" nx="-0.324852" ny="-0.871543" nz="0.367266" u="0.164658" v="0.808143">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0331896" y="-0.105591" z="0.753087" r="1" g="1" b="1" a="1" nx="-0.333125" ny="-0.758765" nz="-0.559736" u="0.0767209" v="0.699374">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.156707" y="1.08075e-06" z="0.75255" r="1" g="1" b="1" a="1" nx="0.786911" ny="5.72681e-06" nz="-0.617066" u="0.16869" v="0.654505">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.121007" y="-0.105592" z="0.84271" r="1" g="1" b="1" a="1" nx="0.433912" ny="-0.88405" nz="0.173714" u="0.158143" v="0.720961">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.156707" y="1.08075e-06" z="0.75255" r="1" g="1" b="1" a="1" nx="0.786911" ny="5.72681e-06" nz="-0.617066" u="0.16869" v="0.654505">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0331896" y="-0.105591" z="0.753087" r="1" g="1" b="1" a="1" nx="-0.333125" ny="-0.758765" nz="-0.559736" u="0.0767209" v="0.699374">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0563359" y="3.50627e-07" z="0.705854" r="1" g="1" b="1" a="1" nx="-0.471628" ny="1.51918e-06" nz="-0.881798" u="0.0664343" v="0.644776">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.156707" y="1.08075e-06" z="0.75255" r="1" g="1" b="1" a="1" nx="0.786911" ny="5.72681e-06" nz="-0.617066" u="0.16869" v="0.654505">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.138238" y="0" z="0.913125" r="1" g="1" b="1" a="1" nx="0.620631" ny="-5.0568e-06" nz="0.784103" u="0.217914" v="0.712599">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.121007" y="-0.105592" z="0.84271" r="1" g="1" b="1" a="1" nx="0.433912" ny="-0.88405" nz="0.173714" u="0.158143" v="0.720961">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.138238" y="0" z="0.913125" r="1" g="1" b="1" a="1" nx="0.620631" ny="-5.0568e-06" nz="0.784103" u="0.217914" v="0.712599">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.150614" y="-2.07124e-07" z="0.89984" r="1" g="1" b="1" a="1" nx="-0.883403" ny="-3.27238e-06" nz="0.468614" u="0.217653" v="0.848779">
+                <skin bone="chicken Spine" weight="0.184843"/>
+                <skin bone="chicken Tail" weight="0.815157"/>
+            </vertex>
+            <vertex x="-0.0626325" y="-0.105592" z="0.869913" r="1" g="1" b="1" a="1" nx="-0.324852" ny="-0.871543" nz="0.367266" u="0.164658" v="0.808143">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0626325" y="-0.105592" z="0.869913" r="1" g="1" b="1" a="1" nx="-0.324852" ny="-0.871543" nz="0.367266" u="0.164658" v="0.808143">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.121007" y="-0.105592" z="0.84271" r="1" g="1" b="1" a="1" nx="0.433912" ny="-0.88405" nz="0.173714" u="0.158143" v="0.720961">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.138238" y="0" z="0.913125" r="1" g="1" b="1" a="1" nx="0.620631" ny="-5.0568e-06" nz="0.784103" u="0.217914" v="0.712599">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.121007" y="-0.105592" z="0.84271" r="1" g="1" b="1" a="1" nx="0.433876" ny="-0.884076" nz="0.173669" u="0.158143" v="0.720961">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0626325" y="-0.105592" z="0.869913" r="1" g="1" b="1" a="1" nx="-0.324786" ny="-0.871572" nz="0.367254" u="0.164658" v="0.808143">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0145719" y="-0.17182" z="0.571764" r="1" g="1" b="1" a="1" nx="-0.146575" ny="0.0331785" nz="-0.988643" u="0.0224228" v="0.784583">
+                <skin bone="chicken R UpperArm" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0626325" y="-0.10109" z="0.86731" r="1" g="1" b="1" a="1" nx="-0.0352655" ny="0.970619" nz="-0.238023" u="0.0343455" v="0.97567">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.121007" y="-0.101089" z="0.840106" r="1" g="1" b="1" a="1" nx="-0.0352655" ny="0.970619" nz="-0.238023" u="0.0338541" v="0.888241">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0145719" y="-0.17182" z="0.571764" r="1" g="1" b="1" a="1" nx="-0.146426" ny="0.0332088" nz="-0.988664" u="0.172541" v="0.932105">
+                <skin bone="chicken R UpperArm" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.121007" y="0.105592" z="0.842712" r="1" g="1" b="1" a="1" nx="0.433911" ny="0.884053" nz="0.173703" u="0.277254" v="0.720584">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0331895" y="0.105593" z="0.753088" r="1" g="1" b="1" a="1" nx="-0.333126" ny="0.758771" nz="-0.559727" u="0.359157" v="0.699426">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0626325" y="0.105592" z="0.869915" r="1" g="1" b="1" a="1" nx="-0.324852" ny="0.871537" nz="0.36728" u="0.352563" v="0.74253">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0626325" y="0.105592" z="0.869915" r="1" g="1" b="1" a="1" nx="-0.324852" ny="0.871537" nz="0.36728" u="0.270573" v="0.807752">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0563359" y="3.50627e-07" z="0.705854" r="1" g="1" b="1" a="1" nx="-0.471628" ny="1.51918e-06" nz="-0.881798" u="0.310165" v="0.890736">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.150614" y="-2.07124e-07" z="0.89984" r="1" g="1" b="1" a="1" nx="-0.883403" ny="-3.27238e-06" nz="0.468614" u="0.217653" v="0.848779">
+                <skin bone="chicken Spine" weight="0.184843"/>
+                <skin bone="chicken Tail" weight="0.815157"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0563359" y="3.50627e-07" z="0.705854" r="1" g="1" b="1" a="1" nx="-0.471628" ny="1.51918e-06" nz="-0.881798" u="0.310165" v="0.890736">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0626325" y="0.105592" z="0.869915" r="1" g="1" b="1" a="1" nx="-0.324852" ny="0.871537" nz="0.36728" u="0.270573" v="0.807752">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0331895" y="0.105593" z="0.753088" r="1" g="1" b="1" a="1" nx="-0.333126" ny="0.758771" nz="-0.559727" u="0.319497" v="0.835966">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0331895" y="0.105593" z="0.753088" r="1" g="1" b="1" a="1" nx="-0.333126" ny="0.758771" nz="-0.559727" u="0.359157" v="0.699426">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.121007" y="0.105592" z="0.842712" r="1" g="1" b="1" a="1" nx="0.433911" ny="0.884053" nz="0.173703" u="0.277254" v="0.720584">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.156707" y="1.08075e-06" z="0.75255" r="1" g="1" b="1" a="1" nx="0.786911" ny="5.72681e-06" nz="-0.617066" u="0.267361" v="0.654203">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.156707" y="1.08075e-06" z="0.75255" r="1" g="1" b="1" a="1" nx="0.786911" ny="5.72681e-06" nz="-0.617066" u="0.267361" v="0.654203">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0563359" y="3.50627e-07" z="0.705854" r="1" g="1" b="1" a="1" nx="-0.471628" ny="1.51918e-06" nz="-0.881798" u="0.369653" v="0.644866">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0331895" y="0.105593" z="0.753088" r="1" g="1" b="1" a="1" nx="-0.333126" ny="0.758771" nz="-0.559727" u="0.359157" v="0.699426">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.156707" y="1.08075e-06" z="0.75255" r="1" g="1" b="1" a="1" nx="0.786911" ny="5.72681e-06" nz="-0.617066" u="0.267361" v="0.654203">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.121007" y="0.105592" z="0.842712" r="1" g="1" b="1" a="1" nx="0.433911" ny="0.884053" nz="0.173703" u="0.277254" v="0.720584">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.138238" y="0" z="0.913125" r="1" g="1" b="1" a="1" nx="0.620631" ny="-5.0568e-06" nz="0.784103" u="0.217914" v="0.712599">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.138238" y="0" z="0.913125" r="1" g="1" b="1" a="1" nx="0.620631" ny="-5.0568e-06" nz="0.784103" u="0.217914" v="0.712599">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0626325" y="0.105592" z="0.869915" r="1" g="1" b="1" a="1" nx="-0.324852" ny="0.871537" nz="0.36728" u="0.270573" v="0.807752">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.150614" y="-2.07124e-07" z="0.89984" r="1" g="1" b="1" a="1" nx="-0.883403" ny="-3.27238e-06" nz="0.468614" u="0.217653" v="0.848779">
+                <skin bone="chicken Spine" weight="0.184843"/>
+                <skin bone="chicken Tail" weight="0.815157"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0626325" y="0.105592" z="0.869915" r="1" g="1" b="1" a="1" nx="-0.324852" ny="0.871537" nz="0.36728" u="0.270573" v="0.807752">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.138238" y="0" z="0.913125" r="1" g="1" b="1" a="1" nx="0.620631" ny="-5.0568e-06" nz="0.784103" u="0.217914" v="0.712599">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="0.121007" y="0.105592" z="0.842712" r="1" g="1" b="1" a="1" nx="0.433911" ny="0.884053" nz="0.173703" u="0.277254" v="0.720584">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.121007" y="0.105592" z="0.842712" r="1" g="1" b="1" a="1" nx="0.433881" ny="0.884059" nz="0.173744" u="0.277254" v="0.720584">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0145718" y="0.17182" z="0.571764" r="1" g="1" b="1" a="1" nx="-0.146431" ny="-0.03318" nz="-0.988664" u="0.412577" v="0.784094">
+                <skin bone="chicken L UpperArm" weight="1"/>
+            </vertex>
+            <vertex x="-0.0626325" y="0.105592" z="0.869915" r="1" g="1" b="1" a="1" nx="-0.324833" ny="0.871555" nz="0.367255" u="0.270573" v="0.807752">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0626325" y="0.101089" z="0.867311" r="1" g="1" b="1" a="1" nx="-0.0352538" ny="-0.970619" nz="-0.238024" u="0.0343455" v="0.97567">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0145718" y="0.17182" z="0.571764" r="1" g="1" b="1" a="1" nx="-0.146563" ny="-0.0332099" nz="-0.988644" u="0.172541" v="0.932105">
+                <skin bone="chicken L UpperArm" weight="1"/>
+            </vertex>
+            <vertex x="0.121007" y="0.10109" z="0.840108" r="1" g="1" b="1" a="1" nx="-0.0352538" ny="-0.970619" nz="-0.238024" u="0.0338541" v="0.888241">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.195722" y="-0.429813" z="4.76837e-07" r="1" g="1" b="1" a="1" nx="0.120503" ny="-0.504551" nz="0.854931" u="0.45083" v="0.030819">
+                <skin bone="chicken R Toe0" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="0.417477" y="-0.0487172" z="0" r="1" g="1" b="1" a="1" nx="0.461418" ny="0.176544" nz="0.86944" u="0.654645" v="0.0704945">
+                <skin bone="chicken R Toe0" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="0.105031" y="-0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520021" ny="0.534407" nz="0.666323" u="0.54862" v="0.199844">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.195722" y="-0.429813" z="4.76837e-07" r="1" g="1" b="1" a="1" nx="0.120503" ny="-0.504551" nz="0.854931" u="0.45083" v="0.030819">
+                <skin bone="chicken R Toe0" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="0.105031" y="-0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520021" ny="0.534407" nz="0.666323" u="0.54862" v="0.199844">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="0.000942639" y="-0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271179" ny="-0.833866" nz="0.480759" u="0.48007" v="0.202577">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.171563" y="-0.0153587" z="4.88758e-06" r="1" g="1" b="1" a="1" nx="-0.798376" ny="0.391959" nz="0.457126" u="0.603981" v="0.343647">
+                <skin bone="chicken R Foot" weight="1"/>
+            </vertex>
+            <vertex x="-0.0943271" y="-0.0521386" z="0.153377" r="1" g="1" b="1" a="1" nx="-0.876245" ny="0.419401" nz="0.237272" u="0.538201" v="0.293507">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="0.105031" y="-0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520021" ny="0.534407" nz="0.666323" u="0.54862" v="0.199844">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.417477" y="-0.0487172" z="0" r="1" g="1" b="1" a="1" nx="0.461418" ny="0.176544" nz="0.86944" u="0.654645" v="0.0704945">
+                <skin bone="chicken R Toe0" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.171563" y="-0.0153587" z="4.88758e-06" r="1" g="1" b="1" a="1" nx="-0.798376" ny="0.391959" nz="0.457126" u="0.603981" v="0.343647">
+                <skin bone="chicken R Foot" weight="1"/>
+            </vertex>
+            <vertex x="0.105031" y="-0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520021" ny="0.534407" nz="0.666323" u="0.54862" v="0.199844">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0943271" y="-0.0521386" z="0.153377" r="1" g="1" b="1" a="1" nx="-0.876245" ny="0.419401" nz="0.237272" u="0.45247" v="0.266201">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.171563" y="-0.0153587" z="4.88758e-06" r="1" g="1" b="1" a="1" nx="-0.798376" ny="0.391959" nz="0.457126" u="0.370717" v="0.278835">
+                <skin bone="chicken R Foot" weight="1"/>
+            </vertex>
+            <vertex x="0.000942639" y="-0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271179" ny="-0.833866" nz="0.480759" u="0.48007" v="0.202577">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.171563" y="-0.0153587" z="4.88758e-06" r="1" g="1" b="1" a="1" nx="-0.798376" ny="0.391959" nz="0.457126" u="0.370717" v="0.278835">
+                <skin bone="chicken R Foot" weight="1"/>
+            </vertex>
+            <vertex x="0.195722" y="-0.429813" z="4.76837e-07" r="1" g="1" b="1" a="1" nx="0.120503" ny="-0.504551" nz="0.854931" u="0.45083" v="0.030819">
+                <skin bone="chicken R Toe0" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="0.000942639" y="-0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271179" ny="-0.833866" nz="0.480759" u="0.48007" v="0.202577">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0523957" y="-0.0869848" z="0.491391" r="1" g="1" b="1" a="1" nx="0.130668" ny="-0.975285" nz="0.178171" u="0.919524" v="0.220269">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.105031" y="-0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520021" ny="0.534407" nz="0.666323" u="0.959761" v="0.0488644">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0211532" y="-0.0113771" z="0.491391" r="1" g="1" b="1" a="1" nx="0.684401" ny="0.705952" nz="0.182284" u="0.958517" v="0.214788">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.105031" y="-0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520021" ny="0.534407" nz="0.666323" u="0.959761" v="0.0488644">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0523957" y="-0.0869848" z="0.491391" r="1" g="1" b="1" a="1" nx="0.130668" ny="-0.975285" nz="0.178171" u="0.919524" v="0.220269">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.000942639" y="-0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271179" ny="-0.833866" nz="0.480759" u="0.891622" v="0.0572373">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0211532" y="-0.0113771" z="0.491391" r="1" g="1" b="1" a="1" nx="0.684401" ny="0.705952" nz="0.182284" u="0.830771" v="0.244839">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0943271" y="-0.0521386" z="0.153377" r="1" g="1" b="1" a="1" nx="-0.876245" ny="0.419401" nz="0.237272" u="0.826002" v="0.0808318">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.12497" y="-0.0244972" z="0.491391" r="1" g="1" b="1" a="1" nx="-0.935289" ny="0.324838" nz="0.140406" u="0.87674" v="0.230689">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0943271" y="-0.0521386" z="0.153377" r="1" g="1" b="1" a="1" nx="-0.876245" ny="0.419401" nz="0.237272" u="0.826002" v="0.0808318">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0211532" y="-0.0113771" z="0.491391" r="1" g="1" b="1" a="1" nx="0.684401" ny="0.705952" nz="0.182284" u="0.830771" v="0.244839">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.105031" y="-0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520021" ny="0.534407" nz="0.666323" u="0.738933" v="0.113391">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.12497" y="-0.0244972" z="0.491391" r="1" g="1" b="1" a="1" nx="-0.935289" ny="0.324838" nz="0.140406" u="0.87674" v="0.230689">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.000942639" y="-0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271179" ny="-0.833866" nz="0.480759" u="0.891622" v="0.0572373">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0523957" y="-0.0869848" z="0.491391" r="1" g="1" b="1" a="1" nx="0.130668" ny="-0.975285" nz="0.178171" u="0.919524" v="0.220269">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.000942639" y="-0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271179" ny="-0.833866" nz="0.480759" u="0.891622" v="0.0572373">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.12497" y="-0.0244972" z="0.491391" r="1" g="1" b="1" a="1" nx="-0.935289" ny="0.324838" nz="0.140406" u="0.87674" v="0.230689">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0943271" y="-0.0521386" z="0.153377" r="1" g="1" b="1" a="1" nx="-0.876245" ny="0.419401" nz="0.237272" u="0.826002" v="0.0808318">
+                <skin bone="chicken R Calf" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0523957" y="-0.0869848" z="0.491391" r="1" g="1" b="1" a="1" nx="0.130668" ny="-0.975285" nz="0.178171" u="0.919524" v="0.220269">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0211532" y="-0.0113771" z="0.491391" r="1" g="1" b="1" a="1" nx="0.684401" ny="0.705952" nz="0.182284" u="0.958517" v="0.214788">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0109843" y="-0.0867868" z="0.819909" r="1" g="1" b="1" a="1" nx="0.161536" ny="-0.135085" nz="0.977578" u="0.937464" v="0.405961">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0211532" y="-0.0113771" z="0.491391" r="1" g="1" b="1" a="1" nx="0.684401" ny="0.705952" nz="0.182284" u="0.830771" v="0.244839">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.12497" y="-0.0244972" z="0.491391" r="1" g="1" b="1" a="1" nx="-0.935289" ny="0.324838" nz="0.140406" u="0.87674" v="0.230689">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0109843" y="-0.0867868" z="0.819909" r="1" g="1" b="1" a="1" nx="0.161536" ny="-0.135085" nz="0.977578" u="0.937464" v="0.405961">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.12497" y="-0.0244972" z="0.491391" r="1" g="1" b="1" a="1" nx="-0.935289" ny="0.324838" nz="0.140406" u="0.87674" v="0.230689">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0523957" y="-0.0869848" z="0.491391" r="1" g="1" b="1" a="1" nx="0.130668" ny="-0.975285" nz="0.178171" u="0.919524" v="0.220269">
+                <skin bone="chicken R Thigh" weight="0.5"/>
+                <skin bone="chicken R Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0109843" y="-0.0867868" z="0.819909" r="1" g="1" b="1" a="1" nx="0.161536" ny="-0.135085" nz="0.977578" u="0.937464" v="0.405961">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.195722" y="-0.429813" z="4.76837e-07" r="1" g="1" b="1" a="1" nx="0.120503" ny="-0.504551" nz="0.854931" u="0.45083" v="0.030819">
+                <skin bone="chicken R Toe0" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.171563" y="-0.0153587" z="4.88758e-06" r="1" g="1" b="1" a="1" nx="-0.798376" ny="0.391959" nz="0.457126" u="0.370717" v="0.278835">
+                <skin bone="chicken R Foot" weight="1"/>
+            </vertex>
+            <vertex x="0.417477" y="-0.0487172" z="0" r="1" g="1" b="1" a="1" nx="0.461418" ny="0.176544" nz="0.86944" u="0.243301" v="0.0330126">
+                <skin bone="chicken R Toe0" weight="0.5"/>
+                <skin bone="chicken R Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.195722" y="0.429813" z="4.17233e-07" r="1" g="1" b="1" a="1" nx="0.120476" ny="0.504558" nz="0.854931" u="0.45083" v="0.030819">
+                <skin bone="chicken L Toe0" weight="0.5"/>
+                <skin bone="chicken L Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="0.105031" y="0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520022" ny="-0.534407" nz="0.666323" u="0.54862" v="0.199844">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.417477" y="0.0487171" z="-2.38419e-07" r="1" g="1" b="1" a="1" nx="0.461431" ny="-0.176512" nz="0.869439" u="0.654645" v="0.0704945">
+                <skin bone="chicken L Toe0" weight="0.5"/>
+                <skin bone="chicken L Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.195722" y="0.429813" z="4.17233e-07" r="1" g="1" b="1" a="1" nx="0.120476" ny="0.504558" nz="0.854931" u="0.45083" v="0.030819">
+                <skin bone="chicken L Toe0" weight="0.5"/>
+                <skin bone="chicken L Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="0.000942669" y="0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271178" ny="0.833866" nz="0.480759" u="0.48007" v="0.202577">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.105031" y="0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520022" ny="-0.534407" nz="0.666323" u="0.54862" v="0.199844">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.171563" y="0.0153588" z="4.94719e-06" r="1" g="1" b="1" a="1" nx="-0.800202" ny="-0.388205" nz="0.457137" u="0.603981" v="0.343647">
+                <skin bone="chicken L Foot" weight="1"/>
+            </vertex>
+            <vertex x="0.105031" y="0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520022" ny="-0.534407" nz="0.666323" u="0.54862" v="0.199844">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0943271" y="0.0521387" z="0.153377" r="1" g="1" b="1" a="1" nx="-0.876245" ny="-0.4194" nz="0.237272" u="0.538201" v="0.293507">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.417477" y="0.0487171" z="-2.38419e-07" r="1" g="1" b="1" a="1" nx="0.461431" ny="-0.176512" nz="0.869439" u="0.654645" v="0.0704945">
+                <skin bone="chicken L Toe0" weight="0.5"/>
+                <skin bone="chicken L Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="0.105031" y="0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520022" ny="-0.534407" nz="0.666323" u="0.54862" v="0.199844">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.171563" y="0.0153588" z="4.94719e-06" r="1" g="1" b="1" a="1" nx="-0.800202" ny="-0.388205" nz="0.457137" u="0.603981" v="0.343647">
+                <skin bone="chicken L Foot" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0943271" y="0.0521387" z="0.153377" r="1" g="1" b="1" a="1" nx="-0.876245" ny="-0.4194" nz="0.237272" u="0.45247" v="0.266201">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.000942669" y="0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271178" ny="0.833866" nz="0.480759" u="0.48007" v="0.202577">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.171563" y="0.0153588" z="4.94719e-06" r="1" g="1" b="1" a="1" nx="-0.800202" ny="-0.388205" nz="0.457137" u="0.370717" v="0.278835">
+                <skin bone="chicken L Foot" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.171563" y="0.0153588" z="4.94719e-06" r="1" g="1" b="1" a="1" nx="-0.800202" ny="-0.388205" nz="0.457137" u="0.370717" v="0.278835">
+                <skin bone="chicken L Foot" weight="1"/>
+            </vertex>
+            <vertex x="0.000942669" y="0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271178" ny="0.833866" nz="0.480759" u="0.48007" v="0.202577">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.195722" y="0.429813" z="4.17233e-07" r="1" g="1" b="1" a="1" nx="0.120476" ny="0.504558" nz="0.854931" u="0.45083" v="0.030819">
+                <skin bone="chicken L Toe0" weight="0.5"/>
+                <skin bone="chicken L Foot" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0523956" y="0.0869849" z="0.491391" r="1" g="1" b="1" a="1" nx="0.13067" ny="0.975285" nz="0.17817" u="0.919801" v="0.220016">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0211532" y="0.0113772" z="0.491391" r="1" g="1" b="1" a="1" nx="0.6844" ny="-0.705953" nz="0.182284" u="0.958794" v="0.214535">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.105031" y="0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520022" ny="-0.534407" nz="0.666323" u="0.960038" v="0.0486117">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.105031" y="0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520022" ny="-0.534407" nz="0.666323" u="0.960038" v="0.0486117">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.000942669" y="0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271178" ny="0.833866" nz="0.480759" u="0.8919" v="0.0569845">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0523956" y="0.0869849" z="0.491391" r="1" g="1" b="1" a="1" nx="0.13067" ny="0.975285" nz="0.17817" u="0.919801" v="0.220016">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0211532" y="0.0113772" z="0.491391" r="1" g="1" b="1" a="1" nx="0.6844" ny="-0.705953" nz="0.182284" u="0.831049" v="0.244586">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.12497" y="0.0244974" z="0.491391" r="1" g="1" b="1" a="1" nx="-0.93529" ny="-0.324837" nz="0.140406" u="0.877017" v="0.230436">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0943271" y="0.0521387" z="0.153377" r="1" g="1" b="1" a="1" nx="-0.876245" ny="-0.4194" nz="0.237272" u="0.82628" v="0.080579">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0943271" y="0.0521387" z="0.153377" r="1" g="1" b="1" a="1" nx="-0.876245" ny="-0.4194" nz="0.237272" u="0.82628" v="0.080579">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.105031" y="0.0620166" z="0.16851" r="1" g="1" b="1" a="1" nx="0.520022" ny="-0.534407" nz="0.666323" u="0.739211" v="0.113138">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0211532" y="0.0113772" z="0.491391" r="1" g="1" b="1" a="1" nx="0.6844" ny="-0.705953" nz="0.182284" u="0.831049" v="0.244586">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.12497" y="0.0244974" z="0.491391" r="1" g="1" b="1" a="1" nx="-0.93529" ny="-0.324837" nz="0.140406" u="0.877017" v="0.230436">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0523956" y="0.0869849" z="0.491391" r="1" g="1" b="1" a="1" nx="0.13067" ny="0.975285" nz="0.17817" u="0.919801" v="0.220016">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="0.000942669" y="0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271178" ny="0.833866" nz="0.480759" u="0.8919" v="0.0569845">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.000942669" y="0.163808" z="0.168511" r="1" g="1" b="1" a="1" nx="-0.271178" ny="0.833866" nz="0.480759" u="0.8919" v="0.0569845">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0943271" y="0.0521387" z="0.153377" r="1" g="1" b="1" a="1" nx="-0.876245" ny="-0.4194" nz="0.237272" u="0.82628" v="0.080579">
+                <skin bone="chicken L Foot" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.12497" y="0.0244974" z="0.491391" r="1" g="1" b="1" a="1" nx="-0.93529" ny="-0.324837" nz="0.140406" u="0.877017" v="0.230436">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0523956" y="0.0869849" z="0.491391" r="1" g="1" b="1" a="1" nx="0.13067" ny="0.975285" nz="0.17817" u="0.919801" v="0.220016">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0109843" y="0.0867874" z="0.81991" r="1" g="1" b="1" a="1" nx="0.161338" ny="0.134785" nz="0.977652" u="0.937742" v="0.405709">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0211532" y="0.0113772" z="0.491391" r="1" g="1" b="1" a="1" nx="0.6844" ny="-0.705953" nz="0.182284" u="0.958794" v="0.214535">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0211532" y="0.0113772" z="0.491391" r="1" g="1" b="1" a="1" nx="0.6844" ny="-0.705953" nz="0.182284" u="0.831049" v="0.244586">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0109843" y="0.0867874" z="0.81991" r="1" g="1" b="1" a="1" nx="0.161338" ny="0.134785" nz="0.977652" u="0.937742" v="0.405709">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.12497" y="0.0244974" z="0.491391" r="1" g="1" b="1" a="1" nx="-0.93529" ny="-0.324837" nz="0.140406" u="0.877017" v="0.230436">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.12497" y="0.0244974" z="0.491391" r="1" g="1" b="1" a="1" nx="-0.93529" ny="-0.324837" nz="0.140406" u="0.877017" v="0.230436">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.0109843" y="0.0867874" z="0.81991" r="1" g="1" b="1" a="1" nx="0.161338" ny="0.134785" nz="0.977652" u="0.937742" v="0.405709">
+                <skin bone="chicken Spine" weight="1"/>
+            </vertex>
+            <vertex x="-0.0523956" y="0.0869849" z="0.491391" r="1" g="1" b="1" a="1" nx="0.13067" ny="0.975285" nz="0.17817" u="0.919801" v="0.220016">
+                <skin bone="chicken L Thigh" weight="0.5"/>
+                <skin bone="chicken L Calf" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.195722" y="0.429813" z="4.17233e-07" r="1" g="1" b="1" a="1" nx="0.120476" ny="0.504558" nz="0.854931" u="0.45083" v="0.030819">
+                <skin bone="chicken L Toe0" weight="0.5"/>
+                <skin bone="chicken L Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="0.417477" y="0.0487171" z="-2.38419e-07" r="1" g="1" b="1" a="1" nx="0.461431" ny="-0.176512" nz="0.869439" u="0.243301" v="0.0330126">
+                <skin bone="chicken L Toe0" weight="0.5"/>
+                <skin bone="chicken L Foot" weight="0.5"/>
+            </vertex>
+            <vertex x="-0.171563" y="0.0153588" z="4.94719e-06" r="1" g="1" b="1" a="1" nx="-0.800202" ny="-0.388205" nz="0.457137" u="0.370717" v="0.278835">
+                <skin bone="chicken L Foot" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.136876" y="2.79114e-07" z="0.838719" r="1" g="1" b="1" a="1" nx="0.0519537" ny="3.91804e-06" nz="-0.998649" u="0.533406" v="0.642843">
+                <skin bone="chicken Spine" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.145296" y="-0.0558019" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.0282271" ny="-0.890919" nz="-0.453285" u="0.478698" v="0.824356">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.0271364" y="0" z="1.38822" r="1" g="1" b="1" a="1" nx="-0.988392" ny="4.35124e-07" nz="0.151927" u="0.524233" v="0.905711">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.136876" y="2.79114e-07" z="0.838719" r="1" g="1" b="1" a="1" nx="0.0519537" ny="3.91804e-06" nz="-0.998649" u="0.533406" v="0.642843">
+                <skin bone="chicken Spine" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.145296" y="0.0558017" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.028227" ny="0.890914" nz="-0.453295" u="0.430961" v="0.802358">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.145296" y="-0.0558019" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.0282271" ny="-0.890919" nz="-0.453285" u="0.478698" v="0.824356">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.136876" y="2.79114e-07" z="0.838719" r="1" g="1" b="1" a="1" nx="0.0519537" ny="3.91804e-06" nz="-0.998649" u="0.533406" v="0.642843">
+                <skin bone="chicken Spine" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.0271364" y="0" z="1.38822" r="1" g="1" b="1" a="1" nx="-0.988392" ny="4.35124e-07" nz="0.151927" u="0.524233" v="0.905711">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.145296" y="0.0558017" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.028227" ny="0.890914" nz="-0.453295" u="0.577116" v="0.828213">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.145296" y="-0.0558019" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.0282271" ny="-0.890919" nz="-0.453285" u="0.577963" v="0.776563">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.145296" y="0.0558017" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.028227" ny="0.890914" nz="-0.453295" u="0.577116" v="0.828213">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.617072" y="1.27837e-05" z="1.32827" r="1" g="1" b="1" a="1" nx="0.991867" ny="4.13496e-05" nz="-0.127275" u="0.801244" v="0.783275">
+                <skin bone="chicken Ponytail1" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.336084" y="-0.13018" z="1.33106" r="1" g="1" b="1" a="1" nx="0.154329" ny="-0.974864" nz="-0.160695" u="0.678088" v="0.862253">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+            <vertex x="0.145296" y="-0.0558019" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.0282271" ny="-0.890919" nz="-0.453285" u="0.577116" v="0.828213">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.617072" y="1.27837e-05" z="1.32827" r="1" g="1" b="1" a="1" nx="0.991867" ny="4.13496e-05" nz="-0.127275" u="0.801244" v="0.783275">
+                <skin bone="chicken Ponytail1" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.145296" y="-0.0558019" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.0282271" ny="-0.890919" nz="-0.453285" u="0.577116" v="0.828213">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.336084" y="-0.13018" z="1.33106" r="1" g="1" b="1" a="1" nx="0.154329" ny="-0.974864" nz="-0.160695" u="0.678088" v="0.862253">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+            <vertex x="0.0694966" y="0" z="1.52923" r="1" g="1" b="1" a="1" nx="-0.654895" ny="-7.74547e-06" nz="0.75572" u="0.54949" v="0.970073">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.336084" y="0.130191" z="1.3311" r="1" g="1" b="1" a="1" nx="0.154312" ny="0.974911" nz="-0.160428" u="0.678088" v="0.862253">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+            <vertex x="0.0694966" y="0" z="1.52923" r="1" g="1" b="1" a="1" nx="-0.654895" ny="-7.74547e-06" nz="0.75572" u="0.54949" v="0.970073">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.336084" y="-2.47468e-05" z="1.51787" r="1" g="1" b="1" a="1" nx="0.277044" ny="-0.000187362" nz="0.960857" u="0.675154" v="0.969305">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.336084" y="0.130191" z="1.3311" r="1" g="1" b="1" a="1" nx="0.154312" ny="0.974911" nz="-0.160428" u="0.678088" v="0.862253">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+            <vertex x="0.617072" y="1.27837e-05" z="1.32827" r="1" g="1" b="1" a="1" nx="0.991867" ny="4.13496e-05" nz="-0.127275" u="0.801244" v="0.783275">
+                <skin bone="chicken Ponytail1" weight="1"/>
+            </vertex>
+            <vertex x="0.145296" y="0.0558017" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.028227" ny="0.890914" nz="-0.453295" u="0.577116" v="0.828213">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0694966" y="0" z="1.52923" r="1" g="1" b="1" a="1" nx="-0.654895" ny="-7.74547e-06" nz="0.75572" u="0.54949" v="0.970073">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.336084" y="0.130191" z="1.3311" r="1" g="1" b="1" a="1" nx="0.154312" ny="0.974911" nz="-0.160428" u="0.678088" v="0.862253">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+            <vertex x="0.145296" y="0.0558017" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.028227" ny="0.890914" nz="-0.453295" u="0.577116" v="0.828213">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.336084" y="0.130191" z="1.3311" r="1" g="1" b="1" a="1" nx="0.154312" ny="0.974911" nz="-0.160428" u="0.678088" v="0.862253">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+            <vertex x="0.336084" y="-2.47468e-05" z="1.51787" r="1" g="1" b="1" a="1" nx="0.277044" ny="-0.000187362" nz="0.960857" u="0.675154" v="0.969305">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+            <vertex x="0.617072" y="1.27837e-05" z="1.32827" r="1" g="1" b="1" a="1" nx="0.991867" ny="4.13496e-05" nz="-0.127275" u="0.819197" v="0.900145">
+                <skin bone="chicken Ponytail1" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.336084" y="-2.47468e-05" z="1.51787" r="1" g="1" b="1" a="1" nx="0.277044" ny="-0.000187362" nz="0.960857" u="0.675154" v="0.969305">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+            <vertex x="0.336084" y="-0.13018" z="1.33106" r="1" g="1" b="1" a="1" nx="0.154329" ny="-0.974864" nz="-0.160695" u="0.678088" v="0.862253">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+            <vertex x="0.617072" y="1.27837e-05" z="1.32827" r="1" g="1" b="1" a="1" nx="0.991867" ny="4.13496e-05" nz="-0.127275" u="0.819197" v="0.900145">
+                <skin bone="chicken Ponytail1" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.336084" y="-0.13018" z="1.33106" r="1" g="1" b="1" a="1" nx="0.154329" ny="-0.974864" nz="-0.160695" u="0.678088" v="0.862253">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+            <vertex x="0.336084" y="-2.47468e-05" z="1.51787" r="1" g="1" b="1" a="1" nx="0.277044" ny="-0.000187362" nz="0.960857" u="0.675154" v="0.969305">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Ponytail1" weight="0.5"/>
+            </vertex>
+            <vertex x="0.0694966" y="0" z="1.52923" r="1" g="1" b="1" a="1" nx="-0.654895" ny="-7.74547e-06" nz="0.75572" u="0.54949" v="0.970073">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0694966" y="0" z="1.52923" r="1" g="1" b="1" a="1" nx="-0.654895" ny="-7.74547e-06" nz="0.75572" u="0.54949" v="0.970073">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0271364" y="0" z="1.38822" r="1" g="1" b="1" a="1" nx="-0.988392" ny="4.35124e-07" nz="0.151927" u="0.524233" v="0.905711">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.145296" y="-0.0558019" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.0282271" ny="-0.890919" nz="-0.453285" u="0.577116" v="0.828213">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0271364" y="0" z="1.38822" r="1" g="1" b="1" a="1" nx="-0.988392" ny="4.35124e-07" nz="0.151927" u="0.524233" v="0.905711">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+            <vertex x="0.0694966" y="0" z="1.52923" r="1" g="1" b="1" a="1" nx="-0.654895" ny="-7.74547e-06" nz="0.75572" u="0.54949" v="0.970073">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.145296" y="0.0558017" z="1.23728" r="1" g="1" b="1" a="1" nx="-0.028227" ny="0.890914" nz="-0.453295" u="0.577116" v="0.828213">
+                <skin bone="chicken Head" weight="0.5"/>
+                <skin bone="chicken Neck" weight="0.5"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0604872" y="-0.121513" z="1.3994" r="1" g="1" b="1" a="1" nx="-0.536886" ny="-0.81122" nz="-0.23168" u="0.940476" v="0.695791">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0790882" y="-0.0493496" z="1.51118" r="1" g="1" b="1" a="1" nx="-0.320914" ny="0.0347499" nz="0.946471" u="0.900959" v="0.745795">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0447356" y="0.00592185" z="1.3978" r="1" g="1" b="1" a="1" nx="-0.943097" ny="0.310563" nz="-0.118823" u="0.96238" v="0.752285">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0604872" y="-0.121513" z="1.3994" r="1" g="1" b="1" a="1" nx="-0.536886" ny="-0.81122" nz="-0.23168" u="0.940476" v="0.695791">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0447356" y="0.00592185" z="1.3978" r="1" g="1" b="1" a="1" nx="-0.943097" ny="0.310563" nz="-0.118823" u="0.974662" v="0.645889">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.139454" y="-0.0366605" z="1.33148" r="1" g="1" b="1" a="1" nx="0.244536" ny="-0.381796" nz="-0.89131" u="0.917329" v="0.636926">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0604872" y="-0.121513" z="1.3994" r="1" g="1" b="1" a="1" nx="-0.536886" ny="-0.81122" nz="-0.23168" u="0.940476" v="0.695791">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.139454" y="-0.0366605" z="1.33148" r="1" g="1" b="1" a="1" nx="0.244536" ny="-0.381796" nz="-0.89131" u="0.917329" v="0.636926">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.184991" y="-0.0961142" z="1.44302" r="1" g="1" b="1" a="1" nx="0.815756" ny="-0.529846" nz="0.231959" u="0.878011" v="0.686561">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0604872" y="-0.121513" z="1.3994" r="1" g="1" b="1" a="1" nx="-0.536886" ny="-0.81122" nz="-0.23168" u="0.940476" v="0.695791">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.184991" y="-0.0961142" z="1.44302" r="1" g="1" b="1" a="1" nx="0.815756" ny="-0.529846" nz="0.231959" u="0.878011" v="0.686561">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0790882" y="-0.0493496" z="1.51118" r="1" g="1" b="1" a="1" nx="-0.320914" ny="0.0347499" nz="0.946471" u="0.900959" v="0.745795">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.158055" y="-0.00785452" z="1.44326" r="1" g="1" b="1" a="1" nx="0.817693" ny="0.0481775" nz="0.573635" u="0.923819" v="0.795143">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0447356" y="0.00592185" z="1.3978" r="1" g="1" b="1" a="1" nx="-0.943097" ny="0.310563" nz="-0.118823" u="0.96238" v="0.752285">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0790882" y="-0.0493496" z="1.51118" r="1" g="1" b="1" a="1" nx="-0.320914" ny="0.0347499" nz="0.946471" u="0.900959" v="0.745795">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.158055" y="-0.00785452" z="1.44326" r="1" g="1" b="1" a="1" nx="0.817693" ny="0.0481775" nz="0.573635" u="0.861461" v="0.642399">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.184991" y="-0.0961142" z="1.44302" r="1" g="1" b="1" a="1" nx="0.815756" ny="-0.529846" nz="0.231959" u="0.878011" v="0.686561">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.139454" y="-0.0366605" z="1.33148" r="1" g="1" b="1" a="1" nx="0.244536" ny="-0.381796" nz="-0.89131" u="0.917329" v="0.636926">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.158055" y="-0.00785452" z="1.44326" r="1" g="1" b="1" a="1" nx="0.817693" ny="0.0481775" nz="0.573635" u="0.847127" v="0.727">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0790882" y="-0.0493496" z="1.51118" r="1" g="1" b="1" a="1" nx="-0.320914" ny="0.0347499" nz="0.946471" u="0.900959" v="0.745795">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.184991" y="-0.0961142" z="1.44302" r="1" g="1" b="1" a="1" nx="0.815756" ny="-0.529846" nz="0.231959" u="0.878011" v="0.686561">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0604872" y="0.121513" z="1.3994" r="1" g="1" b="1" a="1" nx="-0.536884" ny="0.811221" nz="-0.23168" u="0.875002" v="0.883971">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0447355" y="-0.00592212" z="1.3978" r="1" g="1" b="1" a="1" nx="-0.949423" ny="-0.301982" nz="-0.0860381" u="0.857092" v="0.941856">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0790882" y="0.0493492" z="1.51118" r="1" g="1" b="1" a="1" nx="-0.33273" ny="-0.00122223" nz="0.943021" u="0.91791" v="0.931096">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0604872" y="0.121513" z="1.3994" r="1" g="1" b="1" a="1" nx="-0.536884" ny="0.811221" nz="-0.23168" u="0.875002" v="0.883971">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.139454" y="0.0366602" z="1.33148" r="1" g="1" b="1" a="1" nx="0.298047" ny="0.366961" nz="-0.881197" u="0.893986" v="0.823635">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0447355" y="-0.00592212" z="1.3978" r="1" g="1" b="1" a="1" nx="-0.949423" ny="-0.301982" nz="-0.0860381" u="0.837418" v="0.836576">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0604872" y="0.121513" z="1.3994" r="1" g="1" b="1" a="1" nx="-0.536884" ny="0.811221" nz="-0.23168" u="0.875002" v="0.883971">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.184991" y="0.0961137" z="1.44302" r="1" g="1" b="1" a="1" nx="0.807479" ny="0.543102" nz="0.230256" u="0.93667" v="0.870407">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.139454" y="0.0366602" z="1.33148" r="1" g="1" b="1" a="1" nx="0.298047" ny="0.366961" nz="-0.881197" u="0.893986" v="0.823635">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0604872" y="0.121513" z="1.3994" r="1" g="1" b="1" a="1" nx="-0.536884" ny="0.811221" nz="-0.23168" u="0.875002" v="0.883971">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0790882" y="0.0493492" z="1.51118" r="1" g="1" b="1" a="1" nx="-0.33273" ny="-0.00122223" nz="0.943021" u="0.91791" v="0.931096">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.184991" y="0.0961137" z="1.44302" r="1" g="1" b="1" a="1" nx="0.807479" ny="0.543102" nz="0.230256" u="0.93667" v="0.870407">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.158055" y="-0.00785452" z="1.44326" r="1" g="1" b="1" a="1" nx="0.817688" ny="0.0482091" nz="0.57364" u="0.898548" v="0.981919">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0790882" y="0.0493492" z="1.51118" r="1" g="1" b="1" a="1" nx="-0.33273" ny="-0.00122223" nz="0.943021" u="0.91791" v="0.931096">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0447355" y="-0.00592212" z="1.3978" r="1" g="1" b="1" a="1" nx="-0.949423" ny="-0.301982" nz="-0.0860381" u="0.857092" v="0.941856">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.158055" y="-0.00785452" z="1.44326" r="1" g="1" b="1" a="1" nx="0.817688" ny="0.0482091" nz="0.57364" u="0.950099" v="0.825198">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.139454" y="0.0366602" z="1.33148" r="1" g="1" b="1" a="1" nx="0.298047" ny="0.366961" nz="-0.881197" u="0.893986" v="0.823635">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.184991" y="0.0961137" z="1.44302" r="1" g="1" b="1" a="1" nx="0.807479" ny="0.543102" nz="0.230256" u="0.93667" v="0.870407">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.158055" y="-0.00785452" z="1.44326" r="1" g="1" b="1" a="1" nx="0.817688" ny="0.0482091" nz="0.57364" u="0.9703" v="0.908592">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.184991" y="0.0961137" z="1.44302" r="1" g="1" b="1" a="1" nx="0.807479" ny="0.543102" nz="0.230256" u="0.93667" v="0.870407">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0790882" y="0.0493492" z="1.51118" r="1" g="1" b="1" a="1" nx="-0.33273" ny="-0.00122223" nz="0.943021" u="0.91791" v="0.931096">
+                <skin bone="chicken Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.133843" y="-0.510607" z="0.880933" r="1" g="1" b="1" a="1" nx="-0.90467" ny="0" nz="-0.426113" u="0.491825" v="0.611637">
+                <skin bone="chicken Tail" weight="0.833333"/>
+                <skin bone="chicken Spine" weight="0.166667"/>
+            </vertex>
+            <vertex x="-0.532396" y="0" z="1.72709" r="1" g="1" b="1" a="1" nx="-0.90467" ny="0" nz="-0.426113" u="0.732305" v="0.171142">
+                <skin bone="chicken Tail" weight="1"/>
+            </vertex>
+            <vertex x="-0.133843" y="0.510607" z="0.880933" r="1" g="1" b="1" a="1" nx="-0.90467" ny="0" nz="-0.426113" u="0.972787" v="0.611637">
+                <skin bone="chicken Tail" weight="0.833333"/>
+                <skin bone="chicken Spine" weight="0.166667"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.134748" y="0.510607" z="0.880507" r="1" g="1" b="1" a="1" nx="0.904669" ny="0" nz="0.426114" u="0.506952" v="0.612057">
+                <skin bone="chicken Tail" weight="0.833333"/>
+                <skin bone="chicken Spine" weight="0.166667"/>
+            </vertex>
+            <vertex x="-0.5333" y="0" z="1.72666" r="1" g="1" b="1" a="1" nx="0.904669" ny="0" nz="0.426114" u="0.266471" v="0.171562">
+                <skin bone="chicken Tail" weight="1"/>
+            </vertex>
+            <vertex x="-0.134748" y="-0.510607" z="0.880507" r="1" g="1" b="1" a="1" nx="0.904669" ny="0" nz="0.426114" u="0.0259905" v="0.612057">
+                <skin bone="chicken Tail" weight="0.833333"/>
+                <skin bone="chicken Spine" weight="0.166667"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0913953" y="0.135402" z="1.35912" r="0" g="0" b="0" a="0" nx="0.0258291" ny="0.903053" nz="0.428751" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.0082147">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.139899" y="0.0885817" z="1.41277" r="0" g="0" b="0" a="0" nx="0.281232" ny="0.629663" nz="0.724177" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0456178" y="0.144784" z="1.30939" r="0" g="0" b="0" a="0" nx="-0.129398" ny="0.991586" nz="-0.00362681" u="0.00631368" v="0.0701934">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.140355" y="0.155211" z="1.20766" r="0" g="0" b="0" a="0" nx="-0.139742" ny="0.990088" nz="-0.0140609" u="0.00631368" v="0.0105971">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0961246" y="0.13586" z="1.16147" r="0" g="0" b="0" a="0" nx="-0.434012" ny="0.849329" nz="-0.300456" u="0.0354835" v="0.0105971">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0456178" y="0.144784" z="1.30939" r="0" g="0" b="0" a="0" nx="-0.129398" ny="0.991586" nz="-0.00362681" u="0.00631368" v="0.0701934">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0961246" y="0.13586" z="1.16147" r="0" g="0" b="0" a="0" nx="-0.434012" ny="0.849329" nz="-0.300456" u="0.0354835" v="0.0105971">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.00253038" y="0.124593" z="1.26371" r="0" g="0" b="0" a="0" nx="-0.431734" ny="0.85125" nz="-0.298295" u="0.0354835" v="0.0701932">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.00253038" y="0.124593" z="1.26371" r="0" g="0" b="0" a="0" nx="-0.562674" ny="0.809562" nz="-0.167354" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.037141" y="0.0653283" z="1.22266" r="0" g="0" b="0" a="0" nx="-0.814025" ny="0.421428" nz="-0.399702" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.00821468">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0467097" y="-0.0146141" z="1.21454" r="0" g="0" b="0" a="0" nx="-0.78718" ny="-0.163275" nz="-0.594717" u="0.117838" v="0.0701929">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0375085" y="-0.0202364" z="1.10452" r="0" g="0" b="0" a="0" nx="-0.787491" ny="-0.16032" nz="-0.59511" u="0.117838" v="0.0105969">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.066351" y="-0.102198" z="1.13778" r="0" g="0" b="0" a="0" nx="-0.602242" ny="-0.686121" nz="-0.408097" u="0.158927" v="0.0105969">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0467097" y="-0.0146141" z="1.21454" r="0" g="0" b="0" a="0" nx="-0.78718" ny="-0.163275" nz="-0.594717" u="0.117838" v="0.0701929">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.066351" y="-0.102198" z="1.13778" r="0" g="0" b="0" a="0" nx="-0.602242" ny="-0.686121" nz="-0.408097" u="0.158927" v="0.0105969">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.0212532" y="-0.0869115" z="1.24386" r="0" g="0" b="0" a="0" nx="-0.598024" ny="-0.692194" nz="-0.404025" u="0.158927" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0913953" y="0.135402" z="1.35912" r="0" g="0" b="0" a="0" nx="0.0258291" ny="0.903053" nz="0.428751" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0456178" y="0.144784" z="1.30939" r="0" g="0" b="0" a="0" nx="-0.264979" ny="0.955702" nz="0.128137" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.0082147">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0697335" y="-0.136885" z="1.3433" r="0" g="0" b="0" a="0" nx="-0.0252233" ny="-0.986601" nz="0.161191" u="0.227412" v="0.0701925">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.172145" y="-0.153408" z="1.25152" r="0" g="0" b="0" a="0" nx="-0.0233026" ny="-0.986324" nz="0.163163" u="0.227411" v="0.0100869">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.216376" y="-0.134515" z="1.29771" r="0" g="0" b="0" a="0" nx="0.253638" ny="-0.856146" nz="0.450202" u="0.199067" v="0.0100869">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0697335" y="-0.136885" z="1.3433" r="0" g="0" b="0" a="0" nx="-0.0252233" ny="-0.986601" nz="0.161191" u="0.227412" v="0.0701925">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.216376" y="-0.134515" z="1.29771" r="0" g="0" b="0" a="0" nx="0.253638" ny="-0.856146" nz="0.450202" u="0.199067" v="0.0100869">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.110576" y="-0.118609" z="1.3867" r="0" g="0" b="0" a="0" nx="0.253905" ny="-0.855922" nz="0.450478" u="0.199067" v="0.0701925">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.162788" y="0.0134685" z="1.43952" r="0" g="0" b="0" a="0" nx="0.41155" ny="0.107877" nz="0.90498" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.00821468">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.150269" y="-0.0641629" z="1.42808" r="0" g="0" b="0" a="0" nx="0.322726" ny="-0.458564" nz="0.82799" u="0.242381" v="0.0469211">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0268163" y="-0.1295" z="1.29675" r="0" g="0" b="0" a="0" nx="-0.446722" ny="-0.894668" nz="-0.00287719" u="0.242381" v="0.0240197">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.0082147">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.0212532" y="-0.0869115" z="1.24386" r="0" g="0" b="0" a="0" nx="-0.712467" ny="-0.644894" nz="-0.27659" u="0.242381" v="0.0469211">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.110576" y="-0.118609" z="1.3867" r="0" g="0" b="0" a="0" nx="0.0872633" ny="-0.814604" nz="0.573416" u="0.242381" v="0.0240196">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.150269" y="-0.0641629" z="1.42808" r="0" g="0" b="0" a="0" nx="0.322726" ny="-0.458564" nz="0.82799" u="0.242381" v="0.0469211">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.00821468">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.162788" y="0.0134685" z="1.43952" r="0" g="0" b="0" a="0" nx="0.592074" ny="0.131048" nz="0.795157" u="0.117747" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.274992" y="0.0200616" z="1.35466" r="0" g="0" b="0" a="0" nx="0.590388" ny="0.151801" nz="0.792716" u="0.117747" v="0.0100871">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.246149" y="0.102706" z="1.32139" r="0" g="0" b="0" a="0" nx="0.422989" ny="0.686523" nz="0.591411" u="0.0763362" v="0.0100874">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.162788" y="0.0134685" z="1.43952" r="0" g="0" b="0" a="0" nx="0.592074" ny="0.131048" nz="0.795157" u="0.117747" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.246149" y="0.102706" z="1.32139" r="0" g="0" b="0" a="0" nx="0.422989" ny="0.686523" nz="0.591411" u="0.0763362" v="0.0100874">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.139899" y="0.0885817" z="1.41277" r="0" g="0" b="0" a="0" nx="0.432543" ny="0.670855" nz="0.602378" u="0.0763364" v="0.0701929">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0268163" y="-0.1295" z="1.29675" r="0" g="0" b="0" a="0" nx="-0.305573" ny="-0.944479" nz="-0.120768" u="0.199076" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.125495" y="-0.149182" z="1.20199" r="0" g="0" b="0" a="0" nx="-0.3012" ny="-0.946427" nz="-0.116428" u="0.199076" v="0.0105966">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.172145" y="-0.153408" z="1.25152" r="0" g="0" b="0" a="0" nx="-0.0233026" ny="-0.986324" nz="0.163163" u="0.227412" v="0.0105964">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0268163" y="-0.1295" z="1.29675" r="0" g="0" b="0" a="0" nx="-0.305573" ny="-0.944479" nz="-0.120768" u="0.199076" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.172145" y="-0.153408" z="1.25152" r="0" g="0" b="0" a="0" nx="-0.0233026" ny="-0.986324" nz="0.163163" u="0.227412" v="0.0105964">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0697335" y="-0.136885" z="1.3433" r="0" g="0" b="0" a="0" nx="-0.0252233" ny="-0.986601" nz="0.161191" u="0.227412" v="0.0701925">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0467097" y="-0.0146141" z="1.21454" r="0" g="0" b="0" a="0" nx="-0.881251" ny="-0.150136" nz="-0.448169" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.00821468">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.037141" y="0.0653283" z="1.22266" r="0" g="0" b="0" a="0" nx="-0.814025" ny="0.421428" nz="-0.399702" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0375085" y="-0.0202364" z="1.10452" r="0" g="0" b="0" a="0" nx="-0.787491" ny="-0.16032" nz="-0.59511" u="0.117838" v="0.0105969">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.0467097" y="-0.0146141" z="1.21454" r="0" g="0" b="0" a="0" nx="-0.78718" ny="-0.163275" nz="-0.594717" u="0.117838" v="0.0701929">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.037141" y="0.0653283" z="1.22266" r="0" g="0" b="0" a="0" nx="-0.706323" ny="0.453918" nz="-0.5432" u="0.0764335" v="0.0701932">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0375085" y="-0.0202364" z="1.10452" r="0" g="0" b="0" a="0" nx="-0.787491" ny="-0.16032" nz="-0.59511" u="0.117838" v="0.0105969">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.037141" y="0.0653283" z="1.22266" r="0" g="0" b="0" a="0" nx="-0.706323" ny="0.453918" nz="-0.5432" u="0.0764335" v="0.0701932">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0486893" y="0.0694877" z="1.11342" r="0" g="0" b="0" a="0" nx="-0.709463" ny="0.445838" nz="-0.545794" u="0.0764335" v="0.0105969">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0961246" y="0.13586" z="1.16147" r="0" g="0" b="0" a="0" nx="-0.434012" ny="0.849329" nz="-0.300456" u="0.0354835" v="0.0105971">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0486893" y="0.0694877" z="1.11342" r="0" g="0" b="0" a="0" nx="-0.709463" ny="0.445838" nz="-0.545794" u="0.0764335" v="0.0105969">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.037141" y="0.0653283" z="1.22266" r="0" g="0" b="0" a="0" nx="-0.706323" ny="0.453918" nz="-0.5432" u="0.0764335" v="0.0701932">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0961246" y="0.13586" z="1.16147" r="0" g="0" b="0" a="0" nx="-0.434012" ny="0.849329" nz="-0.300456" u="0.0354835" v="0.0105971">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.037141" y="0.0653283" z="1.22266" r="0" g="0" b="0" a="0" nx="-0.706323" ny="0.453918" nz="-0.5432" u="0.0764335" v="0.0701932">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.00253038" y="0.124593" z="1.26371" r="0" g="0" b="0" a="0" nx="-0.431734" ny="0.85125" nz="-0.298295" u="0.0354835" v="0.0701932">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.0082147">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.0467097" y="-0.0146141" z="1.21454" r="0" g="0" b="0" a="0" nx="-0.881251" ny="-0.150136" nz="-0.448169" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.0212532" y="-0.0869115" z="1.24386" r="0" g="0" b="0" a="0" nx="-0.712467" ny="-0.644894" nz="-0.27659" u="0.242381" v="0.0469211">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.125495" y="-0.149182" z="1.20199" r="0" g="0" b="0" a="0" nx="-0.3012" ny="-0.946427" nz="-0.116428" u="0.199076" v="0.0105966">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0268163" y="-0.1295" z="1.29675" r="0" g="0" b="0" a="0" nx="-0.305573" ny="-0.944479" nz="-0.120768" u="0.199076" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.0212532" y="-0.0869115" z="1.24386" r="0" g="0" b="0" a="0" nx="-0.598024" ny="-0.692194" nz="-0.404025" u="0.158927" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.125495" y="-0.149182" z="1.20199" r="0" g="0" b="0" a="0" nx="-0.3012" ny="-0.946427" nz="-0.116428" u="0.199076" v="0.0105966">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="-0.0212532" y="-0.0869115" z="1.24386" r="0" g="0" b="0" a="0" nx="-0.598024" ny="-0.692194" nz="-0.404025" u="0.158927" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.066351" y="-0.102198" z="1.13778" r="0" g="0" b="0" a="0" nx="-0.602242" ny="-0.686121" nz="-0.408097" u="0.158927" v="0.0105969">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.0082147">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0268163" y="-0.1295" z="1.29675" r="0" g="0" b="0" a="0" nx="-0.446722" ny="-0.894668" nz="-0.00287719" u="0.242381" v="0.0240197">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0697335" y="-0.136885" z="1.3433" r="0" g="0" b="0" a="0" nx="-0.179972" ny="-0.941418" nz="0.285206" u="0.242381" v="0.00554495">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.00821468">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0697335" y="-0.136885" z="1.3433" r="0" g="0" b="0" a="0" nx="-0.179972" ny="-0.941418" nz="0.285206" u="0.242381" v="0.00554495">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.110576" y="-0.118609" z="1.3867" r="0" g="0" b="0" a="0" nx="0.0872633" ny="-0.814604" nz="0.573416" u="0.242381" v="0.0240196">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.216376" y="-0.134515" z="1.29771" r="0" g="0" b="0" a="0" nx="0.253638" ny="-0.856146" nz="0.450202" u="0.199067" v="0.0100869">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.263811" y="-0.0691888" z="1.34576" r="0" g="0" b="0" a="0" nx="0.513598" ny="-0.461493" nz="0.723354" u="0.158882" v="0.0100871">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.150269" y="-0.0641629" z="1.42808" r="0" g="0" b="0" a="0" nx="0.507798" ny="-0.47706" nz="0.717325" u="0.158882" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.216376" y="-0.134515" z="1.29771" r="0" g="0" b="0" a="0" nx="0.253638" ny="-0.856146" nz="0.450202" u="0.199067" v="0.0100869">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.150269" y="-0.0641629" z="1.42808" r="0" g="0" b="0" a="0" nx="0.507798" ny="-0.47706" nz="0.717325" u="0.158882" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.110576" y="-0.118609" z="1.3867" r="0" g="0" b="0" a="0" nx="0.253905" ny="-0.855922" nz="0.450478" u="0.199067" v="0.0701925">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.274992" y="0.0200616" z="1.35466" r="0" g="0" b="0" a="0" nx="0.590388" ny="0.151801" nz="0.792716" u="0.117747" v="0.0100871">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.162788" y="0.0134685" z="1.43952" r="0" g="0" b="0" a="0" nx="0.592074" ny="0.131048" nz="0.795157" u="0.117747" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.150269" y="-0.0641629" z="1.42808" r="0" g="0" b="0" a="0" nx="0.507798" ny="-0.47706" nz="0.717325" u="0.158882" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.274992" y="0.0200616" z="1.35466" r="0" g="0" b="0" a="0" nx="0.590388" ny="0.151801" nz="0.792716" u="0.117747" v="0.0100871">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.150269" y="-0.0641629" z="1.42808" r="0" g="0" b="0" a="0" nx="0.507798" ny="-0.47706" nz="0.717325" u="0.158882" v="0.0701927">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.263811" y="-0.0691888" z="1.34576" r="0" g="0" b="0" a="0" nx="0.513598" ny="-0.461493" nz="0.723354" u="0.158882" v="0.0100871">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.187353" y="0.150589" z="1.25757" r="0" g="0" b="0" a="0" nx="0.142018" ny="0.949795" nz="0.278783" u="0.0357729" v="0.0100874">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0913953" y="0.135402" z="1.35912" r="0" g="0" b="0" a="0" nx="0.159488" ny="0.941314" nz="0.297474" u="0.0357731" v="0.0701929">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.139899" y="0.0885817" z="1.41277" r="0" g="0" b="0" a="0" nx="0.432543" ny="0.670855" nz="0.602378" u="0.0763364" v="0.0701929">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.187353" y="0.150589" z="1.25757" r="0" g="0" b="0" a="0" nx="0.142018" ny="0.949795" nz="0.278783" u="0.0357729" v="0.0100874">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.139899" y="0.0885817" z="1.41277" r="0" g="0" b="0" a="0" nx="0.432543" ny="0.670855" nz="0.602378" u="0.0763364" v="0.0701929">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.246149" y="0.102706" z="1.32139" r="0" g="0" b="0" a="0" nx="0.422989" ny="0.686523" nz="0.591411" u="0.0763362" v="0.0100874">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.0082147">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.162788" y="0.0134685" z="1.43952" r="0" g="0" b="0" a="0" nx="0.41155" ny="0.107877" nz="0.90498" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.139899" y="0.0885817" z="1.41277" r="0" g="0" b="0" a="0" nx="0.281232" ny="0.629663" nz="0.724177" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.26504" y="0.0151447" z="1.63388" r="0" g="0" b="0" a="0" nx="-0.724693" ny="0.0252954" nz="0.688608" u="0.440025" v="0.00821468">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0456178" y="0.144784" z="1.30939" r="0" g="0" b="0" a="0" nx="-0.264979" ny="0.955702" nz="0.128137" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.00253038" y="0.124593" z="1.26371" r="0" g="0" b="0" a="0" nx="-0.562674" ny="0.809562" nz="-0.167354" u="0.242381" v="0.0737463">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.187353" y="0.150589" z="1.25757" r="0" g="0" b="0" a="0" nx="0.142018" ny="0.949795" nz="0.278783" u="0.0357729" v="0.0100874">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.140355" y="0.155211" z="1.20766" r="0" g="0" b="0" a="0" nx="-0.139742" ny="0.990088" nz="-0.0140609" u="0.00634014" v="0.0100874">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0456178" y="0.144784" z="1.30939" r="0" g="0" b="0" a="0" nx="-0.129398" ny="0.991586" nz="-0.00362681" u="0.00634014" v="0.0701932">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.187353" y="0.150589" z="1.25757" r="0" g="0" b="0" a="0" nx="0.142018" ny="0.949795" nz="0.278783" u="0.0357729" v="0.0100874">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0456178" y="0.144784" z="1.30939" r="0" g="0" b="0" a="0" nx="-0.129398" ny="0.991586" nz="-0.00362681" u="0.00634014" v="0.0701932">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+            <vertex x="0.0913953" y="0.135402" z="1.35912" r="0" g="0" b="0" a="0" nx="0.159488" ny="0.941314" nz="0.297474" u="0.0357731" v="0.0701929">
+                <skin bone="dummy_bone" weight="1"/>
+            </vertex>
+        </polygon>
+    </polygons>
+</mesh>

@@ -12,9 +12,13 @@ section when a release is cut.
 
 ## [Unreleased]
 
+### Added
+
+- Christmas looks through December: festive outfits and hats on units, hats on chickens, and decorations on buildings and rally points.
+
 ### Changed
 
-- The sea now ripples instead of looking veiny, with rougher water around Northern islands and calmer water around Tropical ones. Ground detail is also sharper.
+- The sea now ripples instead of looking veiny, with rougher water around Northern islands and calmer water around Tropical ones. Ground detail is also sharper. On Low graphical detail the ripples are off, so the game runs lighter on older computers.
 - Chieftain magic activation now starts immediately and takes priority over walking or attacking.
 - Peons rallied into a damaged quarters now enter it instead of repairing it.
 - You can now place a building on ground your own units are walking over. Units in the way step aside to the nearest free spot.
@@ -26,6 +30,7 @@ section when a release is cut.
 
 ### Fixed
 
+- Rally points now show their seasonal decorations, such as the Halloween pumpkins, and the decorations glow at night.
 - Fixed a crash at startup on some graphics cards, right after the game window opened.
 - On Archipelago maps, every island now has a shore ships can dock at. Sending a ship to a very small or steep island used to crash the game, and units landed there could get stuck.
 - On Archipelago maps, land connected to an island only diagonally now counts as part of that island, since units can walk across diagonal connections. Ships and computer players no longer treat it as a separate island.

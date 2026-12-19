@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import uuid
 import xml.etree.ElementTree as ET
 
 import bpy
@@ -74,6 +75,37 @@ def visible_attachments(arm):
 
 
 BROWSER_TAG = "tt_browser"
+LOADED_NAME = "tt_loaded_name"
+LOAD_ID = "tt_load_id"  # on the scene and on every mesh loaded into it, so one pasted from another file differs
+
+
+def mark_loaded(context, obj):
+    """Make obj one of the loaded model's meshes."""
+    obj[BROWSER_TAG] = True
+    obj[LOADED_NAME] = obj.name
+    obj[LOAD_ID] = context.scene.get(LOAD_ID, "")
+
+
+def release_copies(context):
+    """Blender copies the add-on's tags along when a loaded mesh is duplicated, separated or pasted. Take them off
+    the copy: it is the artist's own mesh, and Publish must not write it over the file of the one it came from."""
+    load_id = context.scene.get(LOAD_ID)
+    loaded, copies = {}, []
+    for obj in bpy.data.objects:
+        if obj.type != "MESH" or not obj.get(BROWSER_TAG) or LOADED_NAME not in obj:
+            continue
+        if load_id is not None and obj.get(LOAD_ID) != load_id:
+            copies.append(obj)
+        else:
+            loaded.setdefault(obj[LOADED_NAME], []).append(obj)
+    for name, same in loaded.items():
+        same.sort(key=lambda o: (o.name != name, o.session_uid))
+        copies += same[1:]
+    registered = bpy.types.Object.bl_rna.properties
+    for obj in copies:
+        for key in [k for k in obj.keys() if k.startswith("tt_") and k not in registered]:
+            del obj[key]
+    return copies
 
 
 def refresh_units(context):
@@ -294,7 +326,7 @@ def load_sprite_models(context, geometry, sprite, report):
         show_light(obj, light)
         if levels:
             obj.name = f"{levels[0].name}_lod{len(levels)}"
-        obj[BROWSER_TAG] = True
+        mark_loaded(context, obj)
         obj["tt_group"], obj["tt_sprite"], obj["tt_source"] = sprite["group"], sprite["name"], path
         obj["tt_detail"] = len(levels)
         levels.append(obj)
@@ -314,11 +346,15 @@ def load_unit(context, group, name, report):
         report({"ERROR"}, f"{group} / {name} is no longer in geometry.xml: press Refresh")
         return None
     quiet = lambda kind, message: report(kind, message) if kind != {"INFO"} else None
+    load_id = uuid.uuid4().hex
 
     # Deleting the object a paint or edit mode is working on leaves Blender's scene in a state it can crash on.
     if context.mode != "OBJECT" and context.view_layer.objects.active is not None:
         bpy.ops.object.mode_set(mode="OBJECT")
+    release_copies(context)
     clear_browser_objects()
+    for scene in bpy.data.scenes:
+        scene[LOAD_ID] = load_id
     wm = context.window_manager
     wm.tt_open_item = ""
     wm.tt_checks.clear()  # they name the meshes of the model loaded before
@@ -380,6 +416,8 @@ def load_unit(context, group, name, report):
     context.view_layer.objects.active = active
     active.select_set(True)
     apply_team_preview(context)
+    from .skins import show_event  # skins imports this module
+    show_event(context, context.scene.tt_event)
     refresh_skins(context)
     report({"INFO"}, f"{group} / {name}: {len(rig['clips'])} clip(s), {len(items)} registry attachment(s)")
     return active

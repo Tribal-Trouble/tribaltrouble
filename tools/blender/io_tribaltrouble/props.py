@@ -15,7 +15,8 @@ from .rig import active_armature, item_hidden_here, POINT_LABELS
 from .registry import (append_registry_entries, CARRY_SLOT, GEOMETRY_DIR, PROP_SLOT, read_registry, REGISTRY_FILE,
                        repo_root, sprite_text, team_attribute, glow_attributes)
 from .scene import (attachment_obj_poll, browsed_unit, BROWSER_TAG, export_texts, file_clashes, item_shown,
-                    model_levels, refresh_skins, set_item_visible, skin_item, snap_to_bone, unit_items, write_changed)
+                    mark_loaded, model_levels, refresh_skins, release_copies, set_item_visible, skin_item, snap_to_bone,
+                    unit_items, write_changed)
 from .publish import check_mesh, publish_paint, store_findings, texture_clashes
 from .forms import (chosen_event, draw_confirm, draw_event, event_property, form_title, mesh_problem, open_form,
                     own_mesh_search)
@@ -490,6 +491,7 @@ class NewItem(bpy.types.Operator):
         return arm is not None and bool(arm.tt_attachments)
 
     def invoke(self, context, event):
+        release_copies(context)
         picked = next((o for o in context.selected_objects if attachment_obj_poll(self, o)), None)
         if picked is not None:
             self.mesh = picked.name
@@ -660,7 +662,7 @@ def publish_props(op, context, fresh, event, base=None):
         world = o.matrix_world.copy()
         o.parent = body
         o.matrix_world = world
-        o[BROWSER_TAG] = True
+        mark_loaded(context, o)
         o["tt_slot"], o["tt_sprite"], o["tt_source"], o["tt_event"] = PROP_SLOT, sprite, path, event
         o["tt_group"] = group
         o["tt_texture"] = texture
@@ -710,6 +712,7 @@ class NewProp(bpy.types.Operator):
         return prop_body(context) is not None and bool(repo_root(context))
 
     def invoke(self, context, event):
+        release_copies(context)
         picked = next((o for o in context.selected_objects if attachment_obj_poll(self, o)), None)
         if picked is not None:
             self.mesh = picked.name

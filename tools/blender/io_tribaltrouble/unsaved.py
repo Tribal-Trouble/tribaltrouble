@@ -6,7 +6,7 @@ from bpy.app.handlers import persistent
 from bpy.props import StringProperty
 
 from .registry import repo_root
-from .scene import adopt_shown_skins, BROWSER_TAG, unpublished_changes
+from .scene import adopt_shown_skins, BROWSER_TAG, release_copies, unpublished_changes
 from .textures import mesh_texture_image
 
 QUIET_SECONDS = 0.5
@@ -55,6 +55,7 @@ def refresh(context, paint_only=False):
                     (mesh_texture_image(o) for o in bpy.data.objects if o.get(BROWSER_TAG) and o.type == "MESH"))
         changes = [c for c in wm.tt_unpublished.split(", ") if c] + (["paint"] if dirty else [])
     else:
+        release_copies(context)
         changes = unpublished_changes(context)
     text = ", ".join(dict.fromkeys(changes))
     if text != wm.tt_unpublished:

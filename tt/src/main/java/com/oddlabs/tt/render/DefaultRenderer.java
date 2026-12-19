@@ -19,7 +19,6 @@ import com.oddlabs.tt.global.Settings;
 import com.oddlabs.tt.gui.GUIRoot;
 import com.oddlabs.tt.landscape.World;
 import com.oddlabs.tt.model.Building;
-import com.oddlabs.tt.model.Race;
 import com.oddlabs.tt.model.Unit;
 import com.oddlabs.tt.model.Ship;
 import com.oddlabs.tt.player.Player;
@@ -27,8 +26,6 @@ import com.oddlabs.tt.render.shader.DebugMeshShader;
 import com.oddlabs.tt.render.shader.DebugShaderRenderer;
 import com.oddlabs.tt.render.shader.Shader;
 import com.oddlabs.tt.render.shader.ShaderProgram;
-import com.oddlabs.tt.render.shader.SpriteShader;
-import com.oddlabs.tt.render.state.BlendMode;
 import com.oddlabs.tt.render.state.GlobalUniforms;
 import com.oddlabs.tt.render.state.RenderContext;
 import com.oddlabs.tt.resource.WorldGenerator;
@@ -68,6 +65,7 @@ public final class DefaultRenderer implements UIRenderer, AutoCloseable {
     private final float min_height;
     private final float max_height;
     private final @NonNull Matrix4f shadowMatrix = new Matrix4f();
+    private final Matrix4f rallyPointTransform = new Matrix4f();
     private final @Nullable Cheat cheat;
 
     private final GlobalUniforms globalUniforms = new GlobalUniforms();
@@ -164,48 +162,32 @@ public final class DefaultRenderer implements UIRenderer, AutoCloseable {
             doRenderRallyPoint(context, camera_state);
     }
 
-    private static final SpriteShader spriteShader = new SpriteShader(); // For rally point
-
     private void doRenderRallyPoint(@NonNull RenderContext context, @NonNull CameraState camera_state) {
-        try (var _ = spriteShader.use(); var _ = context.withBlendMode(BlendMode.ALPHA)) {
+        Target rally_point = selected_building.getRallyPoint();
+        SpriteKey rally_point_key = selected_building.getOwner().getRace().getRallyPoint();
 
-            Target rally_point = selected_building.getRallyPoint();
-            Race race = selected_building.getOwner().getRace();
-            SpriteRenderer rally_point_renderer = render_queues.getRenderer(race.getRallyPoint());
-            Sprite sprite = rally_point_renderer.getSpriteList().getSprite(0);
-
-            sprite.setupShaderUniforms(context, spriteShader, 0, false);
-
-            float x = rally_point.getPositionX();
-            float y = rally_point.getPositionY();
-            float z = Math.max(world.getHeightMap().getSeaLevelMeters(), world.getHeightMap().getNearestHeight(
-                    rally_point.getPositionX(), rally_point.getPositionY()));
-            if (rally_point instanceof Building rally_building) {
-                x += rally_building.getTemplate().getRallyX();
-                y += rally_building.getTemplate().getRallyY();
-                z += rally_building.getTemplate().getRallyZ();
-            }
-
-            modelViewStack.push();
-            float dx = camera_state.getCurrentX() - x;
-            float dy = camera_state.getCurrentY() - y;
-            float len = (float) Math.sqrt(dx * dx + dy * dy);
-            if (len > 0.1f) {
-                RenderTools.translateAndRotate(x, y, z, dx / len, dy / len, modelViewStack);
-            } else {
-                modelViewStack.translate(x, y, z);
-            }
-
-            spriteShader.setUniformMatrix4(SpriteShader.Uniforms.MODEL_VIEW_MATRIX, false, modelViewStack.current());
-
-            var teamColor = SelectableVisitor.getTeamColor(selected_building);
-            spriteShader.setUniform(SpriteShader.Uniforms.DECAL_COLOR, teamColor.x(), teamColor.y(), teamColor.z(), 1f);
-            spriteShader.setUniform(SpriteShader.Uniforms.COLOR, 1f, 1f, 1f, 1f);
-
-            sprite.renderShader(spriteShader, 0, 0f, rally_point_renderer.getSpriteList());
-
-            modelViewStack.pop();
+        float x = rally_point.getPositionX();
+        float y = rally_point.getPositionY();
+        float z = Math.max(world.getHeightMap().getSeaLevelMeters(), world.getHeightMap().getNearestHeight(
+                rally_point.getPositionX(), rally_point.getPositionY()));
+        if (rally_point instanceof Building rally_building) {
+            x += rally_building.getTemplate().getRallyX();
+            y += rally_building.getTemplate().getRallyY();
+            z += rally_building.getTemplate().getRallyZ();
         }
+
+        rallyPointTransform.translation(x, y, z);
+        float dx = camera_state.getCurrentX() - x;
+        float dy = camera_state.getCurrentY() - y;
+        float len = (float) Math.sqrt(dx * dx + dy * dy);
+        if (len > 0.1f)
+            rallyPointTransform.rotateZ((float) Math.atan2(dy, dx));
+
+        var teamColor = SelectableVisitor.getTeamColor(selected_building);
+        render_queues.getRenderer(rally_point_key).addStatic(rallyPointTransform, teamColor);
+        for (SpriteKey prop : render_queues.getProps(rally_point_key))
+            render_queues.getRenderer(prop).addStatic(rallyPointTransform, teamColor);
+        render_queues.getInstancedRenderer().renderAll(context, camera_state, projectionStack);
     }
 
     @Override
@@ -360,7 +342,7 @@ public final class DefaultRenderer implements UIRenderer, AutoCloseable {
                     frustum_state, modelViewStack, projectionStack, world.getRacesResources().getPoisonTextures()[0]);
         }
 
-        // Rally point uses SpriteShader (Mask) -> Enable
+        // Rally point writes to mask -> Enable
         setDrawBuffers(true);
         renderRallyPoint(context, frustum_state);
 
