@@ -19,6 +19,7 @@ import com.oddlabs.tt.model.Building;
 import com.oddlabs.tt.model.Ship;
 import com.oddlabs.tt.model.Unit;
 import com.oddlabs.tt.model.ModelToolTip;
+import com.oddlabs.tt.model.MountUnitContainer;
 import com.oddlabs.tt.model.SceneryModel;
 import com.oddlabs.tt.model.Selectable;
 import com.oddlabs.tt.pathfinder.UnitGrid;
@@ -85,6 +86,8 @@ public final class Picker implements Updatable<TimerAnimation> {
     private Selectable<?> @NonNull [] old_target_selection = Selectable.newArray(0);
     private @Nullable Action old_target_action;
     private boolean old_target_aggressive;
+    /** For each unit of the last order sent, how far that order has got. */
+    private Delivery @NonNull [] oldTargetDelivery = new Delivery[0];
 
     private int old_landscape_target_grid_x;
     private int old_landscape_target_grid_y;
@@ -194,7 +197,7 @@ public final class Picker implements Updatable<TimerAnimation> {
         new_target |= target != old_set_target_target;
 
         old_set_target_target = target;
-        return new_target;
+        return isNewOrLastOrderDone(selection, new_target);
     }
 
     private boolean isNewLandscapeTarget(Selectable<?> @NonNull [] selection, int grid_x, int grid_y,
@@ -208,7 +211,7 @@ public final class Picker implements Updatable<TimerAnimation> {
 
         old_landscape_target_grid_x = grid_x;
         old_landscape_target_grid_y = grid_y;
-        return new_target;
+        return isNewOrLastOrderDone(selection, new_target);
     }
 
     private boolean isNewOrder(Selectable<?> @NonNull [] selection, @NonNull Action action, boolean aggressive) {
@@ -229,6 +232,55 @@ public final class Picker implements Updatable<TimerAnimation> {
         old_target_aggressive = aggressive;
 
         return new_order;
+    }
+
+    /**
+     * Call this when sending an order through PlayerInterface from anywhere but pickTarget, such as when placing a
+     * building, so that repeating the click made before it is not ignored while that order is on its way.
+     */
+    public void forgetLastOrder() {
+        old_target_selection = Selectable.newArray(0);
+        oldTargetDelivery = new Delivery[0];
+    }
+
+    /** Every player order reaches a unit through here, whichever way it was given. */
+    public void orderReceived(@NonNull Selectable<?> selectable) {
+        for (int i = 0; i < old_target_selection.length; i++) {
+            if (old_target_selection[i] == selectable) {
+                oldTargetDelivery[i] = oldTargetDelivery[i] == Delivery.AWAITING ? Delivery.RECEIVED : Delivery.SUPERSEDED;
+            }
+        }
+    }
+
+    /**
+     * A repeated click is dropped only while each unit's order is still on its way, or has reached it and the
+     * unit still carries out an order it was given. Once a unit is done with it, by finishing, giving up or
+     * entering a building, or has been given another order since, the same click is a new order.
+     */
+    private boolean isNewOrLastOrderDone(Selectable<?> @NonNull [] selection, boolean newTarget) {
+        if (!newTarget) {
+            for (int i = 0; i < selection.length; i++) {
+                Delivery delivery = oldTargetDelivery[i];
+                newTarget |= delivery == Delivery.SUPERSEDED
+                        || (delivery == Delivery.RECEIVED && !isObeyingOrder(selection[i]));
+            }
+        }
+        if (newTarget) {
+            oldTargetDelivery = new Delivery[selection.length];
+            Arrays.fill(oldTargetDelivery, Delivery.AWAITING);
+        }
+        return newTarget;
+    }
+
+    private static boolean isObeyingOrder(@NonNull Selectable<?> selectable) {
+        if (
+            selectable instanceof Building building
+                    && building.getUnitContainer() instanceof MountUnitContainer mount
+                    && mount.getUnit() != null
+        ) {
+            return mount.getUnit().isObeyingOrder();
+        }
+        return selectable.isObeyingOrder();
     }
 
     public @NonNull Selectable<?> @NonNull [] pickBoxed(@NonNull CameraState camera, int x1, int y1, int x2, int y2,
@@ -648,5 +700,11 @@ public final class Picker implements Updatable<TimerAnimation> {
         public int compare(@NonNull LandscapeLeaf l1, @NonNull LandscapeLeaf l2) {
             return compare(tmp_camera, l1, l2);
         }
+    }
+
+    private enum Delivery {
+        AWAITING,
+        RECEIVED,
+        SUPERSEDED
     }
 }

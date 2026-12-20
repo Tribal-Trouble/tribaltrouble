@@ -53,6 +53,7 @@ public final class PlacingDelegate extends ControllableCameraDelegate {
                 logger.info("placeObject: Placing building at " + placing_grid_x + "," + placing_grid_y);
                 getViewer().getPeerHub().getPlayerInterface().placeBuilding(peons, building_index, placing_grid_x,
                         placing_grid_y);
+                getViewer().getPicker().forgetLastOrder();
             } else {
                 logger.info("placeObject: No peons selected");
             }

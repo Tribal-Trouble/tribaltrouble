@@ -677,7 +677,7 @@ public final class LandBuilding extends Building {
                 Unit unit = ((MountUnitContainer) getUnitContainer()).getUnit();
                 boolean kill_friendly = action == Action.ATTACK;
                 if (unit != null && unit.canAttack(target, kill_friendly))
-                    unit.pushController(new AttackController(unit, (Selectable<?>) target));
+                    unit.pushGivenOrder(new AttackController(unit, (Selectable<?>) target));
             }
         } else {
             setRallyPoint(target);

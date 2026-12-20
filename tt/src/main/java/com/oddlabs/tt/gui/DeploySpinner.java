@@ -147,6 +147,7 @@ public final class DeploySpinner extends IconSpinner {
         } else if (player != null && gather_supply_type != null
                 && player.getGathererCount(gather_supply_type, current_building) > 0) {
                     player_interface.recallGatherers(current_building, gather_supply_type, amount);
+                    viewer.getPicker().forgetLastOrder();
                 }
     }
 
