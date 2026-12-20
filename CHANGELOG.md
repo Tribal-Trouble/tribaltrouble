@@ -15,6 +15,7 @@ section when a release is cut.
 ### Added
 
 - Christmas looks through December: festive outfits and hats on units, hats on chickens, and decorations on buildings and rally points.
+- Moderators can send a server announcement from Discord to everyone online, in the lobby or in a game.
 
 ### Changed
 

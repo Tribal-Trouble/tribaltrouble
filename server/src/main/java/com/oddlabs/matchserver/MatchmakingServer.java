@@ -20,6 +20,8 @@ import java.net.InetAddress;
 import java.security.spec.AlgorithmParameterSpec;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.logging.FileHandler;
 import java.util.logging.Handler;
 import java.util.logging.Level;
@@ -28,6 +30,8 @@ import java.util.logging.SimpleFormatter;
 
 public final class MatchmakingServer implements ConnectionListenerInterface {
     private static final Map<String, Client> online_users = new HashMap<>();
+    private static final String ANNOUNCEMENT_AUTHOR = "Server Announcement";
+    private static final Queue<String> pending_announcements = new ConcurrentLinkedQueue<>();
     private static int current_id = 1;
 
     private static final Logger logger = Logger.getLogger("com.oddlabs.matchserver");
@@ -76,8 +80,25 @@ public final class MatchmakingServer implements ConnectionListenerInterface {
         DBInterface.initDropGames();
         DBInterface.clearOnlineProfiles();
         logger.log(Level.INFO, "Matchmaking server started: {0}", BuildInfo.FULL_VERSION);
-        while (true)
+        while (true) {
             network.tickBlocking(server_tick_timeout);
+            sendPendingAnnouncements();
+        }
+    }
+
+    /**
+     * Discord commands run on the bot's threads, but connections may only be written from the server thread.
+     */
+    public static void queueAnnouncement(String message) {
+        pending_announcements.add(message);
+    }
+
+    private static void sendPendingAnnouncements() {
+        String message;
+        while ((message = pending_announcements.poll()) != null) {
+            for (Client client : Client.getActiveClients().values())
+                client.getClientInterface().receivePrivateMessage(ANNOUNCEMENT_AUTHOR, message);
+        }
     }
 
     public static Logger getLogger() {

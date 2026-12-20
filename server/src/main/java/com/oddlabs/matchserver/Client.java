@@ -8,6 +8,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -37,7 +38,7 @@ public final class Client implements MatchmakingServerInterface, ConnectionInter
     private static final int CHUNK_SIZE = 10;
     private static final int NO_DATABASE_ID = 0;
     private static final Set<@NonNull Client> game_hosts = new HashSet<>();
-    private static final Map<@NonNull String, @NonNull Client> active_clients = new HashMap<>();
+    private static final Map<@NonNull String, @NonNull Client> active_clients = new ConcurrentHashMap<>();
     // The slash forms are what the old prompt asked for.
     private static final Set<String> DISCORD_LINK_ANSWERS = Set.of("y", "yes", "/y", "/yes");
 

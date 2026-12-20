@@ -1,5 +1,6 @@
 package com.oddlabs.matchserver.discord;
 
+import com.oddlabs.matchserver.discord.commands.AnnounceCommand;
 import com.oddlabs.matchserver.discord.commands.BanCommand;
 import com.oddlabs.matchserver.discord.commands.BannedWordsCommand;
 import com.oddlabs.matchserver.discord.commands.DiscordCommand;
@@ -93,6 +94,7 @@ public class DiscordBotService {
                     commands.add(new RenameCommand());
                     commands.add(new NameLockCommand());
                     commands.add(new MigrateSteamCommand());
+                    commands.add(new AnnounceCommand());
                     chatroomCoordinator = new DiscordChatroomCoordinator();
                     reactionRoleService = new ReactionRoleService(gateway, serverId);
                     registerCommands();
