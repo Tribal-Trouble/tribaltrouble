@@ -15,6 +15,7 @@ section when a release is cut.
 ### Added
 
 - Christmas looks through December: festive outfits and hats on units, hats on chickens, and decorations on buildings and rally points.
+- Let it snow, let it snow, let it snow
 
 ### Changed
 

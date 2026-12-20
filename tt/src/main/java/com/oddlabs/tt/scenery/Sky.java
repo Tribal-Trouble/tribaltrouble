@@ -148,7 +148,7 @@ public final class Sky implements SceneRenderer, AutoCloseable {
 
             skyShader.setUniformMatrix4(SkyShader.Uniforms.MODEL_VIEW_MATRIX, false, modelView.current());
             skyShader.setUniform(SkyShader.Uniforms.SKY_COLOR, color.get(0), color.get(1), color.get(2), color.get(3));
-            skyShader.setUniform(SkyShader.Uniforms.NIGHT_FACTOR, world.isNight() ? 1.0f : 0.0f);
+            skyShader.setUniform(SkyShader.Uniforms.NIGHT_FACTOR, world.getWeather().isNight() ? 1.0f : 0.0f);
             skyShader.setUniform(SkyShader.Uniforms.RAYS_INTENSITY, context.isReflectionPass() ? 0.0f : 0.1f);
             var skyBodyDir = Globals.FAKE_SKY_BODY_DIRECTION;
             skyShader.setUniform(SkyShader.Uniforms.SKY_BODY_DIRECTION, skyBodyDir.x(), skyBodyDir.y(), skyBodyDir.z());
