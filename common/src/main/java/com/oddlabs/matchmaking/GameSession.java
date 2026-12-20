@@ -7,6 +7,7 @@ public final class GameSession implements Serializable {
     private static final long serialVersionUID = 2768150608081852612L;
 
     public static final int MIN_WINS_FOR_RANKING = 5;
+    public static final int RATED_TEAMS = 2;
 
     public static final int WIN = 0;
     public static final int LOSE = 1;
