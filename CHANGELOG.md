@@ -38,6 +38,7 @@ section when a release is cut.
 - Fixed a crash when placing a ship near the edge of the map.
 - Fixed a crash in the Native campaign when the chieftain died while Thor was still talking.
 - Fixed a rare crash when a unit walked at the far edge of the map.
+- Changing the game speed from the Options menu during a single player game no longer sometimes leaves you unable to give orders or change the speed again.
 
 ## [2.2.207] - 2026-10-31
 
