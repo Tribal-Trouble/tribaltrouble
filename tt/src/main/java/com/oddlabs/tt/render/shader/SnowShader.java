@@ -1,6 +1,6 @@
 package com.oddlabs.tt.render.shader;
 
-public final class RainShader extends ShaderProgram implements FogShader {
+public final class SnowShader extends ShaderProgram implements FogShader {
 
     public interface Uniforms {
         String GRID_ORIGIN = "u_gridOrigin";
@@ -75,7 +75,7 @@ public final class RainShader extends ShaderProgram implements FogShader {
             }
             """;
 
-    public RainShader() {
+    public SnowShader() {
         super(VERTEX_SHADER, FRAGMENT_SHADER);
         link();
     }

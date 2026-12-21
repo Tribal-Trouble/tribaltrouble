@@ -299,9 +299,9 @@ public final class TerrainMenu extends Group {
         button_night = new IconToggleButton(MOON_ICON, WEATHER_BUTTON_WIDTH, weather.isNight(), () -> i18n("night"));
         button_night.addMouseClickListener((_, _, _, _) -> applyWeather(weather.withNight(true)));
         group_weather.addChild(button_night);
-        button_snow = new IconToggleButton(SNOW_ICON, WEATHER_BUTTON_WIDTH, weather.isRaining(), () -> i18n("snow"));
+        button_snow = new IconToggleButton(SNOW_ICON, WEATHER_BUTTON_WIDTH, weather.isSnowing(), () -> i18n("snow"));
         button_snow.addMouseClickListener((_, _, _, _) -> applyWeather(new WeatherConditions(weather.isNight(),
-                weather.isRaining() ? WeatherConditions.Rain.NONE : WeatherConditions.Rain.LIGHT)));
+                weather.isSnowing() ? WeatherConditions.Precip.NONE : WeatherConditions.Precip.SNOW)));
         group_weather.addChild(button_snow);
         label_weather.place();
         button_day.place(label_weather, RIGHT_MID);
@@ -495,7 +495,7 @@ public final class TerrainMenu extends Group {
         if (GeometryRegistry.isEventActive(GeometryRegistry.HALLOWEEN))
             setWeather(weather.withNight(true));
         if (GeometryRegistry.isEventActive(GeometryRegistry.XMAS))
-            setWeather(new WeatherConditions(weather.isNight(), WeatherConditions.Rain.LIGHT));
+            setWeather(new WeatherConditions(weather.isNight(), WeatherConditions.Precip.SNOW));
 
         cb_rated.addCheckBoxListener(marked -> {
             // Rated games play with the default limits so ratings stay comparable.
@@ -513,7 +513,7 @@ public final class TerrainMenu extends Group {
     }
 
     private void applyWeather(@NonNull WeatherConditions values) {
-        if (values.isNight() != weather.isNight() || values.getRain() != weather.getRain()) {
+        if (values.isNight() != weather.isNight() || values.getPrecip() != weather.getPrecip()) {
             setWeather(values);
             markModified();
         }
@@ -523,7 +523,7 @@ public final class TerrainMenu extends Group {
         weather = values;
         button_day.setMarked(!values.isNight());
         button_night.setMarked(values.isNight());
-        button_snow.setMarked(values.isRaining());
+        button_snow.setMarked(values.isSnowing());
     }
 
     private void markModified() {
@@ -1160,7 +1160,7 @@ public final class TerrainMenu extends Group {
                 .maxBuildings(advanced_settings.maxBuildings())
                 .ships(advanced_settings.ships())
                 .night(weather.isNight())
-                .rain(weather.getRain().ordinal())
+                .precip(weather.getPrecip().ordinal())
                 .build();
         // spotless:on
     }
@@ -1172,7 +1172,7 @@ public final class TerrainMenu extends Group {
         pm_gamespeed.chooseItem(clampIndex(world.getGamespeed(), pm_gamespeed.getSize()));
         pulldown_size.chooseItem(clampIndex(world.getIslandSize(), pulldown_size.getSize()));
         pm_terrain_type.chooseItem(clampIndex(world.getTerrainType(), pm_terrain_type.getSize()));
-        setWeather(new WeatherConditions(world.isNight(), WeatherConditions.Rain.fromIndex(world.getRain())));
+        setWeather(new WeatherConditions(world.isNight(), WeatherConditions.Precip.fromIndex(world.getPrecip())));
         slider_hills.setValue(world.getHills());
         slider_vegetation.setValue(world.getVegetation());
         slider_supplies.setValue(world.getSupplies());

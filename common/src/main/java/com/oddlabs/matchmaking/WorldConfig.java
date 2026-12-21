@@ -28,7 +28,7 @@ public final class WorldConfig implements Serializable {
     private final int max_buildings;
     private final boolean ships;
     private final boolean night;
-    private final int rain;
+    private final int precip;
 
     private WorldConfig(@NonNull Builder b) {
         this.gamespeed = b.gamespeed;
@@ -42,7 +42,7 @@ public final class WorldConfig implements Serializable {
         this.max_buildings = b.max_buildings;
         this.ships = b.ships;
         this.night = b.night;
-        this.rain = b.rain;
+        this.precip = b.precip;
     }
 
     public static @NonNull Builder builder() {
@@ -97,8 +97,8 @@ public final class WorldConfig implements Serializable {
         return night;
     }
 
-    public int getRain() {
-        return rain;
+    public int getPrecip() {
+        return precip;
     }
 
     @JsonPOJOBuilder(buildMethodName = "build", withPrefix = "")
@@ -114,7 +114,7 @@ public final class WorldConfig implements Serializable {
         private int max_buildings = Game.DEFAULT_MAX_BUILDING_COUNT;
         private boolean ships;
         private boolean night;
-        private int rain;
+        private int precip;
 
         private Builder() {
         }
@@ -174,8 +174,8 @@ public final class WorldConfig implements Serializable {
             return this;
         }
 
-        public @NonNull Builder rain(int rain) {
-            this.rain = rain;
+        public @NonNull Builder precip(int precip) {
+            this.precip = precip;
             return this;
         }
 

@@ -56,7 +56,7 @@ public final class DefaultRenderer implements UIRenderer, AutoCloseable {
     private final @NonNull Selection selection;
     private final @NonNull EmitterRenderer emitterRenderer;
     private final @NonNull LightningRenderer lightningRenderer;
-    private final @NonNull RainRenderer rainRenderer = new RainRenderer();
+    private final @NonNull SnowRenderer snowRenderer = new SnowRenderer();
     private final @NonNull SonicBlastRenderer sonicBlastRenderer;
     private final @NonNull InstancedSpriteRenderer treeSpriteRenderer = new InstancedSpriteRenderer();
     private final @NonNull PostProcessor postProcessor;
@@ -332,7 +332,7 @@ public final class DefaultRenderer implements UIRenderer, AutoCloseable {
 
         lightningRenderer.render(context, render_queues, element_renderer.getRenderState().getLightningQueue(),
                 frustum_state, modelViewStack, projectionStack);
-        rainRenderer.render(context, frustum_state, world.getWeather(), LocalEventQueue.getQueue().getTime());
+        snowRenderer.render(context, frustum_state, world.getWeather(), LocalEventQueue.getQueue().getTime());
         emitterRenderer.render(context, render_queues, element_renderer.getRenderState().getEmitterQueue(),
                 frustum_state, modelViewStack, projectionStack);
         // Flush sprite-based particles (e.g. building debris) that were deferred to
@@ -503,7 +503,7 @@ public final class DefaultRenderer implements UIRenderer, AutoCloseable {
         sunViewFBO.close();
         emitterRenderer.close();
         lightningRenderer.close();
-        rainRenderer.close();
+        snowRenderer.close();
         sonicBlastRenderer.close();
         sky.close();
         water.close();

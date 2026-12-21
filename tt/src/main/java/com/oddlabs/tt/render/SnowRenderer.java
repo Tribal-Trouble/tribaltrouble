@@ -2,7 +2,7 @@ package com.oddlabs.tt.render;
 
 import com.oddlabs.tt.camera.CameraState;
 import com.oddlabs.tt.landscape.WeatherConditions;
-import com.oddlabs.tt.render.shader.RainShader;
+import com.oddlabs.tt.render.shader.SnowShader;
 import com.oddlabs.tt.render.state.BlendMode;
 import com.oddlabs.tt.render.state.DepthMode;
 import com.oddlabs.tt.render.state.RenderContext;
@@ -15,8 +15,8 @@ import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL31;
 import org.lwjgl.opengl.GL32;
 
-public final class RainRenderer implements AutoCloseable {
-    private static final float GRID_SPACING = 1f;
+public final class SnowRenderer implements AutoCloseable {
+    private static final float GRID_SPACING = 5f;
     private static final float MAX_DIST = 50f;
     private static final float FALL_SPEED = 5f;
     private static final float RED = 0.7f;
@@ -24,7 +24,7 @@ public final class RainRenderer implements AutoCloseable {
     private static final float BLUE = 0.85f;
     private static final float ALPHA = 1f;
 
-    private final @NonNull RainShader shader = new RainShader();
+    private final @NonNull SnowShader shader = new SnowShader();
     private final VertexArray vao = new VertexArray();
 
     private final Matrix4f inverseProj = new Matrix4f();
@@ -33,13 +33,13 @@ public final class RainRenderer implements AutoCloseable {
 
     public void render(@NonNull RenderContext context, @NonNull CameraState camera,
             @NonNull WeatherConditions weather, float time) {
-        if (!weather.isRaining() || context.isReflectionPass() || camera.inNoDetailMode()) {
+        if (!weather.isSnowing() || context.isReflectionPass() || camera.inNoDetailMode()) {
             return;
         }
 
         computeFrustumBounds(camera);
 
-        float spacing = GRID_SPACING / (float) Math.cbrt(weather.getRainDensity());
+        float spacing = GRID_SPACING;
         int dimX = cellCount(min.x, max.x, spacing);
         int dimY = cellCount(min.y, max.y, spacing);
         int dimZ = cellCount(min.z, max.z, spacing);
@@ -47,14 +47,14 @@ public final class RainRenderer implements AutoCloseable {
 
         try (var _ = shader.use(); var _ = context.withBlendMode(BlendMode.ALPHA); var _ = context.withDepthMode(
                 DepthMode.READ_ONLY)) {
-            shader.setUniform(RainShader.Uniforms.GRID_ORIGIN, snapDown(min.x, spacing), snapDown(min.y, spacing),
+            shader.setUniform(SnowShader.Uniforms.GRID_ORIGIN, snapDown(min.x, spacing), snapDown(min.y, spacing),
                     snapDown(min.z, spacing));
-            GL20.glUniform3i(shader.getUniformLocation(RainShader.Uniforms.GRID_DIMS), dimX, dimY, dimZ);
-            shader.setUniform(RainShader.Uniforms.GRID_SPACING, spacing);
-            shader.setUniform(RainShader.Uniforms.VIEWPORT_HEIGHT, (float) camera.getHeight());
-            shader.setUniform(RainShader.Uniforms.COLOR, RED, GREEN, BLUE, ALPHA);
-            shader.setUniform(RainShader.Uniforms.TIME, time);
-            shader.setUniform(RainShader.Uniforms.SPEED, FALL_SPEED);
+            GL20.glUniform3i(shader.getUniformLocation(SnowShader.Uniforms.GRID_DIMS), dimX, dimY, dimZ);
+            shader.setUniform(SnowShader.Uniforms.GRID_SPACING, spacing);
+            shader.setUniform(SnowShader.Uniforms.VIEWPORT_HEIGHT, (float) camera.getHeight());
+            shader.setUniform(SnowShader.Uniforms.COLOR, RED, GREEN, BLUE, ALPHA);
+            shader.setUniform(SnowShader.Uniforms.TIME, time);
+            shader.setUniform(SnowShader.Uniforms.SPEED, FALL_SPEED);
 
             GL11.glEnable(GL32.GL_PROGRAM_POINT_SIZE);
             vao.bind();

@@ -7,7 +7,6 @@ import com.oddlabs.tt.resource.TextureFile;
 import org.joml.Vector4f;
 import org.joml.Vector4fc;
 import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
 import org.lwjgl.opengl.GL12;
 
 import java.util.function.Supplier;

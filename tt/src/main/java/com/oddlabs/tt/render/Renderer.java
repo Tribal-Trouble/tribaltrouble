@@ -773,7 +773,7 @@ public final class Renderer implements AutoCloseable {
                 Game.GAMESPEED_NORMAL).initialUnitCount(
                         2).maxUnitCount(Player.DEFAULT_MAX_UNIT_COUNT).weather(new WeatherConditions(
                                 GeometryRegistry.isEventActive(
-                                        GeometryRegistry.HALLOWEEN), WeatherConditions.Rain.NONE)).build();
+                                        GeometryRegistry.HALLOWEEN), WeatherConditions.Precip.NONE)).build();
         PlayerInfo[] players = new PlayerInfo[]{player_info};
         WorldInfo world_info = generator.generate(players.length, world_params.getInitialUnitCount(), 0f);
         FogInfo fog_info = generator.getFogInfo();

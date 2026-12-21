@@ -314,7 +314,7 @@ public abstract class Menu extends CameraDelegate<Camera> {
                 .mapSize(game.getSize())
                 .maxBuildingCount(game.getMaxBuildingCount())
                 .ships(game.isShips())
-                .weather(new WeatherConditions(game.isNight(), WeatherConditions.Rain.NONE))
+                .weather(new WeatherConditions(game.isNight(), WeatherConditions.Precip.NONE))
                 .build();
         // spotless:on
         Client client = new Client(null, network, gui, host_id, world_params,
