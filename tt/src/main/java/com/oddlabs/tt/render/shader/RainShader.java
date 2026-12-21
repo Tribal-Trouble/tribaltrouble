@@ -49,6 +49,8 @@ public final class RainShader extends ShaderProgram implements FogShader {
                 dropCell.z += int(floor(falling));
                 vec3 offset = vec3(randomHash(uvec3(dropCell))) * (1.0 / 4294967295.0) - 0.5;
                 worldPos += offset * u_gridSpacing;
+                worldPos.x += 10.0f * (sin(offset.y * falling) + cos(offset.z * falling));
+                worldPos.y += 10.0f * (sin(offset.z * falling) + cos(offset.x * falling));
 
                 vec4 viewPos = u_viewMatrix * vec4(worldPos, 1.0);
                 gl_Position = u_projectionMatrix * viewPos;

@@ -482,7 +482,7 @@ public final class TerrainMenu extends Group {
         if (GeometryRegistry.isEventActive(GeometryRegistry.HALLOWEEN))
             setWeather(weather.withNight(true));
         if (GeometryRegistry.isEventActive(GeometryRegistry.XMAS))
-            setWeather(new WeatherConditions(weather.isNight(), WeatherConditions.Rain.HEAVY));
+            setWeather(new WeatherConditions(weather.isNight(), WeatherConditions.Rain.LIGHT));
 
         cb_rated.addCheckBoxListener(marked -> {
             // Rated games play with the default limits so ratings stay comparable.

@@ -18,11 +18,11 @@ import org.lwjgl.opengl.GL32;
 public final class RainRenderer implements AutoCloseable {
     private static final float GRID_SPACING = 1f;
     private static final float MAX_DIST = 50f;
-    private static final float FALL_SPEED = 10f;
+    private static final float FALL_SPEED = 5f;
     private static final float RED = 0.7f;
     private static final float GREEN = 0.75f;
     private static final float BLUE = 0.85f;
-    private static final float ALPHA = 0.6f;
+    private static final float ALPHA = 1f;
 
     private final @NonNull RainShader shader = new RainShader();
     private final VertexArray vao = new VertexArray();

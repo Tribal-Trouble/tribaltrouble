@@ -7,7 +7,7 @@ public final class WeatherConditions {
 
     public enum Rain {
         NONE(0f),
-        LIGHT(0.05f),
+        LIGHT(0.01f),
         HEAVY(1f);
 
         private final float density;
