@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 public final class IconToggleButton extends ButtonObject {
     private static final int OFFSET = 4;
     private static final Vector4fc MARKED = new Vector4f(1.0f, 1.0f, 0.8f, 1.0f);
-    private static final Vector4fc UNMARKED = new Vector4f(0.5f, 0.2f, 0.2f, 1.0f);
+    private static final Vector4fc UNMARKED = new Vector4f(0.2f, 0.2f, 0.2f, 0.8f);
 
     private final Texture icon;
     private final int icon_size;
