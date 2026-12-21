@@ -328,8 +328,8 @@ public final class TerrainMenu extends Group {
         label_weather.place();
         button_day.place(label_weather, RIGHT_MID);
         button_night.place(button_day, RIGHT_MID);
-        weather_separator.place(button_night, RIGHT_MID);
-        button_norain.place(weather_separator, RIGHT_MID);
+        weather_separator.place(button_night, RIGHT_MID, 10);
+        button_norain.place(weather_separator, RIGHT_MID, 10);
         button_rain.place(button_norain, RIGHT_MID);
         button_snow.place(button_rain, RIGHT_MID);
 

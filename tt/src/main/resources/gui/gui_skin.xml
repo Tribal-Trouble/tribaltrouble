@@ -1797,6 +1797,6 @@
         <quad left="144" top="238" right="162" bottom="256"/>
     </flag_pl>
     <vertical_separator>
-        <quad left="117" top="190" right="125" bottom="233"/>
+        <quad left="117" top="190" right="123" bottom="233"/>
     </vertical_separator>
 </gui>
