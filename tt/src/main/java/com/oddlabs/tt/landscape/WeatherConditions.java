@@ -7,6 +7,7 @@ public final class WeatherConditions {
 
     public enum Precip {
         NONE,
+        RAIN,
         SNOW;
 
         public static @NonNull Precip fromIndex(int index) {
@@ -29,10 +30,6 @@ public final class WeatherConditions {
 
     public @NonNull Precip getPrecip() {
         return precip;
-    }
-
-    public boolean isSnowing() {
-        return precip == Precip.SNOW;
     }
 
     public @NonNull WeatherConditions withNight(boolean night) {

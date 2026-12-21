@@ -1,0 +1,79 @@
+package com.oddlabs.tt.render.shader;
+
+public final class RainShader extends ShaderProgram implements FogShader {
+
+    public interface Uniforms {
+        String GRID_ORIGIN = "u_gridOrigin";
+        String GRID_DIMS = "u_gridDims";
+        String GRID_SPACING = "u_gridSpacing";
+        String VIEWPORT_HEIGHT = "u_viewportHeight";
+        String COLOR = "u_color";
+        String TIME = "u_time";
+        String SPEED = "u_speed";
+    }
+
+    private static final String VERTEX_SHADER = """
+            #version 410 core
+            """ + GLOBAL_STATE_BLOCK + FOG_FUNCTION + """
+            uniform vec3 u_gridOrigin;
+            uniform ivec3 u_gridDims;
+            uniform float u_gridSpacing;
+            uniform float u_viewportHeight;
+            uniform float u_time;
+            uniform float u_speed;
+            uniform float u_offsetScale;
+            uniform vec4 u_color;
+
+            out vec4 v_fogColor;
+
+            uvec3 randomHash(uvec3 v) {
+                v = v * 1664525u + 1013904223u;
+                v.x += v.y * v.z;
+                v.y += v.z * v.x;
+                v.z += v.x * v.y;
+                v ^= v >> 16u;
+                v.x += v.y * v.z;
+                v.y += v.z * v.x;
+                v.z += v.x * v.y;
+                return v;
+            }
+
+            void main() {
+                int id = gl_InstanceID;
+                int vertId = gl_VertexID;
+                ivec3 cell = ivec3(id % u_gridDims.x,
+                                   (id / u_gridDims.x) % u_gridDims.y,
+                                   id / (u_gridDims.x * u_gridDims.y));
+                float falling = u_time * u_speed / u_gridSpacing;
+                vec3 worldPos = u_gridOrigin + vec3(cell) * u_gridSpacing;
+                worldPos.z -= fract(falling) * u_gridSpacing;
+                ivec3 dropCell = ivec3(round(u_gridOrigin / u_gridSpacing)) + cell;
+                dropCell.z += int(floor(falling));
+                vec3 offset = vec3(randomHash(uvec3(dropCell))) * (1.0 / 4294967295.0) - 0.5;
+                worldPos += offset * u_gridSpacing;
+                worldPos += vertId * vec3(0.0, 0.0, 1.0);
+
+                vec4 viewPos = u_viewMatrix * vec4(worldPos, 1.0);
+                gl_Position = u_projectionMatrix * viewPos;
+                float pixels = u_projectionMatrix[1][1] * 0.25 * u_viewportHeight / gl_Position.w;
+                gl_PointSize = clamp(pixels, 0.2, 2.0);
+                vec2 fragCoord = (gl_Position.xy / gl_Position.w * 0.5 + 0.5) * u_fogParams.xy;
+                float fogFactor = calculateFogFactor(length(viewPos.xyz), fragCoord);
+                v_fogColor = vec4(u_color.rgb * u_sceneTint, u_color.a * fogFactor);
+            }
+            """;
+
+    private static final String FRAGMENT_SHADER = """
+            #version 410 core
+            in vec4 v_fogColor;
+            layout(location = 0) out vec4 out_FragColor;
+            void main() {
+                out_FragColor = v_fogColor;
+            }
+            """;
+
+    public RainShader() {
+        super(VERTEX_SHADER, FRAGMENT_SHADER);
+        link();
+    }
+}

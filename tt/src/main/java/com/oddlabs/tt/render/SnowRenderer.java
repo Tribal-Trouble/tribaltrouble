@@ -33,7 +33,8 @@ public final class SnowRenderer implements AutoCloseable {
 
     public void render(@NonNull RenderContext context, @NonNull CameraState camera,
             @NonNull WeatherConditions weather, float time) {
-        if (!weather.isSnowing() || context.isReflectionPass() || camera.inNoDetailMode()) {
+        if (weather.getPrecip() != WeatherConditions.Precip.SNOW || context.isReflectionPass()
+                || camera.inNoDetailMode()) {
             return;
         }
 

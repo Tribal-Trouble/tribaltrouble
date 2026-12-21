@@ -82,6 +82,8 @@ public final class TerrainMenu extends Group {
     private static final int WEATHER_BUTTON_WIDTH = 36;
     private static final String SUN_ICON = "/textures/gui/sun";
     private static final String MOON_ICON = "/textures/gui/moon";
+    private static final String NORAIN_ICON = "/textures/gui/no_rain";
+    private static final String RAIN_ICON = "/textures/gui/rain";
     private static final String SNOW_ICON = "/textures/gui/snow";
 
     private static final String SEED_CARDINALITY = "40000";
@@ -110,6 +112,8 @@ public final class TerrainMenu extends Group {
     private final @NonNull PulldownMenu<Void> pm_terrain_type;
     private final @NonNull IconToggleButton button_day;
     private final @NonNull IconToggleButton button_night;
+    private final @NonNull IconToggleButton button_norain;
+    private final @NonNull IconToggleButton button_rain;
     private final @NonNull IconToggleButton button_snow;
     private final @NonNull Slider slider_hills;
     private final @NonNull Slider slider_vegetation;
@@ -299,14 +303,32 @@ public final class TerrainMenu extends Group {
         button_night = new IconToggleButton(MOON_ICON, WEATHER_BUTTON_WIDTH, weather.isNight(), () -> i18n("night"));
         button_night.addMouseClickListener((_, _, _, _) -> applyWeather(weather.withNight(true)));
         group_weather.addChild(button_night);
-        button_snow = new IconToggleButton(SNOW_ICON, WEATHER_BUTTON_WIDTH, weather.isSnowing(), () -> i18n("snow"));
+
+        button_norain = new IconToggleButton(NORAIN_ICON, WEATHER_BUTTON_WIDTH,
+                weather.getPrecip() == WeatherConditions.Precip.NONE, () -> i18n("norain"));
+        button_norain.addMouseClickListener((_, _, _, _) -> applyWeather(new WeatherConditions(weather.isNight(),
+                WeatherConditions.Precip.NONE)));
+        group_weather.addChild(button_norain);
+
+        button_rain = new IconToggleButton(RAIN_ICON, WEATHER_BUTTON_WIDTH,
+                weather.getPrecip() == WeatherConditions.Precip.RAIN, () -> i18n("rain"));
+        button_rain.addMouseClickListener((_, _, _, _) -> applyWeather(new WeatherConditions(weather.isNight(),
+                WeatherConditions.Precip.RAIN)));
+        group_weather.addChild(button_rain);
+
+        button_snow = new IconToggleButton(SNOW_ICON, WEATHER_BUTTON_WIDTH,
+                weather.getPrecip() == WeatherConditions.Precip.SNOW, () -> i18n("snow"));
         button_snow.addMouseClickListener((_, _, _, _) -> applyWeather(new WeatherConditions(weather.isNight(),
-                weather.isSnowing() ? WeatherConditions.Precip.NONE : WeatherConditions.Precip.SNOW)));
+                WeatherConditions.Precip.SNOW)));
         group_weather.addChild(button_snow);
+
         label_weather.place();
         button_day.place(label_weather, RIGHT_MID);
         button_night.place(button_day, RIGHT_MID);
-        button_snow.place(button_night, RIGHT_MID);
+        button_norain.place(button_night, RIGHT_MID);
+        button_rain.place(button_norain, RIGHT_MID);
+        button_snow.place(button_rain, RIGHT_MID);
+
         group_weather.compileCanvas();
         group_map_options.addChild(group_weather);
 
@@ -523,7 +545,9 @@ public final class TerrainMenu extends Group {
         weather = values;
         button_day.setMarked(!values.isNight());
         button_night.setMarked(values.isNight());
-        button_snow.setMarked(values.isSnowing());
+        button_norain.setMarked(values.getPrecip() == WeatherConditions.Precip.NONE);
+        button_rain.setMarked(values.getPrecip() == WeatherConditions.Precip.RAIN);
+        button_snow.setMarked(values.getPrecip() == WeatherConditions.Precip.SNOW);
     }
 
     private void markModified() {
