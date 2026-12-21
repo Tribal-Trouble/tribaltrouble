@@ -79,7 +79,7 @@ public final class TerrainMenu extends Group {
     private static final int SLIDER_LENGTH = 250;
     private static final int BUTTON_WIDTH = 100;
     private static final int SLIDER_MAX_VALUE = 10;
-    private static final int WEATHER_BUTTON_WIDTH = 36;
+    private static final int WEATHER_BUTTON_SIZE = 48;
     private static final String SUN_ICON = "/textures/gui/sun";
     private static final String MOON_ICON = "/textures/gui/moon";
     private static final String NORAIN_ICON = "/textures/gui/no_rain";
@@ -297,26 +297,26 @@ public final class TerrainMenu extends Group {
         Group group_weather = new Group();
         Label label_weather = new Label(i18n("weather"), Skin.getSkin().getEditFont());
         group_weather.addChild(label_weather);
-        button_day = new IconToggleButton(SUN_ICON, WEATHER_BUTTON_WIDTH, !weather.isNight(), () -> i18n("day"));
+        button_day = new IconToggleButton(SUN_ICON, WEATHER_BUTTON_SIZE, !weather.isNight(), () -> i18n("day"));
         button_day.addMouseClickListener((_, _, _, _) -> applyWeather(weather.withNight(false)));
         group_weather.addChild(button_day);
-        button_night = new IconToggleButton(MOON_ICON, WEATHER_BUTTON_WIDTH, weather.isNight(), () -> i18n("night"));
+        button_night = new IconToggleButton(MOON_ICON, WEATHER_BUTTON_SIZE, weather.isNight(), () -> i18n("night"));
         button_night.addMouseClickListener((_, _, _, _) -> applyWeather(weather.withNight(true)));
         group_weather.addChild(button_night);
 
-        button_norain = new IconToggleButton(NORAIN_ICON, WEATHER_BUTTON_WIDTH,
+        button_norain = new IconToggleButton(NORAIN_ICON, WEATHER_BUTTON_SIZE,
                 weather.getPrecip() == WeatherConditions.Precip.NONE, () -> i18n("norain"));
         button_norain.addMouseClickListener((_, _, _, _) -> applyWeather(new WeatherConditions(weather.isNight(),
                 WeatherConditions.Precip.NONE)));
         group_weather.addChild(button_norain);
 
-        button_rain = new IconToggleButton(RAIN_ICON, WEATHER_BUTTON_WIDTH,
+        button_rain = new IconToggleButton(RAIN_ICON, WEATHER_BUTTON_SIZE,
                 weather.getPrecip() == WeatherConditions.Precip.RAIN, () -> i18n("rain"));
         button_rain.addMouseClickListener((_, _, _, _) -> applyWeather(new WeatherConditions(weather.isNight(),
                 WeatherConditions.Precip.RAIN)));
         group_weather.addChild(button_rain);
 
-        button_snow = new IconToggleButton(SNOW_ICON, WEATHER_BUTTON_WIDTH,
+        button_snow = new IconToggleButton(SNOW_ICON, WEATHER_BUTTON_SIZE,
                 weather.getPrecip() == WeatherConditions.Precip.SNOW, () -> i18n("snow"));
         button_snow.addMouseClickListener((_, _, _, _) -> applyWeather(new WeatherConditions(weather.isNight(),
                 WeatherConditions.Precip.SNOW)));
