@@ -23,6 +23,7 @@ import com.oddlabs.tt.gui.GUIObject;
 import com.oddlabs.tt.gui.GUIRoot;
 import com.oddlabs.tt.gui.Group;
 import com.oddlabs.tt.gui.HorizButton;
+import com.oddlabs.tt.gui.IconToggleButton;
 import com.oddlabs.tt.gui.Label;
 import com.oddlabs.tt.gui.MouseButton;
 import com.oddlabs.tt.gui.OKButton;
@@ -77,8 +78,11 @@ public final class TerrainMenu extends Group {
 
     private static final int SLIDER_LENGTH = 250;
     private static final int BUTTON_WIDTH = 100;
-    private static final int WEATHER_VALUE_WIDTH = 150;
     private static final int SLIDER_MAX_VALUE = 10;
+    private static final int WEATHER_BUTTON_WIDTH = 36;
+    private static final String SUN_ICON = "/textures/gui/sun";
+    private static final String MOON_ICON = "/textures/gui/moon";
+    private static final String SNOW_ICON = "/textures/gui/snow";
 
     private static final String SEED_CARDINALITY = "40000";
     private static final int SLIDER_CARDINALITY = 11;
@@ -104,7 +108,9 @@ public final class TerrainMenu extends Group {
     private final @NonNull PulldownMenu<Void> pulldown_size;
     private final @NonNull EditLine editline_name;
     private final @NonNull PulldownMenu<Void> pm_terrain_type;
-    private final @NonNull Label label_weather_value;
+    private final @NonNull IconToggleButton button_day;
+    private final @NonNull IconToggleButton button_night;
+    private final @NonNull IconToggleButton button_snow;
     private final @NonNull Slider slider_hills;
     private final @NonNull Slider slider_vegetation;
     private final @NonNull Slider slider_supplies;
@@ -287,11 +293,20 @@ public final class TerrainMenu extends Group {
         Group group_weather = new Group();
         Label label_weather = new Label(i18n("weather"), Skin.getSkin().getEditFont());
         group_weather.addChild(label_weather);
-        label_weather_value = new Label(WeatherForm.summary(weather), Skin.getSkin().getEditFont(),
-                WEATHER_VALUE_WIDTH);
-        group_weather.addChild(label_weather_value);
+        button_day = new IconToggleButton(SUN_ICON, WEATHER_BUTTON_WIDTH, !weather.isNight(), () -> i18n("day"));
+        button_day.addMouseClickListener((_, _, _, _) -> applyWeather(weather.withNight(false)));
+        group_weather.addChild(button_day);
+        button_night = new IconToggleButton(MOON_ICON, WEATHER_BUTTON_WIDTH, weather.isNight(), () -> i18n("night"));
+        button_night.addMouseClickListener((_, _, _, _) -> applyWeather(weather.withNight(true)));
+        group_weather.addChild(button_night);
+        button_snow = new IconToggleButton(SNOW_ICON, WEATHER_BUTTON_WIDTH, weather.isRaining(), () -> i18n("snow"));
+        button_snow.addMouseClickListener((_, _, _, _) -> applyWeather(new WeatherConditions(weather.isNight(),
+                weather.isRaining() ? WeatherConditions.Rain.NONE : WeatherConditions.Rain.LIGHT)));
+        group_weather.addChild(button_snow);
         label_weather.place();
-        label_weather_value.place(label_weather, RIGHT_MID);
+        button_day.place(label_weather, RIGHT_MID);
+        button_night.place(button_day, RIGHT_MID);
+        button_snow.place(button_night, RIGHT_MID);
         group_weather.compileCanvas();
         group_map_options.addChild(group_weather);
 
@@ -394,10 +409,6 @@ public final class TerrainMenu extends Group {
                 this::applyAdvancedSettings)));
 
         addChild(button_advanced);
-        HorizButton button_weather = new HorizButton(i18n("weather_button"), 130);
-        button_weather.addMouseClickListener((_, _, _, _) -> gui_root.addModalForm(new WeatherForm(weather,
-                this::applyWeather)));
-        addChild(button_weather);
 
         group_buttons.addChild(button_mapcode);
         group_buttons.addChild(button_ok);
@@ -418,7 +429,10 @@ public final class TerrainMenu extends Group {
             group_size.place();
         }
         group_terrain_type.place(group_size, BOTTOM_RIGHT);
-        group_weather.place(group_terrain_type, BOTTOM_RIGHT);
+        group_weather.place(group_terrain_type, BOTTOM_LEFT);
+        // The rows above line up on their right edges, which this narrower row would break, so align the labels.
+        group_weather.setPos(group_weather.getX() + label_terrain_type.getWidth() - label_weather.getWidth(),
+                group_weather.getY());
         group_map_options.compileCanvas();
         standard.addChild(group_map_options);
 
@@ -454,7 +468,6 @@ public final class TerrainMenu extends Group {
         label_headline.place();
         panel_group.place(label_headline, BOTTOM_LEFT);
         button_advanced.place(panel_group, TOP_RIGHT);
-        button_weather.place(button_advanced, LEFT_MID);
 
         // buttons
         group_buttons.place(Origin.AT_END);
@@ -508,7 +521,9 @@ public final class TerrainMenu extends Group {
 
     private void setWeather(@NonNull WeatherConditions values) {
         weather = values;
-        label_weather_value.set(WeatherForm.summary(values));
+        button_day.setMarked(!values.isNight());
+        button_night.setMarked(values.isNight());
+        button_snow.setMarked(values.isRaining());
     }
 
     private void markModified() {
