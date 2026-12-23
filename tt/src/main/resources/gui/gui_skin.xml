@@ -40,8 +40,9 @@
                 flag_it,
                 flag_pt,
                 flag_pl,
+                flag_ru,
                 vertical_separator
-                )>
+        )>
         <!ATTLIST gui texture CDATA #REQUIRED>
         <!ELEMENT normal    (quad)>
         <!ELEMENT active    (quad)>
@@ -175,6 +176,7 @@
         <!ELEMENT flag_it                (quad)>
         <!ELEMENT flag_pt                (quad)>
         <!ELEMENT flag_pl                (quad)>
+        <!ELEMENT flag_ru                (quad)>
         <!ELEMENT vertical_separator     (quad)>
         ]>
 
@@ -1796,6 +1798,9 @@
     <flag_pl>
         <quad left="144" top="238" right="162" bottom="256"/>
     </flag_pl>
+    <flag_ru>
+        <quad left="198" top="238" right="216" bottom="256"/>
+    </flag_ru>
     <vertical_separator>
         <quad left="117" top="190" right="123" bottom="233"/>
     </vertical_separator>
