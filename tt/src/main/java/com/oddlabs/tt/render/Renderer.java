@@ -28,6 +28,7 @@ import com.oddlabs.tt.gui.LocalInput;
 import com.oddlabs.tt.landscape.LandscapeResources;
 import com.oddlabs.tt.landscape.NotificationListener;
 import com.oddlabs.tt.landscape.World;
+import com.oddlabs.tt.landscape.WeatherConditions;
 import com.oddlabs.tt.landscape.WorldParameters;
 import com.oddlabs.tt.model.GeometryRegistry;
 import com.oddlabs.tt.player.Player;
@@ -593,8 +594,9 @@ public final class Renderer implements AutoCloseable {
                 logger.warning(
                         "Replaying with " + BuildInfo.DESCRIPTION + "; the replay may diverge unless the code matches the recording");
         }
-        game_dir = deterministic.log(game_dir);
-        event_log_dir = deterministic.log(event_log_dir);
+        // The recorded folders are skipped, so a log cannot choose where a replay reads or writes.
+        deterministic.log(game_dir);
+        deterministic.log(event_log_dir);
         settings = deterministic.log(settings);
         String default_language = deterministic.log(Locale.getDefault().getLanguage());
         String language = settings.language;
@@ -769,8 +771,9 @@ public final class Renderer implements AutoCloseable {
         MatrixStack projectionStack = new MatrixStack();
         WorldParameters world_params = WorldParameters.builder().initialGameSpeed(
                 Game.GAMESPEED_NORMAL).initialUnitCount(
-                        2).maxUnitCount(Player.DEFAULT_MAX_UNIT_COUNT).night(GeometryRegistry.isEventActive(
-                                GeometryRegistry.HALLOWEEN)).build();
+                        2).maxUnitCount(Player.DEFAULT_MAX_UNIT_COUNT).weather(new WeatherConditions(
+                                GeometryRegistry.isEventActive(
+                                        GeometryRegistry.HALLOWEEN), WeatherConditions.Precip.NONE)).build();
         PlayerInfo[] players = new PlayerInfo[]{player_info};
         WorldInfo world_info = generator.generate(players.length, world_params.getInitialUnitCount(), 0f);
         FogInfo fog_info = generator.getFogInfo();

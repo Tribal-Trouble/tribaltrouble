@@ -72,4 +72,4 @@ A carried item (`slot="carried"` on the peon: wood, rock, rubber and the paddles
 
 ## Which events are on
 
-By date, `autumn` through October and `halloween` from October 16 to 31. The system property `com.oddlabs.tt.event=a,b` overrides the date; `-` turns every event off. Events are render-only: players in one game may see different looks.
+By date, `autumn` through October, `halloween` from October 16 to 31 and `xmas` through December. The system property `com.oddlabs.tt.event=a,b` overrides the date; `-` turns every event off. Events are render-only: players in one game may see different looks.

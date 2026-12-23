@@ -16,11 +16,13 @@ import org.jspecify.annotations.NullMarked;
 import com.oddlabs.matchmaking.ChatRoomEntry;
 import com.oddlabs.matchmaking.Game;
 import com.oddlabs.matchmaking.GameHost;
+import com.oddlabs.matchmaking.GamePlayer;
 import com.oddlabs.matchmaking.GameSession;
 import com.oddlabs.matchmaking.MatchmakingClientInterface;
 import com.oddlabs.matchmaking.MatchmakingServerInterface;
 import com.oddlabs.matchmaking.OpenSkillLeaderboardRankingEntry;
 import com.oddlabs.matchmaking.Participant;
+import com.oddlabs.matchmaking.PlayerTypes;
 import com.oddlabs.matchmaking.Profile;
 import com.oddlabs.matchserver.discord.DiscordBotService;
 import com.oddlabs.matchserver.discord.commands.RegisterProfileToDiscordUserCommand;
@@ -33,6 +35,7 @@ import com.oddlabs.net.IllegalARMIEventException;
 
 public final class Client implements MatchmakingServerInterface, ConnectionInterface {
     private static final int CHUNK_SIZE = 10;
+    private static final int NO_DATABASE_ID = 0;
     private static final Set<@NonNull Client> game_hosts = new HashSet<>();
     private static final Map<@NonNull String, @NonNull Client> active_clients = new HashMap<>();
     // The slash forms are what the old prompt asked for.
@@ -61,6 +64,7 @@ public final class Client implements MatchmakingServerInterface, ConnectionInter
     private @Nullable Profile active_profile;
 
     private Game current_game;
+    private final Set<Integer> joined_ids = new HashSet<>();
     private TimestampedGameSession current_session;
     private TimestampedGameSession spectated_session;
     private @Nullable ChatRoom current_room;
@@ -290,47 +294,39 @@ public final class Client implements MatchmakingServerInterface, ConnectionInter
     }
 
     public void gameStartedNotify(GameSession game_session) {
-        if (game_session == null || game_session.getParticipants() == null
-                || game_session.getParticipants().length == 0) {
+        if (active_profile == null || !isWellFormed(game_session)) {
             MatchmakingServer.getLogger().warning("Invalid GameSession received from " + getUsername());
             return;
         }
-        Participant[] participants = game_session.getParticipants();
-        int database_id = -1;
-        for (int i = 0; i < participants.length; i++) {
-            Client client = server.getClientFromID(participants[i].getMatchID());
-            if (client == null) {
-                MatchmakingServer.getLogger().warning("Invalid participant in GameSession from " + getUsername());
-                break;
-            }
-            Profile p = client.getProfile();
-            if (p == null || !p.getNick().equals(participants[i].getNick())) {
+        // Check if one of the others already established the session
+        for (Participant participant : game_session.getParticipants()) {
+            Client client = server.getClientFromID(participant.getMatchID());
+            TimestampedGameSession client_session = client != null ? client.getGameSession() : null;
+            if (client_session == null || client_session.getSession().getID() != game_session.getID())
+                continue;
+            // If the session ids match, it must be the same game
+            if (!client_session.getSession().equals(game_session)) {
                 MatchmakingServer.getLogger().warning(
-                        "Invalid nickparticipant in GameSession from " + getUsername() + " or " + client.getUsername() + " has given wrong nick");
-                break;
-            }
-            if (i == 0)
-                database_id = client.getCurrentGame().getDatabaseID();
-            // Check if one of the others already established the session
-            TimestampedGameSession client_session = client.getGameSession();
-            if (client_session != null && client_session.getSession().getID() == game_session.getID()) {
-                // If the session ids match, it must be the same game
-                if (!client_session.getSession().equals(game_session)) {
-                    MatchmakingServer.getLogger().warning(
-                            "GameSession from " + getUsername() + " does not match the one from " + client.getUsername());
-                    break;
-                }
-                if (!client_session.join(server, this)) {
-                    MatchmakingServer.getLogger().warning(getUsername() + " joined session " + Integer.toHexString(
-                            game_session.getID()) + " too late or seat already taken");
-                    break;
-                }
-                MatchmakingServer.getLogger().info("GameSession " + Integer.toHexString(
-                        game_session.getID()) + " joined by " + getUsername());
-                setGameSession(client_session);
+                        "GameSession from " + getUsername() + " does not match the one from " + client.getUsername());
                 return;
             }
+            if (!client_session.join(server, this)) {
+                MatchmakingServer.getLogger().warning(getUsername() + " joined session " + Integer.toHexString(
+                        game_session.getID()) + " too late or seat already taken");
+                return;
+            }
+            MatchmakingServer.getLogger().info("GameSession " + Integer.toHexString(
+                    game_session.getID()) + " joined by " + getUsername());
+            setGameSession(client_session);
+            return;
         }
+        if (!matchesHostedGame(game_session)) {
+            MatchmakingServer.getLogger().warning(
+                    "GameSession from " + getUsername() + " does not match the hosted game");
+            return;
+        }
+        int database_id = server.getClientFromID(
+                game_session.getParticipants()[0].getMatchID()).getCurrentGame().getDatabaseID();
         MatchmakingServer.getLogger().info("Game " + database_id + ": New GameSession " + Integer.toHexString(
                 game_session.getID()) + " started by " + getUsername());
         TimestampedGameSession new_session = new TimestampedGameSession(game_session, database_id);
@@ -341,6 +337,56 @@ public final class Client implements MatchmakingServerInterface, ConnectionInter
             MatchmakingServer.getLogger().warning(
                     "Game " + database_id + ": " + getUsername() + " could not join own game");
         }
+    }
+
+    /** Checks the session against itself: every seat is valid and the human seats are exactly the participants. */
+    private static boolean isWellFormed(@Nullable GameSession game_session) {
+        if (game_session == null || game_session.getParticipants() == null || game_session.getPlayerInfo() == null)
+            return false;
+        Map<String, Participant> humans = new HashMap<>();
+        for (Participant participant : game_session.getParticipants()) {
+            if (participant == null || participant.getNick() == null
+                    || humans.put(participant.getNick(), participant) != null)
+                return false;
+        }
+        if (!game_session.validate() || game_session.getPlayerInfo().length > MAX_PLAYERS)
+            return false;
+        for (GamePlayer player : game_session.getPlayerInfo()) {
+            if (player == null || player.getPlayerType() == null || player.getTeam() < 0
+                    || player.getTeam() >= MAX_PLAYERS)
+                return false;
+            if (player.getPlayerType() == PlayerTypes.Human) {
+                Participant participant = humans.remove(player.getNick());
+                if (participant == null || participant.getTeam() != player.getTeam())
+                    return false;
+            } else if (!new GamePlayer(null, player.getTeam(), player.getRace(),
+                    player.getPlayerType()).getNick().equals(player.getNick()))
+                return false;
+        }
+        return humans.isEmpty();
+    }
+
+    /** The host always has the first seat, and everyone else must have opened a tunnel to the host to join. */
+    private boolean matchesHostedGame(GameSession game_session) {
+        Participant[] participants = game_session.getParticipants();
+        Client host = server.getClientFromID(participants[0].getMatchID());
+        if (host == null || host.current_game == null || host.current_game.getDatabaseID() == NO_DATABASE_ID
+                || host.current_game.isRated() != game_session.isRated())
+            return false;
+        // A host already playing this game must not have its records replaced by another session
+        if (host.current_session != null
+                && host.current_session.getDatabaseID() == host.current_game.getDatabaseID())
+            return false;
+        Set<Integer> seated_ids = new HashSet<>();
+        for (Participant participant : participants) {
+            Client client = server.getClientFromID(participant.getMatchID());
+            if (client == null || client.active_profile == null
+                    || !client.active_profile.getNick().equals(participant.getNick())
+                    || !seated_ids.add(participant.getMatchID())
+                    || (client != host && !host.joined_ids.contains(participant.getMatchID())))
+                return false;
+        }
+        return seated_ids.contains(getHostID());
     }
 
     private void setGameSession(TimestampedGameSession t) {
@@ -526,6 +572,7 @@ public final class Client implements MatchmakingServerInterface, ConnectionInter
         // Refuse tunnels to sim-incompatible game hosts; the client explains the
         // mismatch before joining, this guards clients that bypass that check
         if (client != null && (!game_hosts.contains(client) || client.getSimVersion() == sim_version)) {
+            client.joined_ids.add(getHostID());
             client.tunnelOpened(host_seq_id, remote_address, local_remote_address, active_profile, this);
         } else
             tunnelClosed(host_seq_id);
@@ -601,7 +648,10 @@ public final class Client implements MatchmakingServerInterface, ConnectionInter
 
     public void registerGame(Game game) {
         if (game != null && game.isValid() && getProfile() != null) {
+            // The client sends this field too, but only the database may assign it
+            game.setDatabaseID(NO_DATABASE_ID);
             current_game = game;
+            joined_ids.clear();
             game_hosts.add(this);
             MatchmakingServer.getLogger().info("Game registered, name = " + current_game.getName());
             DBInterface.createGame(game, getProfile().getNick(), sim_version);

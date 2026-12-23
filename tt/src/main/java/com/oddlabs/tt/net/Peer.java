@@ -45,7 +45,8 @@ public final class Peer implements PeerHubInterface {
     public void executeEvents(int tick) throws IllegalARMIEventException {
         while (!event_queue.isEmpty()) {
             GameEvent game_event = event_queue.getFirst();
-            if (game_event.tick != tick)
+            // Pausing shifts tick stamps back, so a command can be stamped earlier than the one queued before it.
+            if (game_event.tick > tick)
                 return;
             event_queue.removeFirst();
             game_event.event.execute(interface_methods, argument_reader, player);

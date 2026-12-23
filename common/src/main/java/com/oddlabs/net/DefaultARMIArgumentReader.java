@@ -9,7 +9,16 @@ import java.io.ObjectInputStream;
 
 public class DefaultARMIArgumentReader implements ARMIArgumentReader {
     private static final ObjectInputFilter ARMI_FILTER = ObjectInputFilter.Config.createFilter(
-            "com.oddlabs.**;" + "java.lang.*;java.net.*;java.math.*;java.security.*;javax.crypto.*;" + "!*");
+            "maxdepth=64;maxarray=65536;" + "com.oddlabs.**;" + "java.lang.*;java.net.*;java.math.*;java.security.*;javax.crypto.*;" + "!*");
+
+    /**
+     * SealedObject reads its content through a stream that only a process-wide filter reaches, so a server must call
+     * this before it accepts connections.
+     */
+    public static void installProcessFilter() {
+        if (ObjectInputFilter.Config.getSerialFilter() == null)
+            ObjectInputFilter.Config.setSerialFilter(ARMI_FILTER);
+    }
 
     @Override
     public @Nullable Object readArgument(@NonNull Class<?> type,

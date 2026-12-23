@@ -13,5 +13,18 @@ RestartSec=5
 # systemctl stop sends SIGTERM; the JVM exits 143 (128+15). Treat as clean.
 SuccessExitStatus=143
 
+# Only the logs are writable, and the process can never gain privileges.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/opt/tribaltrouble/shared/logs
+
 [Install]
 WantedBy=multi-user.target

@@ -52,12 +52,18 @@ public final class Sky implements SceneRenderer, AutoCloseable {
 
     private static final Vector4fc[] SKYDOME_INITCOLOR = {
             /* Native */ new Vector4f(0.90f, 0.95f, 1f, 1f),
-            /* Viking */ new Vector4f(1.50f, 0.90f, 0.65f, 1f)
+            /* Viking */ new Vector4f(1.50f, 0.90f, 0.65f, 1f),
+            /* a desaturated color for the reflection pass */
+            /* Native */ new Vector4f(1f, 1f, 1f, 1f),
+            /* Viking */ new Vector4f(1.5f, 1.4f, 1.3f, 1f)
     };
 
     private static final Vector4fc[] SKYDOME_GRADIENT = {
             /* Native */ new Vector4f(0.75f, 0.825f, 0.95f, 1f),
-            /* Viking */ new Vector4f(0.6f, 0.6f, 0.85f, 1f)
+            /* Viking */ new Vector4f(0.6f, 0.6f, 0.85f, 1f),
+            /* a desaturated color for the reflection pass */
+            /* Native */ new Vector4f(0.9f, 0.94f, 0.96f, 1f),
+            /* Viking */ new Vector4f(0.8f, 0.8f, 0.85f, 1f)
     };
 
     private static final Vector4fc[] tex_env_color = {
@@ -81,6 +87,7 @@ public final class Sky implements SceneRenderer, AutoCloseable {
     private final @NonNull FloatVBO bottom_vertices;
     private final @NonNull ShortVBO water_indices;
     private final @NonNull FloatVBO sky_vbo;
+    private final @NonNull FloatVBO sky_vbo_reflection;
 
     private final @NonNull Texture @NonNull [] clouds;
     private final @NonNull Texture moon;
@@ -93,6 +100,7 @@ public final class Sky implements SceneRenderer, AutoCloseable {
     private final SeaBottomShader seaBottomShader = new SeaBottomShader();
     private final @NonNull Texture detail;
     private final @NonNull VertexArray skyVAO;
+    private final @NonNull VertexArray skyVAOReflection;
     private final @NonNull VertexArray seaBottomVAO;
 
     // Cloud animation state
@@ -140,7 +148,7 @@ public final class Sky implements SceneRenderer, AutoCloseable {
 
             skyShader.setUniformMatrix4(SkyShader.Uniforms.MODEL_VIEW_MATRIX, false, modelView.current());
             skyShader.setUniform(SkyShader.Uniforms.SKY_COLOR, color.get(0), color.get(1), color.get(2), color.get(3));
-            skyShader.setUniform(SkyShader.Uniforms.NIGHT_FACTOR, world.isNight() ? 1.0f : 0.0f);
+            skyShader.setUniform(SkyShader.Uniforms.NIGHT_FACTOR, world.getWeather().isNight() ? 1.0f : 0.0f);
             skyShader.setUniform(SkyShader.Uniforms.RAYS_INTENSITY, context.isReflectionPass() ? 0.0f : 0.1f);
             var skyBodyDir = Globals.FAKE_SKY_BODY_DIRECTION;
             skyShader.setUniform(SkyShader.Uniforms.SKY_BODY_DIRECTION, skyBodyDir.x(), skyBodyDir.y(), skyBodyDir.z());
@@ -159,14 +167,22 @@ public final class Sky implements SceneRenderer, AutoCloseable {
             skyShader.setUniform(SkyShader.Uniforms.INNER_OFFSET, innerOffset[0], innerOffset[1]);
             skyShader.setUniform(SkyShader.Uniforms.OUTER_OFFSET, outerOffset[0], outerOffset[1]);
 
-            skyVAO.bind();
+            if (context.isReflectionPass()) {
+                skyVAOReflection.bind();
+            } else {
+                skyVAO.bind();
+            }
 
             for (ShortVBO strip_indice : strip_indices) {
                 strip_indice.drawElements(GL11.GL_TRIANGLE_STRIP, subdiv_axis * 2 + 2, 0);
             }
             fan_indices.drawElements(GL11.GL_TRIANGLE_FAN, subdiv_axis + 2, 0);
 
-            skyVAO.unbind();
+            if (context.isReflectionPass()) {
+                skyVAOReflection.unbind();
+            } else {
+                skyVAO.unbind();
+            }
         } finally {
             com.oddlabs.tt.vbo.VBO.releaseIndexVBO();
         }
@@ -265,7 +281,7 @@ public final class Sky implements SceneRenderer, AutoCloseable {
         this.subdiv_axis = subdiv_axis;
         this.subdiv_height = subdiv_height;
         this.color = tex_env_color[terrain.ordinal()].get(BufferUtils.createFloatBuffer(4)).rewind();
-        TextureGenerator clouds_desc = new GeneratorClouds(terrain);
+        TextureGenerator clouds_desc = new GeneratorClouds(terrain, world.getWeather());
         clouds = Resources.findResource(clouds_desc);
         moon = Resources.findResource(new TextureFile("/textures/models/moon", GL11.GL_RGBA, GL11.GL_LINEAR,
                 GL11.GL_LINEAR, GL15.GL_CLAMP_TO_EDGE, GL15.GL_CLAMP_TO_EDGE));
@@ -275,9 +291,15 @@ public final class Sky implements SceneRenderer, AutoCloseable {
         int stride = (3 + 3 + 2 + 2 + 3) * Float.BYTES; // pos, norm, uv0, uv1, color
         FloatBuffer skyBuffer = BufferUtils.createFloatBuffer(num_vertices_sky * (stride / Float.BYTES));
         makeSkyVertices(radius, outer_utile, outer_vtile, inner_utile, inner_vtile, origin_x, origin_y, origin_z,
-                skyBuffer);
+                skyBuffer, false);
         skyBuffer.flip();
         sky_vbo = new FloatVBO(GL15.GL_STATIC_DRAW, skyBuffer);
+
+        skyBuffer = BufferUtils.createFloatBuffer(num_vertices_sky * (stride / Float.BYTES));
+        makeSkyVertices(radius, outer_utile, outer_vtile, inner_utile, inner_vtile, origin_x, origin_y, origin_z,
+                skyBuffer, true);
+        skyBuffer.flip();
+        sky_vbo_reflection = new FloatVBO(GL15.GL_STATIC_DRAW, skyBuffer);
 
         strip_indices = makeSkyStripIndices();
         fan_indices = makeSkyFanIndices();
@@ -335,6 +357,21 @@ public final class Sky implements SceneRenderer, AutoCloseable {
         GL20.glVertexAttribPointer(3, 3, GL11.GL_FLOAT, false, stride, 10 * Float.BYTES);
         skyVAO.unbind();
 
+        this.skyVAOReflection = new VertexArray();
+        skyVAOReflection.bind();
+        sky_vbo_reflection.makeCurrent();
+        GL20.glEnableVertexAttribArray(0); // Position
+        GL20.glVertexAttribPointer(0, 3, GL11.GL_FLOAT, false, stride, 0);
+        GL20.glEnableVertexAttribArray(1); // Normal
+        GL20.glVertexAttribPointer(1, 3, GL11.GL_FLOAT, false, stride, 3 * Float.BYTES);
+        GL20.glEnableVertexAttribArray(2); // TexCoord0
+        GL20.glVertexAttribPointer(2, 2, GL11.GL_FLOAT, false, stride, 6 * Float.BYTES);
+        GL20.glEnableVertexAttribArray(4); // TexCoord1
+        GL20.glVertexAttribPointer(4, 2, GL11.GL_FLOAT, false, stride, 8 * Float.BYTES);
+        GL20.glEnableVertexAttribArray(3); // Color
+        GL20.glVertexAttribPointer(3, 3, GL11.GL_FLOAT, false, stride, 10 * Float.BYTES);
+        skyVAOReflection.unbind();
+
         this.seaBottomVAO = new VertexArray();
         seaBottomVAO.bind();
         bottom_vertices.makeCurrent();
@@ -364,7 +401,8 @@ public final class Sky implements SceneRenderer, AutoCloseable {
     }
 
     private void makeSkyVertices(float radius, float outer_utile, float outer_vtile, float inner_utile,
-            float inner_vtile, float origin_x, float origin_y, float origin_z, @NonNull FloatBuffer buffer) {
+            float inner_vtile, float origin_x, float origin_y, float origin_z, @NonNull FloatBuffer buffer,
+            boolean reflection_pass) {
         float r;
         float x, y, z;
         float height_coeff;
@@ -373,17 +411,19 @@ public final class Sky implements SceneRenderer, AutoCloseable {
         float a_angle_inc = (float) java.lang.Math.PI * 2 / subdiv_axis;
         float offset_angle = a_angle_inc / 2f;
 
+        int idx_offset = reflection_pass ? 2 : 0;
+
         Vector4f skydome_default_color = new Vector4f(
-                (float) Math.pow(SKYDOME_GRADIENT[terrain.ordinal()].x(), SKYDOME_DEFAULT_COLOR),
-                (float) Math.pow(SKYDOME_GRADIENT[terrain.ordinal()].y(), SKYDOME_DEFAULT_COLOR),
-                (float) Math.pow(SKYDOME_GRADIENT[terrain.ordinal()].z(), SKYDOME_DEFAULT_COLOR),
+                (float) Math.pow(SKYDOME_GRADIENT[idx_offset + terrain.ordinal()].x(), SKYDOME_DEFAULT_COLOR),
+                (float) Math.pow(SKYDOME_GRADIENT[idx_offset + terrain.ordinal()].y(), SKYDOME_DEFAULT_COLOR),
+                (float) Math.pow(SKYDOME_GRADIENT[idx_offset + terrain.ordinal()].z(), SKYDOME_DEFAULT_COLOR),
                 1.0f
         );
         Vector4f[] skydome_gradient = new Vector4f[SKYDOME_GRADIENT_LENGTH];
-        skydome_gradient[0] = new Vector4f(SKYDOME_INITCOLOR[terrain.ordinal()]);
+        skydome_gradient[0] = new Vector4f(SKYDOME_INITCOLOR[idx_offset + terrain.ordinal()]);
 
         float alpha;
-        Vector4fc gradient = SKYDOME_GRADIENT[terrain.ordinal()];
+        Vector4fc gradient = SKYDOME_GRADIENT[idx_offset + terrain.ordinal()];
         for (int i = 1; i < SKYDOME_GRADIENT_LENGTH; i++) {
             alpha = (float) i / (SKYDOME_GRADIENT_LENGTH - 1);
             skydome_gradient[i] = new Vector4f(
@@ -537,10 +577,12 @@ public final class Sky implements SceneRenderer, AutoCloseable {
     @Override
     public void close() {
         skyVAO.close();
+        skyVAOReflection.close();
         seaBottomVAO.close();
         skyShader.close();
         seaBottomShader.close();
         sky_vbo.close();
+        sky_vbo_reflection.close();
         water_vertices.close();
         bottom_vertices.close();
         water_indices.close();

@@ -16,6 +16,7 @@ from .forms import draw_confirm, form_title, name_problem, open_form
 
 
 def show_clip(context, arm, action):
+    arm.data.pose_position = "POSE"
     assign_action(arm, action)
     context.scene.frame_start = 1
     context.scene.frame_end = max(1, int(round(action.frame_range[1])))
@@ -131,6 +132,7 @@ class VIEW3D_PT_tt_preview(bpy.types.Panel):
             playing = context.screen.is_animation_playing
             layout.operator("screen.animation_play", text="Pause" if playing else "Play",
                             icon="PAUSE" if playing else "PLAY")
+        layout.row(align=True).prop(arm.data, "pose_position", expand=True)
         row = layout.row(align=True)
         row.operator(NewClip.bl_idname, icon="ADD")
         row.operator(DeleteClip.bl_idname, text="", icon="TRASH")
@@ -277,9 +279,12 @@ class NewClip(bpy.types.Operator):
             arm.animation_data.action = None  # a copied action brings its own slot; let assign_action bind it
         assign_action(arm, action)
         if from_pose:
-            # Pose bones still hold the values of the pose that was showing.
+            # Pose bones still hold the values of the clip's pose, also while the rest position is showing.
+            at_rest = arm.data.pose_position == "REST"
             for pb in arm.pose.bones:
                 pb.rotation_mode = "QUATERNION"
+                if at_rest:
+                    pb.matrix_basis.identity()
                 for frame in (1, self.length):
                     for path in ("location", "rotation_quaternion", "scale"):
                         pb.keyframe_insert(path, frame=frame, group=pb.name)

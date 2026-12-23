@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.oddlabs.matchmaking.GameMode;
 import com.oddlabs.matchmaking.Preset;
+import com.oddlabs.tt.event.LocalEventQueue;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -83,6 +84,8 @@ public final class PresetLibrary {
     }
 
     public void save(@NonNull Path file) {
+        if (LocalEventQueue.getQueue().getDeterministic().isPlayback())
+            return;
         try {
             MAPPER.writeValue(file.toFile(), presets);
         } catch (IOException e) {

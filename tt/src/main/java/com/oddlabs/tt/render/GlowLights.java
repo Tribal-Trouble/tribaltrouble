@@ -27,9 +27,15 @@ public final class GlowLights {
 
     /** Adds light, given in the model's space, where model is drawn. */
     void add(@NonNull ModelState<?> model, @NonNull Light light) {
+        if (enabled)
+            add(model.getTransform(transform), light);
+    }
+
+    /** Adds light, given in the space that model_transform places in the world. */
+    void add(@NonNull Matrix4f model_transform, @NonNull Light light) {
         if (!enabled)
             return;
-        model.getTransform(transform).transformPosition(light.x(), light.y(), light.z(), position);
+        model_transform.transformPosition(light.x(), light.y(), light.z(), position);
         drawn.add(new Light(position.x, position.y, position.z, light.radius(), light.r(), light.g(), light.b()));
     }
 

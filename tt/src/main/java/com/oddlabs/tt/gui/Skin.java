@@ -56,6 +56,7 @@ public final class Skin {
     private final @NonNull IconQuad flag_it;
     private final @NonNull IconQuad flag_pt;
     private final @NonNull IconQuad flag_pl;
+    private final @NonNull IconQuad vertical_separator;
 
     public static @NonNull Skin getSkin() {
         return SKIN;
@@ -99,6 +100,7 @@ public final class Skin {
         flag_it = getNamedIconQuad(root, "flag_it", texture);
         flag_pt = getNamedIconQuad(root, "flag_pt", texture);
         flag_pl = getNamedIconQuad(root, "flag_pl", texture);
+        vertical_separator = getNamedIconQuad(root, "vertical_separator", texture);
     }
 
     private @NonNull Horizontal getHorizontal(@NonNull Node n, @NonNull Texture texture) {
@@ -526,5 +528,9 @@ public final class Skin {
 
     public @NonNull IconQuad getFlagPl() {
         return flag_pl;
+    }
+
+    public @NonNull IconQuad getVerticalSeparator() {
+        return vertical_separator;
     }
 }

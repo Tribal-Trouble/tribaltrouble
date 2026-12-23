@@ -15,6 +15,8 @@ dependencies {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+    // The process-wide deserialization filter can only be set once per JVM
+    setForkEvery(1)
 }
 
 // --- BuildInfo generation ---

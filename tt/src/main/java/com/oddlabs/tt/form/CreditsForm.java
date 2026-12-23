@@ -76,7 +76,11 @@ public final class CreditsForm extends Form {
         credits_box.append("\n");
         credits_box.append(i18n("moon_texture") + "\n");
         credits_box.append("Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center\n");
-        credits_box.append("ISS030-E-275770, eol.jsc.nasa.gov");
+        credits_box.append("ISS030-E-275770, eol.jsc.nasa.gov\n");
+        credits_box.append("\n");
+        credits_box.append(i18n("weather_icons") + "\n");
+        credits_box.append("Weather icons created by kosonicon - Flaticon\n");
+        credits_box.append("https://www.flaticon.com/authors/kosonicon");
         credits_box.place();
         credits.compileCanvas();
         return credits;

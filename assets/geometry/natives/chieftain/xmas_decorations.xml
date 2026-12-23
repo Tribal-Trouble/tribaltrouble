@@ -1,0 +1,2165 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<!DOCTYPE mesh [
+        <!ELEMENT mesh       (polygons, skeleton?)>
+        <!ELEMENT polygons   (polygon+)>
+        <!ELEMENT polygon    (vertex, vertex, vertex)>
+        <!ELEMENT vertex     (skin+)>
+        <!ELEMENT skin        EMPTY>
+        <!ELEMENT skeleton   (bones, init_pose)>
+        <!ELEMENT bones      (bone+)>
+        <!ELEMENT init_pose  (transform+)>
+        <!ELEMENT bone        EMPTY>
+        <!ELEMENT transform   EMPTY>
+        <!ATTLIST mesh texture CDATA #IMPLIED>
+        <!ATTLIST vertex x CDATA #REQUIRED>
+        <!ATTLIST vertex y CDATA #REQUIRED>
+        <!ATTLIST vertex z CDATA #REQUIRED>
+        <!ATTLIST vertex r CDATA #REQUIRED>
+        <!ATTLIST vertex g CDATA #REQUIRED>
+        <!ATTLIST vertex b CDATA #REQUIRED>
+        <!ATTLIST vertex a CDATA #REQUIRED>
+        <!ATTLIST vertex nx CDATA #REQUIRED>
+        <!ATTLIST vertex ny CDATA #REQUIRED>
+        <!ATTLIST vertex nz CDATA #REQUIRED>
+        <!ATTLIST vertex u CDATA #REQUIRED>
+        <!ATTLIST vertex v CDATA #REQUIRED>
+        <!ATTLIST vertex u2 CDATA #IMPLIED>
+        <!ATTLIST vertex v2 CDATA #IMPLIED>
+        <!ATTLIST skin bone CDATA #REQUIRED>
+        <!ATTLIST skin weight CDATA #REQUIRED>
+        <!ATTLIST transform name CDATA #REQUIRED>
+        <!ATTLIST transform m00 CDATA #REQUIRED>
+        <!ATTLIST transform m01 CDATA #REQUIRED>
+        <!ATTLIST transform m02 CDATA #REQUIRED>
+        <!ATTLIST transform m03 CDATA #REQUIRED>
+        <!ATTLIST transform m10 CDATA #REQUIRED>
+        <!ATTLIST transform m11 CDATA #REQUIRED>
+        <!ATTLIST transform m12 CDATA #REQUIRED>
+        <!ATTLIST transform m13 CDATA #REQUIRED>
+        <!ATTLIST transform m20 CDATA #REQUIRED>
+        <!ATTLIST transform m21 CDATA #REQUIRED>
+        <!ATTLIST transform m22 CDATA #REQUIRED>
+        <!ATTLIST transform m23 CDATA #REQUIRED>
+        <!ATTLIST transform m30 CDATA #REQUIRED>
+        <!ATTLIST transform m31 CDATA #REQUIRED>
+        <!ATTLIST transform m32 CDATA #REQUIRED>
+        <!ATTLIST transform m33 CDATA #REQUIRED>
+        ]>
+
+<mesh texture="xmas_2">
+    <polygons>
+        <polygon>
+            <vertex x="0.29267" y="-0.0337301" z="3.4955" r="1" g="1" b="1" a="1" nx="-0.992442" ny="0.0352874" nz="0.117534" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.34221" y="-0.0385959" z="3.91522" r="1" g="1" b="1" a="1" nx="-0.986819" ny="0.0346395" nz="0.158078" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.378881" y="-0.0041085" z="3.9102" r="1" g="1" b="1" a="1" nx="0.0197602" ny="0.99959" nz="0.0207462" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.29267" y="-0.0337301" z="3.4955" r="1" g="1" b="1" a="1" nx="-0.992442" ny="0.0352874" nz="0.117534" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.378881" y="-0.0041085" z="3.9102" r="1" g="1" b="1" a="1" nx="0.0197602" ny="0.99959" nz="0.0207462" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.334938" y="0.00577471" z="3.49165" r="1" g="1" b="1" a="1" nx="0.0365089" ny="0.999137" nz="0.0197985" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.331925" y="-0.0761673" z="3.49101" r="1" g="1" b="1" a="1" nx="-0.0368492" ny="-0.999307" nz="0.00528588" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.376266" y="-0.0756043" z="3.90975" r="1" g="1" b="1" a="1" nx="-0.0532799" ny="-0.998545" nz="0.00831457" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.34221" y="-0.0385959" z="3.91522" r="1" g="1" b="1" a="1" nx="-0.986819" ny="0.0346395" nz="0.158078" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.331925" y="-0.0761673" z="3.49101" r="1" g="1" b="1" a="1" nx="-0.0368492" ny="-0.999307" nz="0.00528588" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.34221" y="-0.0385959" z="3.91522" r="1" g="1" b="1" a="1" nx="-0.986819" ny="0.0346395" nz="0.158078" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.29267" y="-0.0337301" z="3.4955" r="1" g="1" b="1" a="1" nx="-0.992442" ny="0.0352874" nz="0.117534" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.374193" y="-0.0366625" z="3.48716" r="1" g="1" b="1" a="1" nx="0.995031" ny="-0.0361356" nz="-0.092776" u="0.908889" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.412937" y="-0.041117" z="3.90473" r="1" g="1" b="1" a="1" nx="0.990264" ny="-0.0358658" nz="-0.134504" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.376266" y="-0.0756043" z="3.90975" r="1" g="1" b="1" a="1" nx="-0.0532799" ny="-0.998545" nz="0.00831457" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.374193" y="-0.0366625" z="3.48716" r="1" g="1" b="1" a="1" nx="0.995031" ny="-0.0361356" nz="-0.092776" u="0.908889" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.376266" y="-0.0756043" z="3.90975" r="1" g="1" b="1" a="1" nx="-0.0532799" ny="-0.998545" nz="0.00831457" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.331925" y="-0.0761673" z="3.49101" r="1" g="1" b="1" a="1" nx="-0.0368492" ny="-0.999307" nz="0.00528588" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.334938" y="0.00577471" z="3.49165" r="1" g="1" b="1" a="1" nx="0.0365089" ny="0.999137" nz="0.0197985" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.378881" y="-0.0041085" z="3.9102" r="1" g="1" b="1" a="1" nx="0.0197602" ny="0.99959" nz="0.0207462" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.412937" y="-0.041117" z="3.90473" r="1" g="1" b="1" a="1" nx="0.990264" ny="-0.0358658" nz="-0.134504" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.334938" y="0.00577471" z="3.49165" r="1" g="1" b="1" a="1" nx="0.0365089" ny="0.999137" nz="0.0197985" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.412937" y="-0.041117" z="3.90473" r="1" g="1" b="1" a="1" nx="0.990264" ny="-0.0358658" nz="-0.134504" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.374193" y="-0.0366625" z="3.48716" r="1" g="1" b="1" a="1" nx="0.995031" ny="-0.0361356" nz="-0.092776" u="0.994186" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.34221" y="-0.0385959" z="3.91522" r="1" g="1" b="1" a="1" nx="-0.986819" ny="0.0346395" nz="0.158078" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.433795" y="-0.0442682" z="4.36753" r="1" g="1" b="1" a="1" nx="-0.970007" ny="0.03387" nz="0.240707" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.46463" y="-0.0147894" z="4.36073" r="1" g="1" b="1" a="1" nx="0.0218923" ny="0.999504" nz="0.0226273" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.34221" y="-0.0385959" z="3.91522" r="1" g="1" b="1" a="1" nx="-0.986819" ny="0.0346395" nz="0.158078" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.46463" y="-0.0147894" z="4.36073" r="1" g="1" b="1" a="1" nx="0.0218923" ny="0.999504" nz="0.0226273" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.378881" y="-0.0041085" z="3.9102" r="1" g="1" b="1" a="1" nx="0.0197602" ny="0.99959" nz="0.0207462" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.376266" y="-0.0756043" z="3.90975" r="1" g="1" b="1" a="1" nx="-0.0532799" ny="-0.998545" nz="0.00831457" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.462415" y="-0.0758386" z="4.36044" r="1" g="1" b="1" a="1" nx="-0.0506192" ny="-0.998631" nz="0.0131719" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.433795" y="-0.0442682" z="4.36753" r="1" g="1" b="1" a="1" nx="-0.970007" ny="0.03387" nz="0.240707" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.376266" y="-0.0756043" z="3.90975" r="1" g="1" b="1" a="1" nx="-0.0532799" ny="-0.998545" nz="0.00831457" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.433795" y="-0.0442682" z="4.36753" r="1" g="1" b="1" a="1" nx="-0.970007" ny="0.03387" nz="0.240707" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.34221" y="-0.0385959" z="3.91522" r="1" g="1" b="1" a="1" nx="-0.986819" ny="0.0346395" nz="0.158078" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.412937" y="-0.041117" z="3.90473" r="1" g="1" b="1" a="1" nx="0.990264" ny="-0.0358658" nz="-0.134504" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.49325" y="-0.0463598" z="4.35365" r="1" g="1" b="1" a="1" nx="0.976409" ny="-0.0346333" nz="-0.213136" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.462415" y="-0.0758386" z="4.36044" r="1" g="1" b="1" a="1" nx="-0.0506192" ny="-0.998631" nz="0.0131719" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.412937" y="-0.041117" z="3.90473" r="1" g="1" b="1" a="1" nx="0.990264" ny="-0.0358658" nz="-0.134504" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.462415" y="-0.0758386" z="4.36044" r="1" g="1" b="1" a="1" nx="-0.0506192" ny="-0.998631" nz="0.0131719" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.376266" y="-0.0756043" z="3.90975" r="1" g="1" b="1" a="1" nx="-0.0532799" ny="-0.998545" nz="0.00831457" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.378881" y="-0.0041085" z="3.9102" r="1" g="1" b="1" a="1" nx="0.0197602" ny="0.99959" nz="0.0207462" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.46463" y="-0.0147894" z="4.36073" r="1" g="1" b="1" a="1" nx="0.0218923" ny="0.999504" nz="0.0226273" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.49325" y="-0.0463598" z="4.35365" r="1" g="1" b="1" a="1" nx="0.976409" ny="-0.0346333" nz="-0.213136" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.378881" y="-0.0041085" z="3.9102" r="1" g="1" b="1" a="1" nx="0.0197602" ny="0.99959" nz="0.0207462" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.49325" y="-0.0463598" z="4.35365" r="1" g="1" b="1" a="1" nx="0.976409" ny="-0.0346333" nz="-0.213136" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.412937" y="-0.041117" z="3.90473" r="1" g="1" b="1" a="1" nx="0.990264" ny="-0.0358658" nz="-0.134504" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.433795" y="-0.0442682" z="4.36753" r="1" g="1" b="1" a="1" nx="-0.970007" ny="0.03387" nz="0.240707" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.576635" y="-0.0515138" z="4.85271" r="1" g="1" b="1" a="1" nx="-0.93805" ny="0.0315808" nz="0.345058" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.598021" y="-0.0302053" z="4.84497" r="1" g="1" b="1" a="1" nx="0.0153255" ny="0.999462" nz="0.028987" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.433795" y="-0.0442682" z="4.36753" r="1" g="1" b="1" a="1" nx="-0.970007" ny="0.03387" nz="0.240707" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.598021" y="-0.0302053" z="4.84497" r="1" g="1" b="1" a="1" nx="0.0153255" ny="0.999462" nz="0.028987" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.46463" y="-0.0147894" z="4.36073" r="1" g="1" b="1" a="1" nx="0.0218923" ny="0.999504" nz="0.0226273" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.462415" y="-0.0758386" z="4.36044" r="1" g="1" b="1" a="1" nx="-0.0506192" ny="-0.998631" nz="0.0131719" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.596462" y="-0.0742526" z="4.84488" r="1" g="1" b="1" a="1" nx="-0.0554992" ny="-0.998155" nz="0.0246319" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.576635" y="-0.0515138" z="4.85271" r="1" g="1" b="1" a="1" nx="-0.93805" ny="0.0315808" nz="0.345058" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.462415" y="-0.0758386" z="4.36044" r="1" g="1" b="1" a="1" nx="-0.0506192" ny="-0.998631" nz="0.0131719" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.576635" y="-0.0515138" z="4.85271" r="1" g="1" b="1" a="1" nx="-0.93805" ny="0.0315808" nz="0.345058" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.433795" y="-0.0442682" z="4.36753" r="1" g="1" b="1" a="1" nx="-0.970007" ny="0.03387" nz="0.240707" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.49325" y="-0.0463598" z="4.35365" r="1" g="1" b="1" a="1" nx="0.976409" ny="-0.0346333" nz="-0.213136" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.617847" y="-0.0529442" z="4.83714" r="1" g="1" b="1" a="1" nx="0.951198" ny="-0.0341292" nz="-0.306687" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.596462" y="-0.0742526" z="4.84488" r="1" g="1" b="1" a="1" nx="-0.0554992" ny="-0.998155" nz="0.0246319" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.49325" y="-0.0463598" z="4.35365" r="1" g="1" b="1" a="1" nx="0.976409" ny="-0.0346333" nz="-0.213136" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.596462" y="-0.0742526" z="4.84488" r="1" g="1" b="1" a="1" nx="-0.0554992" ny="-0.998155" nz="0.0246319" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.462415" y="-0.0758386" z="4.36044" r="1" g="1" b="1" a="1" nx="-0.0506192" ny="-0.998631" nz="0.0131719" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.46463" y="-0.0147894" z="4.36073" r="1" g="1" b="1" a="1" nx="0.0218923" ny="0.999504" nz="0.0226273" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.598021" y="-0.0302053" z="4.84497" r="1" g="1" b="1" a="1" nx="0.0153255" ny="0.999462" nz="0.028987" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.617847" y="-0.0529442" z="4.83714" r="1" g="1" b="1" a="1" nx="0.951198" ny="-0.0341292" nz="-0.306687" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.46463" y="-0.0147894" z="4.36073" r="1" g="1" b="1" a="1" nx="0.0218923" ny="0.999504" nz="0.0226273" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.617847" y="-0.0529442" z="4.83714" r="1" g="1" b="1" a="1" nx="0.951198" ny="-0.0341292" nz="-0.306687" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.49325" y="-0.0463598" z="4.35365" r="1" g="1" b="1" a="1" nx="0.976409" ny="-0.0346333" nz="-0.213136" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.576635" y="-0.0515138" z="4.85271" r="1" g="1" b="1" a="1" nx="-0.93805" ny="0.0315808" nz="0.345058" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.736689" y="-0.0570672" z="5.21358" r="1" g="1" b="1" a="1" nx="-0.822947" ny="0.0277355" nz="0.567441" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.748038" y="-0.0439314" z="5.20553" r="1" g="1" b="1" a="1" nx="0.030972" ny="0.995586" nz="0.0886001" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.576635" y="-0.0515138" z="4.85271" r="1" g="1" b="1" a="1" nx="-0.93805" ny="0.0315808" nz="0.345058" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.748038" y="-0.0439314" z="5.20553" r="1" g="1" b="1" a="1" nx="0.030972" ny="0.995586" nz="0.0886001" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.598021" y="-0.0302053" z="4.84497" r="1" g="1" b="1" a="1" nx="0.0153255" ny="0.999462" nz="0.028987" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.596462" y="-0.0742526" z="4.84488" r="1" g="1" b="1" a="1" nx="-0.0554992" ny="-0.998155" nz="0.0246319" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.747189" y="-0.0709777" z="5.20568" r="1" g="1" b="1" a="1" nx="-0.0348874" ny="-0.994947" nz="0.0941426" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.736689" y="-0.0570672" z="5.21358" r="1" g="1" b="1" a="1" nx="-0.822947" ny="0.0277355" nz="0.567441" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.596462" y="-0.0742526" z="4.84488" r="1" g="1" b="1" a="1" nx="-0.0554992" ny="-0.998155" nz="0.0246319" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.736689" y="-0.0570672" z="5.21358" r="1" g="1" b="1" a="1" nx="-0.822947" ny="0.0277355" nz="0.567441" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.576635" y="-0.0515138" z="4.85271" r="1" g="1" b="1" a="1" nx="-0.93805" ny="0.0315808" nz="0.345058" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.617847" y="-0.0529442" z="4.83714" r="1" g="1" b="1" a="1" nx="0.951198" ny="-0.0341292" nz="-0.306687" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.758537" y="-0.0578418" z="5.19763" r="1" g="1" b="1" a="1" nx="0.912469" ny="-0.0328705" nz="-0.407823" u="0.908889" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.747189" y="-0.0709777" z="5.20568" r="1" g="1" b="1" a="1" nx="-0.0348874" ny="-0.994947" nz="0.0941426" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.617847" y="-0.0529442" z="4.83714" r="1" g="1" b="1" a="1" nx="0.951198" ny="-0.0341292" nz="-0.306687" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.747189" y="-0.0709777" z="5.20568" r="1" g="1" b="1" a="1" nx="-0.0348874" ny="-0.994947" nz="0.0941426" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.596462" y="-0.0742526" z="4.84488" r="1" g="1" b="1" a="1" nx="-0.0554992" ny="-0.998155" nz="0.0246319" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.598021" y="-0.0302053" z="4.84497" r="1" g="1" b="1" a="1" nx="0.0153255" ny="0.999462" nz="0.028987" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.748038" y="-0.0439314" z="5.20553" r="1" g="1" b="1" a="1" nx="0.030972" ny="0.995586" nz="0.0886001" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.758537" y="-0.0578418" z="5.19763" r="1" g="1" b="1" a="1" nx="0.912469" ny="-0.0328705" nz="-0.407823" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.598021" y="-0.0302053" z="4.84497" r="1" g="1" b="1" a="1" nx="0.0153255" ny="0.999462" nz="0.028987" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.758537" y="-0.0578418" z="5.19763" r="1" g="1" b="1" a="1" nx="0.912469" ny="-0.0328705" nz="-0.407823" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.617847" y="-0.0529442" z="4.83714" r="1" g="1" b="1" a="1" nx="0.951198" ny="-0.0341292" nz="-0.306687" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.748038" y="-0.0439314" z="5.20553" r="1" g="1" b="1" a="1" nx="0.030972" ny="0.995586" nz="0.0886001" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.799043" y="-0.0586737" z="5.27611" r="1" g="1" b="1" a="1" nx="0.589213" ny="-0.0139715" nz="0.807857" u="0.982595" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.758537" y="-0.0578418" z="5.19763" r="1" g="1" b="1" a="1" nx="0.912469" ny="-0.0328705" nz="-0.407823" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.747189" y="-0.0709777" z="5.20568" r="1" g="1" b="1" a="1" nx="-0.0348874" ny="-0.994947" nz="0.0941426" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.799043" y="-0.0586737" z="5.27611" r="1" g="1" b="1" a="1" nx="0.589213" ny="-0.0139715" nz="0.807857" u="0.938832" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.736689" y="-0.0570672" z="5.21358" r="1" g="1" b="1" a="1" nx="-0.822947" ny="0.0277355" nz="0.567441" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.736689" y="-0.0570672" z="5.21358" r="1" g="1" b="1" a="1" nx="-0.822947" ny="0.0277355" nz="0.567441" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.799043" y="-0.0586737" z="5.27611" r="1" g="1" b="1" a="1" nx="0.589213" ny="-0.0139715" nz="0.807857" u="0.961889" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.748038" y="-0.0439314" z="5.20553" r="1" g="1" b="1" a="1" nx="0.030972" ny="0.995586" nz="0.0886001" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.758537" y="-0.0578418" z="5.19763" r="1" g="1" b="1" a="1" nx="0.912469" ny="-0.0328705" nz="-0.407823" u="0.908889" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.799043" y="-0.0586737" z="5.27611" r="1" g="1" b="1" a="1" nx="0.589213" ny="-0.0139715" nz="0.807857" u="0.917771" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.747189" y="-0.0709777" z="5.20568" r="1" g="1" b="1" a="1" nx="-0.0348874" ny="-0.994947" nz="0.0941426" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.333431" y="-0.0443856" z="3.4879" r="1" g="1" b="1" a="1" nx="0.566836" ny="0.820413" nz="-0.0749725" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.459347" y="-0.0556129" z="4.31704" r="1" g="1" b="1" a="1" nx="0.552854" ny="0.819015" nz="-0.153515" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.777161" y="-0.931396" z="3.80306" r="1" g="1" b="1" a="1" nx="0.869412" ny="0.443416" nz="-0.217957" u="0.887832" v="0.326532">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.459347" y="-0.0556129" z="4.31704" r="1" g="1" b="1" a="1" nx="0.552854" ny="0.819015" nz="-0.153515" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.333431" y="-0.0443856" z="3.4879" r="1" g="1" b="1" a="1" nx="0.566836" ny="0.820413" nz="-0.0749725" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.560534" y="0.0143892" z="4.01384" r="1" g="1" b="1" a="1" nx="0.096201" ny="0.990834" nz="-0.0948319" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="1.00574" y="-0.734114" z="4.7878" r="1" g="1" b="1" a="1" nx="0.819213" ny="0.495934" nz="-0.287992" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.777161" y="-0.931396" z="3.80306" r="1" g="1" b="1" a="1" nx="0.869412" ny="0.443416" nz="-0.217957" u="0.887832" v="0.326532">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.459347" y="-0.0556129" z="4.31704" r="1" g="1" b="1" a="1" nx="0.552854" ny="0.819015" nz="-0.153515" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.560534" y="0.0143892" z="4.01384" r="1" g="1" b="1" a="1" nx="0.096201" ny="0.990834" nz="-0.0948319" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.245294" y="0.150398" z="4.98493" r="1" g="1" b="1" a="1" nx="0.17302" ny="0.976734" nz="-0.12671" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.459347" y="-0.0556129" z="4.31704" r="1" g="1" b="1" a="1" nx="0.552854" ny="0.819015" nz="-0.153515" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.459347" y="-0.0556129" z="4.31704" r="1" g="1" b="1" a="1" nx="0.552854" ny="0.819015" nz="-0.153515" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.565461" y="-0.0560663" z="4.77367" r="1" g="1" b="1" a="1" nx="0.547414" ny="0.818042" nz="-0.176482" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.00574" y="-0.734114" z="4.7878" r="1" g="1" b="1" a="1" nx="0.819213" ny="0.495934" nz="-0.287992" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.565461" y="-0.0560663" z="4.77367" r="1" g="1" b="1" a="1" nx="0.547414" ny="0.818042" nz="-0.176482" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.459347" y="-0.0556129" z="4.31704" r="1" g="1" b="1" a="1" nx="0.552854" ny="0.819015" nz="-0.153515" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.245294" y="0.150398" z="4.98493" r="1" g="1" b="1" a="1" nx="0.17302" ny="0.976734" nz="-0.12671" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.565461" y="-0.0560663" z="4.77367" r="1" g="1" b="1" a="1" nx="0.547414" ny="0.818042" nz="-0.176482" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.827367" y="-0.0587612" z="5.36398" r="1" g="1" b="1" a="1" nx="0.584517" ny="0.769998" nz="-0.255819" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.00574" y="-0.734114" z="4.7878" r="1" g="1" b="1" a="1" nx="0.819213" ny="0.495934" nz="-0.287992" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.827367" y="-0.0587612" z="5.36398" r="1" g="1" b="1" a="1" nx="0.584517" ny="0.769998" nz="-0.255819" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.565461" y="-0.0560663" z="4.77367" r="1" g="1" b="1" a="1" nx="0.547414" ny="0.818042" nz="-0.176482" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.245294" y="0.150398" z="4.98493" r="1" g="1" b="1" a="1" nx="0.17302" ny="0.976734" nz="-0.12671" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.455543" y="-0.0484259" z="4.31767" r="1" g="1" b="1" a="1" nx="0.754471" ny="-0.628388" nz="-0.189479" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.333431" y="-0.0443856" z="3.4879" r="1" g="1" b="1" a="1" nx="0.811317" ny="-0.571697" nz="-0.12218" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.935799" y="0.745428" z="3.79218" r="1" g="1" b="1" a="1" nx="0.768935" ny="-0.603969" nz="-0.209668" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.935799" y="0.745428" z="3.79218" r="1" g="1" b="1" a="1" nx="0.768935" ny="-0.603969" nz="-0.209668" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.12402" y="0.521368" z="4.77974" r="1" g="1" b="1" a="1" nx="0.707551" ny="-0.653075" nz="-0.269935" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.455543" y="-0.0484259" z="4.31767" r="1" g="1" b="1" a="1" nx="0.754471" ny="-0.628388" nz="-0.189479" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.561987" y="-0.0495037" z="4.77425" r="1" g="1" b="1" a="1" nx="0.694472" ny="-0.681503" nz="-0.230787" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.455543" y="-0.0484259" z="4.31767" r="1" g="1" b="1" a="1" nx="0.754471" ny="-0.628388" nz="-0.189479" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.12402" y="0.521368" z="4.77974" r="1" g="1" b="1" a="1" nx="0.707551" ny="-0.653075" nz="-0.269935" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.827972" y="-0.0599056" z="5.36388" r="1" g="1" b="1" a="1" nx="0.677313" ny="-0.663779" nz="-0.317245" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.561987" y="-0.0495037" z="4.77425" r="1" g="1" b="1" a="1" nx="0.694472" ny="-0.681503" nz="-0.230787" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.12402" y="0.521368" z="4.77974" r="1" g="1" b="1" a="1" nx="0.707551" ny="-0.653075" nz="-0.269935" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.286996" y="-0.181943" z="3.47843" r="1" g="1" b="1" a="1" nx="-0.683793" ny="-0.603061" nz="-0.410785" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.324857" y="-0.422788" z="3.769" r="1" g="1" b="1" a="1" nx="-0.679028" ny="-0.628616" nz="-0.37916" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.323511" y="-0.387318" z="3.7973" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.464552" nz="0.495578" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.286996" y="-0.181943" z="3.47843" r="1" g="1" b="1" a="1" nx="-0.683793" ny="-0.603061" nz="-0.410785" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.323511" y="-0.387318" z="3.7973" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.464552" nz="0.495578" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.285633" y="-0.142378" z="3.5122" r="1" g="1" b="1" a="1" nx="-0.722443" ny="0.474073" nz="0.50332" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.338805" y="-0.177891" z="3.47577" r="1" g="1" b="1" a="1" nx="0.722682" ny="-0.491844" nz="-0.485613" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.369915" y="-0.418372" z="3.7656" r="1" g="1" b="1" a="1" nx="0.711244" ny="-0.5025" nz="-0.491555" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.324857" y="-0.422788" z="3.769" r="1" g="1" b="1" a="1" nx="-0.679028" ny="-0.628616" nz="-0.37916" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.338805" y="-0.177891" z="3.47577" r="1" g="1" b="1" a="1" nx="0.722682" ny="-0.491844" nz="-0.485613" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.324857" y="-0.422788" z="3.769" r="1" g="1" b="1" a="1" nx="-0.679028" ny="-0.628616" nz="-0.37916" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.286996" y="-0.181943" z="3.47843" r="1" g="1" b="1" a="1" nx="-0.683793" ny="-0.603061" nz="-0.410785" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.337442" y="-0.138326" z="3.50954" r="1" g="1" b="1" a="1" nx="0.68648" ny="0.586787" nz="0.429448" u="0.908889" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.368568" y="-0.382901" z="3.79391" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.613454" nz="0.397239" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.369915" y="-0.418372" z="3.7656" r="1" g="1" b="1" a="1" nx="0.711244" ny="-0.5025" nz="-0.491555" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.337442" y="-0.138326" z="3.50954" r="1" g="1" b="1" a="1" nx="0.68648" ny="0.586787" nz="0.429448" u="0.908889" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.369915" y="-0.418372" z="3.7656" r="1" g="1" b="1" a="1" nx="0.711244" ny="-0.5025" nz="-0.491555" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.338805" y="-0.177891" z="3.47577" r="1" g="1" b="1" a="1" nx="0.722682" ny="-0.491844" nz="-0.485613" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.285633" y="-0.142378" z="3.5122" r="1" g="1" b="1" a="1" nx="-0.722443" ny="0.474073" nz="0.50332" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.323511" y="-0.387318" z="3.7973" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.464552" nz="0.495578" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.368568" y="-0.382901" z="3.79391" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.613454" nz="0.397239" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.285633" y="-0.142378" z="3.5122" r="1" g="1" b="1" a="1" nx="-0.722443" ny="0.474073" nz="0.50332" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.368568" y="-0.382901" z="3.79391" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.613454" nz="0.397239" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.337442" y="-0.138326" z="3.50954" r="1" g="1" b="1" a="1" nx="0.68648" ny="0.586787" nz="0.429448" u="0.994186" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.324857" y="-0.422788" z="3.769" r="1" g="1" b="1" a="1" nx="-0.679028" ny="-0.628616" nz="-0.37916" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.388709" y="-0.663951" z="4.09962" r="1" g="1" b="1" a="1" nx="-0.666177" ny="-0.677538" nz="-0.31169" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.387223" y="-0.632311" z="4.12197" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.464354" nz="0.497984" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.324857" y="-0.422788" z="3.769" r="1" g="1" b="1" a="1" nx="-0.679028" ny="-0.628616" nz="-0.37916" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.387223" y="-0.632311" z="4.12197" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.464354" nz="0.497984" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.323511" y="-0.387318" z="3.7973" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.464552" nz="0.495578" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.369915" y="-0.418372" z="3.7656" r="1" g="1" b="1" a="1" nx="0.711244" ny="-0.5025" nz="-0.491555" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.426858" y="-0.658876" z="4.09497" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.50449" nz="-0.486746" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.388709" y="-0.663951" z="4.09962" r="1" g="1" b="1" a="1" nx="-0.666177" ny="-0.677538" nz="-0.31169" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.369915" y="-0.418372" z="3.7656" r="1" g="1" b="1" a="1" nx="0.711244" ny="-0.5025" nz="-0.491555" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.388709" y="-0.663951" z="4.09962" r="1" g="1" b="1" a="1" nx="-0.666177" ny="-0.677538" nz="-0.31169" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.324857" y="-0.422788" z="3.769" r="1" g="1" b="1" a="1" nx="-0.679028" ny="-0.628616" nz="-0.37916" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.368568" y="-0.382901" z="3.79391" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.613454" nz="0.397239" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.425373" y="-0.627236" z="4.11732" r="1" g="1" b="1" a="1" nx="0.671371" ny="0.661405" nz="0.334372" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.426858" y="-0.658876" z="4.09497" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.50449" nz="-0.486746" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.368568" y="-0.382901" z="3.79391" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.613454" nz="0.397239" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.426858" y="-0.658876" z="4.09497" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.50449" nz="-0.486746" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.369915" y="-0.418372" z="3.7656" r="1" g="1" b="1" a="1" nx="0.711244" ny="-0.5025" nz="-0.491555" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.323511" y="-0.387318" z="3.7973" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.464552" nz="0.495578" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.387223" y="-0.632311" z="4.12197" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.464354" nz="0.497984" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.425373" y="-0.627236" z="4.11732" r="1" g="1" b="1" a="1" nx="0.671371" ny="0.661405" nz="0.334372" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.323511" y="-0.387318" z="3.7973" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.464552" nz="0.495578" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.425373" y="-0.627236" z="4.11732" r="1" g="1" b="1" a="1" nx="0.671371" ny="0.661405" nz="0.334372" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.368568" y="-0.382901" z="3.79391" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.613454" nz="0.397239" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.388709" y="-0.663951" z="4.09962" r="1" g="1" b="1" a="1" nx="-0.666177" ny="-0.677538" nz="-0.31169" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.484556" y="-0.901444" z="4.4744" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.73413" nz="-0.221575" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.48291" y="-0.877242" z="4.48833" r="1" g="1" b="1" a="1" nx="-0.736629" ny="0.456338" nz="0.499133" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.388709" y="-0.663951" z="4.09962" r="1" g="1" b="1" a="1" nx="-0.666177" ny="-0.677538" nz="-0.31169" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.48291" y="-0.877242" z="4.48833" r="1" g="1" b="1" a="1" nx="-0.736629" ny="0.456338" nz="0.499133" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.387223" y="-0.632311" z="4.12197" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.464354" nz="0.497984" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.426858" y="-0.658876" z="4.09497" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.50449" nz="-0.486746" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.511531" y="-0.896468" z="4.46894" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.514907" nz="-0.480831" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.484556" y="-0.901444" z="4.4744" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.73413" nz="-0.221575" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.426858" y="-0.658876" z="4.09497" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.50449" nz="-0.486746" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.484556" y="-0.901444" z="4.4744" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.73413" nz="-0.221575" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.388709" y="-0.663951" z="4.09962" r="1" g="1" b="1" a="1" nx="-0.666177" ny="-0.677538" nz="-0.31169" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.425373" y="-0.627236" z="4.11732" r="1" g="1" b="1" a="1" nx="0.671371" ny="0.661405" nz="0.334372" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.509886" y="-0.872266" z="4.48286" r="1" g="1" b="1" a="1" nx="0.652993" ny="0.713278" nz="0.254629" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.511531" y="-0.896468" z="4.46894" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.514907" nz="-0.480831" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.425373" y="-0.627236" z="4.11732" r="1" g="1" b="1" a="1" nx="0.671371" ny="0.661405" nz="0.334372" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.511531" y="-0.896468" z="4.46894" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.514907" nz="-0.480831" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.426858" y="-0.658876" z="4.09497" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.50449" nz="-0.486746" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.387223" y="-0.632311" z="4.12197" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.464354" nz="0.497984" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.48291" y="-0.877242" z="4.48833" r="1" g="1" b="1" a="1" nx="-0.736629" ny="0.456338" nz="0.499133" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.509886" y="-0.872266" z="4.48286" r="1" g="1" b="1" a="1" nx="0.652993" ny="0.713278" nz="0.254629" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.387223" y="-0.632311" z="4.12197" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.464354" nz="0.497984" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.509886" y="-0.872266" z="4.48286" r="1" g="1" b="1" a="1" nx="0.652993" ny="0.713278" nz="0.254629" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.425373" y="-0.627236" z="4.11732" r="1" g="1" b="1" a="1" nx="0.671371" ny="0.661405" nz="0.334372" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.484556" y="-0.901444" z="4.4744" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.73413" nz="-0.221575" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.588022" y="-1.052" z="4.77799" r="1" g="1" b="1" a="1" nx="-0.559533" ny="-0.828794" nz="-0.00481868" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.585874" y="-1.03592" z="4.78362" r="1" g="1" b="1" a="1" nx="-0.722539" ny="0.42139" nz="0.548058" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.484556" y="-0.901444" z="4.4744" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.73413" nz="-0.221575" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.585874" y="-1.03592" z="4.78362" r="1" g="1" b="1" a="1" nx="-0.722539" ny="0.42139" nz="0.548058" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.48291" y="-0.877242" z="4.48833" r="1" g="1" b="1" a="1" nx="-0.736629" ny="0.456338" nz="0.499133" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.511531" y="-0.896468" z="4.46894" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.514907" nz="-0.480831" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.603516" y="-1.0478" z="4.77189" r="1" g="1" b="1" a="1" nx="0.721927" ny="-0.550749" nz="-0.418924" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.588022" y="-1.052" z="4.77799" r="1" g="1" b="1" a="1" nx="-0.559533" ny="-0.828794" nz="-0.00481868" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.511531" y="-0.896468" z="4.46894" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.514907" nz="-0.480831" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.588022" y="-1.052" z="4.77799" r="1" g="1" b="1" a="1" nx="-0.559533" ny="-0.828794" nz="-0.00481868" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.484556" y="-0.901444" z="4.4744" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.73413" nz="-0.221575" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.509886" y="-0.872266" z="4.48286" r="1" g="1" b="1" a="1" nx="0.652993" ny="0.713278" nz="0.254629" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.601368" y="-1.03172" z="4.77752" r="1" g="1" b="1" a="1" nx="0.624968" ny="0.763478" nz="0.16284" u="0.908889" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.603516" y="-1.0478" z="4.77189" r="1" g="1" b="1" a="1" nx="0.721927" ny="-0.550749" nz="-0.418924" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.509886" y="-0.872266" z="4.48286" r="1" g="1" b="1" a="1" nx="0.652993" ny="0.713278" nz="0.254629" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.603516" y="-1.0478" z="4.77189" r="1" g="1" b="1" a="1" nx="0.721927" ny="-0.550749" nz="-0.418924" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.511531" y="-0.896468" z="4.46894" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.514907" nz="-0.480831" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.48291" y="-0.877242" z="4.48833" r="1" g="1" b="1" a="1" nx="-0.736629" ny="0.456338" nz="0.499133" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.585874" y="-1.03592" z="4.78362" r="1" g="1" b="1" a="1" nx="-0.722539" ny="0.42139" nz="0.548058" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.601368" y="-1.03172" z="4.77752" r="1" g="1" b="1" a="1" nx="0.624968" ny="0.763478" nz="0.16284" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.48291" y="-0.877242" z="4.48833" r="1" g="1" b="1" a="1" nx="-0.736629" ny="0.456338" nz="0.499133" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.601368" y="-1.03172" z="4.77752" r="1" g="1" b="1" a="1" nx="0.624968" ny="0.763478" nz="0.16284" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.509886" y="-0.872266" z="4.48286" r="1" g="1" b="1" a="1" nx="0.652993" ny="0.713278" nz="0.254629" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.585874" y="-1.03592" z="4.78362" r="1" g="1" b="1" a="1" nx="-0.722539" ny="0.42139" nz="0.548058" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.627013" y="-1.06154" z="4.84634" r="1" g="1" b="1" a="1" nx="0.412593" ny="-0.251206" nz="0.875593" u="0.982595" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.601368" y="-1.03172" z="4.77752" r="1" g="1" b="1" a="1" nx="0.624968" ny="0.763478" nz="0.16284" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.603516" y="-1.0478" z="4.77189" r="1" g="1" b="1" a="1" nx="0.721927" ny="-0.550749" nz="-0.418924" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.627013" y="-1.06154" z="4.84634" r="1" g="1" b="1" a="1" nx="0.412593" ny="-0.251206" nz="0.875593" u="0.938832" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.588022" y="-1.052" z="4.77799" r="1" g="1" b="1" a="1" nx="-0.559533" ny="-0.828794" nz="-0.00481868" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.588022" y="-1.052" z="4.77799" r="1" g="1" b="1" a="1" nx="-0.559533" ny="-0.828794" nz="-0.00481868" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.627013" y="-1.06154" z="4.84634" r="1" g="1" b="1" a="1" nx="0.412593" ny="-0.251206" nz="0.875593" u="0.961889" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.585874" y="-1.03592" z="4.78362" r="1" g="1" b="1" a="1" nx="-0.722539" ny="0.42139" nz="0.548058" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.601368" y="-1.03172" z="4.77752" r="1" g="1" b="1" a="1" nx="0.624968" ny="0.763478" nz="0.16284" u="0.908889" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.627013" y="-1.06154" z="4.84634" r="1" g="1" b="1" a="1" nx="0.412593" ny="-0.251206" nz="0.875593" u="0.917771" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.603516" y="-1.0478" z="4.77189" r="1" g="1" b="1" a="1" nx="0.721927" ny="-0.550749" nz="-0.418924" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.318343" y="-0.161849" z="3.4879" r="1" g="1" b="1" a="1" nx="-0.237961" ny="0.743736" nz="0.624685" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.410936" y="-0.624676" z="4.0742" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.790324" nz="0.56058" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.18168" y="-0.516498" z="3.52096" r="1" g="1" b="1" a="1" nx="0.242868" ny="0.83079" nz="0.500802" u="0.887832" v="0.326532">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.410936" y="-0.624676" z="4.0742" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.790324" nz="0.56058" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.318343" y="-0.161849" z="3.4879" r="1" g="1" b="1" a="1" nx="-0.237961" ny="0.743736" nz="0.624685" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.247443" y="-0.901098" z="3.43717" r="1" g="1" b="1" a="1" nx="-0.678145" ny="0.582518" nz="0.448099" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="1.19744" y="-0.939212" z="4.34283" r="1" g="1" b="1" a="1" nx="0.16933" ny="0.877085" nz="0.4495" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.18168" y="-0.516498" z="3.52096" r="1" g="1" b="1" a="1" nx="0.242868" ny="0.83079" nz="0.500802" u="0.887832" v="0.326532">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.410936" y="-0.624676" z="4.0742" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.790324" nz="0.56058" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.247443" y="-0.901098" z="3.43717" r="1" g="1" b="1" a="1" nx="-0.678145" ny="0.582518" nz="0.448099" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.139097" y="-1.2989" z="4.26446" r="1" g="1" b="1" a="1" nx="-0.617023" ny="0.63977" nz="0.458232" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.410936" y="-0.624676" z="4.0742" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.790324" nz="0.56058" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.410936" y="-0.624676" z="4.0742" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.790324" nz="0.56058" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.479995" y="-0.859286" z="4.41652" r="1" g="1" b="1" a="1" nx="-0.250453" ny="0.802951" nz="0.540873" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.19744" y="-0.939212" z="4.34283" r="1" g="1" b="1" a="1" nx="0.16933" ny="0.877085" nz="0.4495" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.479995" y="-0.859286" z="4.41652" r="1" g="1" b="1" a="1" nx="-0.250453" ny="0.802951" nz="0.540873" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.410936" y="-0.624676" z="4.0742" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.790324" nz="0.56058" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.139097" y="-1.2989" z="4.26446" r="1" g="1" b="1" a="1" nx="-0.617023" ny="0.63977" nz="0.458232" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.479995" y="-0.859286" z="4.41652" r="1" g="1" b="1" a="1" nx="-0.250453" ny="0.802951" nz="0.540873" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.645013" y="-1.10284" z="4.91587" r="1" g="1" b="1" a="1" nx="-0.190968" ny="0.855909" nz="0.480574" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.19744" y="-0.939212" z="4.34283" r="1" g="1" b="1" a="1" nx="0.16933" ny="0.877085" nz="0.4495" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.645013" y="-1.10284" z="4.91587" r="1" g="1" b="1" a="1" nx="-0.190968" ny="0.855909" nz="0.480574" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.479995" y="-0.859286" z="4.41652" r="1" g="1" b="1" a="1" nx="-0.250453" ny="0.802951" nz="0.540873" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.139097" y="-1.2989" z="4.26446" r="1" g="1" b="1" a="1" nx="-0.617023" ny="0.63977" nz="0.458232" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.403855" y="-0.623901" z="4.07589" r="1" g="1" b="1" a="1" nx="0.968208" ny="0.246495" nz="-0.042584" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.318343" y="-0.161849" z="3.4879" r="1" g="1" b="1" a="1" nx="0.964479" ny="0.256878" nz="0.0615929" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.15108" y="0.272462" z="4.29572" r="1" g="1" b="1" a="1" nx="0.959285" ny="0.27986" nz="-0.0380905" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.15108" y="0.272462" z="4.29572" r="1" g="1" b="1" a="1" nx="0.959285" ny="0.27986" nz="-0.0380905" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.42551" y="-0.348786" z="4.92273" r="1" g="1" b="1" a="1" nx="0.954424" ny="0.265666" nz="-0.136" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.403855" y="-0.623901" z="4.07589" r="1" g="1" b="1" a="1" nx="0.968208" ny="0.246495" nz="-0.042584" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.47353" y="-0.858579" z="4.41806" r="1" g="1" b="1" a="1" nx="0.96752" ny="0.21794" nz="-0.128092" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.403855" y="-0.623901" z="4.07589" r="1" g="1" b="1" a="1" nx="0.968208" ny="0.246495" nz="-0.042584" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.42551" y="-0.348786" z="4.92273" r="1" g="1" b="1" a="1" nx="0.954424" ny="0.265666" nz="-0.136" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.646139" y="-1.10296" z="4.9156" r="1" g="1" b="1" a="1" nx="0.94171" ny="0.277292" nz="-0.190502" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.47353" y="-0.858579" z="4.41806" r="1" g="1" b="1" a="1" nx="0.96752" ny="0.21794" nz="-0.128092" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.42551" y="-0.348786" z="4.92273" r="1" g="1" b="1" a="1" nx="0.954424" ny="0.265666" nz="-0.136" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.286996" y="0.0917376" z="3.5014" r="1" g="1" b="1" a="1" nx="-0.683793" ny="-0.641758" nz="0.347237" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.324857" y="0.239344" z="3.84875" r="1" g="1" b="1" a="1" nx="-0.679029" ny="-0.62539" nz="0.384457" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.323511" y="0.280773" z="3.83023" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.653517" nz="-0.18526" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.286996" y="0.0917376" z="3.5014" r="1" g="1" b="1" a="1" nx="-0.683793" ny="-0.641758" nz="0.347237" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.323511" y="0.280773" z="3.83023" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.653517" nz="-0.18526" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.285633" y="0.1399" z="3.48175" r="1" g="1" b="1" a="1" nx="-0.722443" ny="0.664765" nz="-0.190166" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.338805" y="0.0912378" z="3.49659" r="1" g="1" b="1" a="1" nx="0.722682" ny="-0.657191" nz="0.214081" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.369915" y="0.238358" z="3.84327" r="1" g="1" b="1" a="1" nx="0.711243" ny="-0.667361" nz="0.220822" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.324857" y="0.239344" z="3.84875" r="1" g="1" b="1" a="1" nx="-0.679029" ny="-0.62539" nz="0.384457" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.338805" y="0.0912378" z="3.49659" r="1" g="1" b="1" a="1" nx="0.722682" ny="-0.657191" nz="0.214081" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.324857" y="0.239344" z="3.84875" r="1" g="1" b="1" a="1" nx="-0.679029" ny="-0.62539" nz="0.384457" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.286996" y="0.0917376" z="3.5014" r="1" g="1" b="1" a="1" nx="-0.683793" ny="-0.641758" nz="0.347237" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.337442" y="0.1394" z="3.47693" r="1" g="1" b="1" a="1" nx="0.68648" ny="0.650869" nz="-0.324213" u="0.908889" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.368568" y="0.279787" z="3.82475" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.634493" nz="-0.362688" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.369915" y="0.238358" z="3.84327" r="1" g="1" b="1" a="1" nx="0.711243" ny="-0.667361" nz="0.220822" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.337442" y="0.1394" z="3.47693" r="1" g="1" b="1" a="1" nx="0.68648" ny="0.650869" nz="-0.324213" u="0.908889" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.369915" y="0.238358" z="3.84327" r="1" g="1" b="1" a="1" nx="0.711243" ny="-0.667361" nz="0.220822" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.338805" y="0.0912378" z="3.49659" r="1" g="1" b="1" a="1" nx="0.722682" ny="-0.657191" nz="0.214081" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.285633" y="0.1399" z="3.48175" r="1" g="1" b="1" a="1" nx="-0.722443" ny="0.664765" nz="-0.190166" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.323511" y="0.280773" z="3.83023" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.653517" nz="-0.18526" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.368568" y="0.279787" z="3.82475" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.634493" nz="-0.362688" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.285633" y="0.1399" z="3.48175" r="1" g="1" b="1" a="1" nx="-0.722443" ny="0.664765" nz="-0.190166" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.368568" y="0.279787" z="3.82475" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.634493" nz="-0.362688" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.337442" y="0.1394" z="3.47693" r="1" g="1" b="1" a="1" nx="0.68648" ny="0.650869" nz="-0.324213" u="0.994186" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.324857" y="0.239344" z="3.84875" r="1" g="1" b="1" a="1" nx="-0.679029" ny="-0.62539" nz="0.384457" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.388709" y="0.422391" z="4.21476" r="1" g="1" b="1" a="1" nx="-0.666176" ny="-0.587902" nz="0.45889" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.387223" y="0.456769" z="4.19691" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.655563" nz="-0.18398" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.324857" y="0.239344" z="3.84875" r="1" g="1" b="1" a="1" nx="-0.679029" ny="-0.62539" nz="0.384457" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.387223" y="0.456769" z="4.19691" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.655563" nz="-0.18398" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.323511" y="0.280773" z="3.83023" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.653517" nz="-0.18526" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.369915" y="0.238358" z="3.84327" r="1" g="1" b="1" a="1" nx="0.711243" ny="-0.667361" nz="0.220822" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.426858" y="0.420589" z="4.20812" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.664002" nz="0.224797" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.388709" y="0.422391" z="4.21476" r="1" g="1" b="1" a="1" nx="-0.666176" ny="-0.587902" nz="0.45889" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.369915" y="0.238358" z="3.84327" r="1" g="1" b="1" a="1" nx="0.711243" ny="-0.667361" nz="0.220822" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.388709" y="0.422391" z="4.21476" r="1" g="1" b="1" a="1" nx="-0.666176" ny="-0.587902" nz="0.45889" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.324857" y="0.239344" z="3.84875" r="1" g="1" b="1" a="1" nx="-0.679029" ny="-0.62539" nz="0.384457" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.368568" y="0.279787" z="3.82475" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.634493" nz="-0.362688" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.425373" y="0.454967" z="4.19027" r="1" g="1" b="1" a="1" nx="0.67137" ny="0.600649" nz="-0.434146" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.426858" y="0.420589" z="4.20812" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.664002" nz="0.224797" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.368568" y="0.279787" z="3.82475" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.634493" nz="-0.362688" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.426858" y="0.420589" z="4.20812" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.664002" nz="0.224797" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.369915" y="0.238358" z="3.84327" r="1" g="1" b="1" a="1" nx="0.711243" ny="-0.667361" nz="0.220822" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.323511" y="0.280773" z="3.83023" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.653517" nz="-0.18526" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.387223" y="0.456769" z="4.19691" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.655563" nz="-0.18398" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.425373" y="0.454967" z="4.19027" r="1" g="1" b="1" a="1" nx="0.67137" ny="0.600649" nz="-0.434146" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.323511" y="0.280773" z="3.83023" r="1" g="1" b="1" a="1" nx="-0.73389" ny="0.653517" nz="-0.18526" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.425373" y="0.454967" z="4.19027" r="1" g="1" b="1" a="1" nx="0.67137" ny="0.600649" nz="-0.434146" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.368568" y="0.279787" z="3.82475" r="1" g="1" b="1" a="1" nx="0.682551" ny="0.634493" nz="-0.362688" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.388709" y="0.422391" z="4.21476" r="1" g="1" b="1" a="1" nx="-0.666176" ny="-0.587902" nz="0.45889" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.484556" y="0.646358" z="4.59778" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.533816" nz="0.55053" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.48291" y="0.669835" z="4.58267" r="1" g="1" b="1" a="1" nx="-0.736628" ny="0.652906" nz="-0.176332" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.388709" y="0.422391" z="4.21476" r="1" g="1" b="1" a="1" nx="-0.666176" ny="-0.587902" nz="0.45889" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.48291" y="0.669835" z="4.58267" r="1" g="1" b="1" a="1" nx="-0.736628" ny="0.652906" nz="-0.176332" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.387223" y="0.456769" z="4.19691" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.655563" nz="-0.18398" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.426858" y="0.420589" z="4.20812" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.664002" nz="0.224797" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.511531" y="0.64379" z="4.59086" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.663528" nz="0.236767" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.484556" y="0.646358" z="4.59778" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.533816" nz="0.55053" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.426858" y="0.420589" z="4.20812" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.664002" nz="0.224797" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.484556" y="0.646358" z="4.59778" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.533816" nz="0.55053" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.388709" y="0.422391" z="4.21476" r="1" g="1" b="1" a="1" nx="-0.666176" ny="-0.587902" nz="0.45889" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.425373" y="0.454967" z="4.19027" r="1" g="1" b="1" a="1" nx="0.67137" ny="0.600649" nz="-0.434146" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.509886" y="0.667267" z="4.57574" r="1" g="1" b="1" a="1" nx="0.652994" ny="0.55361" nz="-0.516832" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.511531" y="0.64379" z="4.59086" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.663528" nz="0.236767" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.425373" y="0.454967" z="4.19027" r="1" g="1" b="1" a="1" nx="0.67137" ny="0.600649" nz="-0.434146" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.511531" y="0.64379" z="4.59086" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.663528" nz="0.236767" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.426858" y="0.420589" z="4.20812" r="1" g="1" b="1" a="1" nx="0.71314" ny="-0.664002" nz="0.224797" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.387223" y="0.456769" z="4.19691" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.655563" nz="-0.18398" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.48291" y="0.669835" z="4.58267" r="1" g="1" b="1" a="1" nx="-0.736628" ny="0.652906" nz="-0.176332" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.509886" y="0.667267" z="4.57574" r="1" g="1" b="1" a="1" nx="0.652994" ny="0.55361" nz="-0.516832" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.387223" y="0.456769" z="4.19691" r="1" g="1" b="1" a="1" nx="-0.732385" ny="0.655563" nz="-0.18398" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.509886" y="0.667267" z="4.57574" r="1" g="1" b="1" a="1" nx="0.652994" ny="0.55361" nz="-0.516832" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.425373" y="0.454967" z="4.19027" r="1" g="1" b="1" a="1" nx="0.67137" ny="0.600649" nz="-0.434146" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.484556" y="0.646358" z="4.59778" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.533816" nz="0.55053" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.588022" y="0.84697" z="4.87089" r="1" g="1" b="1" a="1" nx="-0.559536" ny="-0.384691" nz="0.73412" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.585874" y="0.85935" z="4.85918" r="1" g="1" b="1" a="1" nx="-0.722537" ny="0.680333" nz="-0.122829" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.484556" y="0.646358" z="4.59778" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.533816" nz="0.55053" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.585874" y="0.85935" z="4.85918" r="1" g="1" b="1" a="1" nx="-0.722537" ny="0.680333" nz="-0.122829" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.48291" y="0.669835" z="4.58267" r="1" g="1" b="1" a="1" nx="-0.736628" ny="0.652906" nz="-0.176332" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.511531" y="0.64379" z="4.59086" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.663528" nz="0.236767" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.603516" y="0.843484" z="4.86436" r="1" g="1" b="1" a="1" nx="0.721925" ny="-0.624979" nz="0.297027" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.588022" y="0.84697" z="4.87089" r="1" g="1" b="1" a="1" nx="-0.559536" ny="-0.384691" nz="0.73412" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.511531" y="0.64379" z="4.59086" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.663528" nz="0.236767" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.588022" y="0.84697" z="4.87089" r="1" g="1" b="1" a="1" nx="-0.559536" ny="-0.384691" nz="0.73412" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.484556" y="0.646358" z="4.59778" r="1" g="1" b="1" a="1" nx="-0.641839" ny="-0.533816" nz="0.55053" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.509886" y="0.667267" z="4.57574" r="1" g="1" b="1" a="1" nx="0.652994" ny="0.55361" nz="-0.516832" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.601368" y="0.855863" z="4.85265" r="1" g="1" b="1" a="1" nx="0.624972" ny="0.495101" nz="-0.60356" u="0.908889" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.603516" y="0.843484" z="4.86436" r="1" g="1" b="1" a="1" nx="0.721925" ny="-0.624979" nz="0.297027" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.509886" y="0.667267" z="4.57574" r="1" g="1" b="1" a="1" nx="0.652994" ny="0.55361" nz="-0.516832" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.603516" y="0.843484" z="4.86436" r="1" g="1" b="1" a="1" nx="0.721925" ny="-0.624979" nz="0.297027" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.511531" y="0.64379" z="4.59086" r="1" g="1" b="1" a="1" nx="0.709698" ny="-0.663528" nz="0.236767" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.48291" y="0.669835" z="4.58267" r="1" g="1" b="1" a="1" nx="-0.736628" ny="0.652906" nz="-0.176332" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.585874" y="0.85935" z="4.85918" r="1" g="1" b="1" a="1" nx="-0.722537" ny="0.680333" nz="-0.122829" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.601368" y="0.855863" z="4.85265" r="1" g="1" b="1" a="1" nx="0.624972" ny="0.495101" nz="-0.60356" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.48291" y="0.669835" z="4.58267" r="1" g="1" b="1" a="1" nx="-0.736628" ny="0.652906" nz="-0.176332" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.601368" y="0.855863" z="4.85265" r="1" g="1" b="1" a="1" nx="0.624972" ny="0.495101" nz="-0.60356" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.509886" y="0.667267" z="4.57574" r="1" g="1" b="1" a="1" nx="0.652994" ny="0.55361" nz="-0.516832" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.585874" y="0.85935" z="4.85918" r="1" g="1" b="1" a="1" nx="-0.722537" ny="0.680333" nz="-0.122829" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.627013" y="0.90332" z="4.91073" r="1" g="1" b="1" a="1" nx="0.412583" ny="0.662615" nz="0.625073" u="0.982595" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.601368" y="0.855863" z="4.85265" r="1" g="1" b="1" a="1" nx="0.624972" ny="0.495101" nz="-0.60356" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.603516" y="0.843484" z="4.86436" r="1" g="1" b="1" a="1" nx="0.721925" ny="-0.624979" nz="0.297027" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.627013" y="0.90332" z="4.91073" r="1" g="1" b="1" a="1" nx="0.412583" ny="0.662615" nz="0.625073" u="0.938832" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.588022" y="0.84697" z="4.87089" r="1" g="1" b="1" a="1" nx="-0.559536" ny="-0.384691" nz="0.73412" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.588022" y="0.84697" z="4.87089" r="1" g="1" b="1" a="1" nx="-0.559536" ny="-0.384691" nz="0.73412" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.627013" y="0.90332" z="4.91073" r="1" g="1" b="1" a="1" nx="0.412583" ny="0.662615" nz="0.625073" u="0.961889" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.585874" y="0.85935" z="4.85918" r="1" g="1" b="1" a="1" nx="-0.722537" ny="0.680333" nz="-0.122829" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.601368" y="0.855863" z="4.85265" r="1" g="1" b="1" a="1" nx="0.624972" ny="0.495101" nz="-0.60356" u="0.908889" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.627013" y="0.90332" z="4.91073" r="1" g="1" b="1" a="1" nx="0.412583" ny="0.662615" nz="0.625073" u="0.917771" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.603516" y="0.843484" z="4.86436" r="1" g="1" b="1" a="1" nx="0.721925" ny="-0.624979" nz="0.297027" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.318343" y="0.109374" z="3.4879" r="1" g="1" b="1" a="1" nx="-0.237961" ny="0.896364" nz="-0.37404" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.410936" y="0.417835" z="4.1682" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.860795" nz="-0.444854" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.18168" y="-0.0240298" z="3.81816" r="1" g="1" b="1" a="1" nx="0.242868" ny="0.826258" nz="-0.508244" u="0.887832" v="0.326532">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.410936" y="0.417835" z="4.1682" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.860795" nz="-0.444854" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.318343" y="0.109374" z="3.4879" r="1" g="1" b="1" a="1" nx="-0.237961" ny="0.896364" nz="-0.37404" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.247443" y="-0.275009" z="4.12139" r="1" g="1" b="1" a="1" nx="-0.678144" ny="0.66548" nz="-0.31186" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="1.19744" y="0.51213" z="4.57095" r="1" g="1" b="1" a="1" nx="0.16933" ny="0.801928" nz="-0.572921" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.18168" y="-0.0240298" z="3.81816" r="1" g="1" b="1" a="1" nx="0.242868" ny="0.826258" nz="-0.508244" u="0.887832" v="0.326532">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.410936" y="0.417835" z="4.1682" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.860795" nz="-0.444854" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.247443" y="-0.275009" z="4.12139" r="1" g="1" b="1" a="1" nx="-0.678144" ny="0.66548" nz="-0.31186" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.139097" y="0.277408" z="4.85454" r="1" g="1" b="1" a="1" nx="-0.617023" ny="0.700761" nz="-0.358074" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.410936" y="0.417835" z="4.1682" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.860795" nz="-0.444854" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.410936" y="0.417835" z="4.1682" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.860795" nz="-0.444854" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.479995" y="0.614284" z="4.53376" r="1" g="1" b="1" a="1" nx="-0.250453" ny="0.849081" nz="-0.465118" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.19744" y="0.51213" z="4.57095" r="1" g="1" b="1" a="1" nx="0.16933" ny="0.801928" nz="-0.572921" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.479995" y="0.614284" z="4.53376" r="1" g="1" b="1" a="1" nx="-0.250453" ny="0.849081" nz="-0.465118" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.410936" y="0.417835" z="4.1682" r="1" g="1" b="1" a="1" nx="-0.24726" ny="0.860795" nz="-0.444854" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.139097" y="0.277408" z="4.85454" r="1" g="1" b="1" a="1" nx="-0.617023" ny="0.700761" nz="-0.358074" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.479995" y="0.614284" z="4.53376" r="1" g="1" b="1" a="1" nx="-0.250453" ny="0.849081" nz="-0.465118" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.645013" y="0.946135" z="4.97934" r="1" g="1" b="1" a="1" nx="-0.190969" ny="0.819816" nz="-0.539845" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.19744" y="0.51213" z="4.57095" r="1" g="1" b="1" a="1" nx="0.16933" ny="0.801928" nz="-0.572921" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.645013" y="0.946135" z="4.97934" r="1" g="1" b="1" a="1" nx="-0.190969" ny="0.819816" nz="-0.539845" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.479995" y="0.614284" z="4.53376" r="1" g="1" b="1" a="1" nx="-0.250453" ny="0.849081" nz="-0.465118" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.139097" y="0.277408" z="4.85454" r="1" g="1" b="1" a="1" nx="-0.617023" ny="0.700761" nz="-0.358074" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.403855" y="0.419687" z="4.16828" r="1" g="1" b="1" a="1" nx="0.968208" ny="0.075306" nz="-0.238542" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.318343" y="0.109374" z="3.4879" r="1" g="1" b="1" a="1" nx="0.964479" ny="0.172626" nz="-0.19995" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.15108" y="1.02642" z="3.47282" r="1" g="1" b="1" a="1" nx="0.959285" ny="0.0946124" nz="-0.266123" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.15108" y="1.02642" z="3.47282" r="1" g="1" b="1" a="1" nx="0.959285" ny="0.0946124" nz="-0.266123" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.42551" y="1.29834" z="4.31256" r="1" g="1" b="1" a="1" nx="0.954424" ny="0.00111017" nz="-0.298451" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.403855" y="0.419687" z="4.16828" r="1" g="1" b="1" a="1" nx="0.968208" ny="0.075306" nz="-0.238542" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.47353" y="0.615975" z="4.53384" r="1" g="1" b="1" a="1" nx="0.96752" ny="-0.0137697" nz="-0.25242" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.403855" y="0.419687" z="4.16828" r="1" g="1" b="1" a="1" nx="0.968208" ny="0.075306" nz="-0.238542" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.42551" y="1.29834" z="4.31256" r="1" g="1" b="1" a="1" nx="0.954424" ny="0.00111017" nz="-0.298451" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.64614" y="0.945839" z="4.97933" r="1" g="1" b="1" a="1" nx="0.94171" ny="-0.041975" nz="-0.333796" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.47353" y="0.615975" z="4.53384" r="1" g="1" b="1" a="1" nx="0.96752" ny="-0.0137697" nz="-0.25242" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.42551" y="1.29834" z="4.31256" r="1" g="1" b="1" a="1" nx="0.954424" ny="0.00111017" nz="-0.298451" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.368501" y="-0.054093" z="3.50155" r="1" g="1" b="1" a="1" nx="0.952979" ny="-0.0358605" nz="0.300906" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.253053" y="-0.0515363" z="3.86747" r="1" g="1" b="1" a="1" nx="0.939872" ny="-0.0354107" nz="0.339686" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.221231" y="-0.0828224" z="3.85661" r="1" g="1" b="1" a="1" nx="-0.0223786" ny="-0.999679" nz="0.0118895" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.368501" y="-0.054093" z="3.50155" r="1" g="1" b="1" a="1" nx="0.952979" ny="-0.0358605" nz="0.300906" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.221231" y="-0.0828224" z="3.85661" r="1" g="1" b="1" a="1" nx="-0.0223786" ny="-0.999679" nz="0.0118895" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.331492" y="-0.0899393" z="3.49077" r="1" g="1" b="1" a="1" nx="-0.0386548" ny="-0.999222" nz="0.00782816" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.334221" y="-0.0155476" z="3.49106" r="1" g="1" b="1" a="1" nx="0.0342974" ny="0.999269" nz="0.0168777" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.223578" y="-0.0179149" z="3.85697" r="1" g="1" b="1" a="1" nx="0.0498725" ny="0.998493" nz="0.0229223" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.253053" y="-0.0515363" z="3.86747" r="1" g="1" b="1" a="1" nx="0.939872" ny="-0.0354107" nz="0.339686" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.334221" y="-0.0155476" z="3.49106" r="1" g="1" b="1" a="1" nx="0.0342974" ny="0.999269" nz="0.0168777" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.253053" y="-0.0515363" z="3.86747" r="1" g="1" b="1" a="1" nx="0.939872" ny="-0.0354107" nz="0.339686" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.368501" y="-0.054093" z="3.50155" r="1" g="1" b="1" a="1" nx="0.952979" ny="-0.0358605" nz="0.300906" u="0.951531" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.297212" y="-0.051394" z="3.48029" r="1" g="1" b="1" a="1" nx="-0.960154" ny="0.0365878" nz="-0.277066" u="0.908889" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.191755" y="-0.0492011" z="3.84612" r="1" g="1" b="1" a="1" nx="-0.947666" ny="0.0365219" nz="-0.317166" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.223578" y="-0.0179149" z="3.85697" r="1" g="1" b="1" a="1" nx="0.0498725" ny="0.998493" nz="0.0229223" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.297212" y="-0.051394" z="3.48029" r="1" g="1" b="1" a="1" nx="-0.960154" ny="0.0365878" nz="-0.277066" u="0.908889" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.223578" y="-0.0179149" z="3.85697" r="1" g="1" b="1" a="1" nx="0.0498725" ny="0.998493" nz="0.0229223" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.334221" y="-0.0155476" z="3.49106" r="1" g="1" b="1" a="1" nx="0.0342974" ny="0.999269" nz="0.0168777" u="0.930256" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.331492" y="-0.0899393" z="3.49077" r="1" g="1" b="1" a="1" nx="-0.0386548" ny="-0.999222" nz="0.00782816" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.221231" y="-0.0828224" z="3.85661" r="1" g="1" b="1" a="1" nx="-0.0223786" ny="-0.999679" nz="0.0118895" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.191755" y="-0.0492011" z="3.84612" r="1" g="1" b="1" a="1" nx="-0.947666" ny="0.0365219" nz="-0.317166" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.331492" y="-0.0899393" z="3.49077" r="1" g="1" b="1" a="1" nx="-0.0386548" ny="-0.999222" nz="0.00782816" u="0.972813" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.191755" y="-0.0492011" z="3.84612" r="1" g="1" b="1" a="1" nx="-0.947666" ny="0.0365219" nz="-0.317166" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.297212" y="-0.051394" z="3.48029" r="1" g="1" b="1" a="1" nx="-0.960154" ny="0.0365878" nz="-0.277066" u="0.994186" v="0.961422">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.253053" y="-0.0515363" z="3.86747" r="1" g="1" b="1" a="1" nx="0.939872" ny="-0.0354107" nz="0.339686" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0945728" y="-0.0483918" z="4.25531" r="1" g="1" b="1" a="1" nx="0.907902" ny="-0.0350448" nz="0.417716" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0682519" y="-0.0751232" z="4.24389" r="1" g="1" b="1" a="1" nx="-0.0248251" ny="-0.999603" nz="0.0133389" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.253053" y="-0.0515363" z="3.86747" r="1" g="1" b="1" a="1" nx="0.939872" ny="-0.0354107" nz="0.339686" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0682519" y="-0.0751232" z="4.24389" r="1" g="1" b="1" a="1" nx="-0.0248251" ny="-0.999603" nz="0.0133389" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.221231" y="-0.0828224" z="3.85661" r="1" g="1" b="1" a="1" nx="-0.0223786" ny="-0.999679" nz="0.0118895" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.223578" y="-0.0179149" z="3.85697" r="1" g="1" b="1" a="1" nx="0.0498725" ny="0.998493" nz="0.0229223" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0702258" y="-0.0197001" z="4.24427" r="1" g="1" b="1" a="1" nx="0.0463503" ny="0.998555" nz="0.0271966" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0945728" y="-0.0483918" z="4.25531" r="1" g="1" b="1" a="1" nx="0.907902" ny="-0.0350448" nz="0.417716" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.223578" y="-0.0179149" z="3.85697" r="1" g="1" b="1" a="1" nx="0.0498725" ny="0.998493" nz="0.0229223" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0945728" y="-0.0483918" z="4.25531" r="1" g="1" b="1" a="1" nx="0.907902" ny="-0.0350448" nz="0.417716" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.253053" y="-0.0515363" z="3.86747" r="1" g="1" b="1" a="1" nx="0.939872" ny="-0.0354107" nz="0.339686" u="0.951531" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.191755" y="-0.0492011" z="3.84612" r="1" g="1" b="1" a="1" nx="-0.947666" ny="0.0365219" nz="-0.317166" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.043905" y="-0.0464315" z="4.23285" r="1" g="1" b="1" a="1" nx="-0.919348" ny="0.0356736" nz="-0.391825" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0702258" y="-0.0197001" z="4.24427" r="1" g="1" b="1" a="1" nx="0.0463503" ny="0.998555" nz="0.0271966" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.191755" y="-0.0492011" z="3.84612" r="1" g="1" b="1" a="1" nx="-0.947666" ny="0.0365219" nz="-0.317166" u="0.908889" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0702258" y="-0.0197001" z="4.24427" r="1" g="1" b="1" a="1" nx="0.0463503" ny="0.998555" nz="0.0271966" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.223578" y="-0.0179149" z="3.85697" r="1" g="1" b="1" a="1" nx="0.0498725" ny="0.998493" nz="0.0229223" u="0.930256" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.221231" y="-0.0828224" z="3.85661" r="1" g="1" b="1" a="1" nx="-0.0223786" ny="-0.999679" nz="0.0118895" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0682519" y="-0.0751232" z="4.24389" r="1" g="1" b="1" a="1" nx="-0.0248251" ny="-0.999603" nz="0.0133389" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.043905" y="-0.0464315" z="4.23285" r="1" g="1" b="1" a="1" nx="-0.919348" ny="0.0356736" nz="-0.391825" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.221231" y="-0.0828224" z="3.85661" r="1" g="1" b="1" a="1" nx="-0.0223786" ny="-0.999679" nz="0.0118895" u="0.972813" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.043905" y="-0.0464315" z="4.23285" r="1" g="1" b="1" a="1" nx="-0.919348" ny="0.0356736" nz="-0.391825" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.191755" y="-0.0492011" z="3.84612" r="1" g="1" b="1" a="1" nx="-0.947666" ny="0.0365219" nz="-0.317166" u="0.994186" v="0.759297">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0945728" y="-0.0483918" z="4.25531" r="1" g="1" b="1" a="1" nx="0.907902" ny="-0.0350448" nz="0.417716" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.115199" y="-0.0439648" z="4.66377" r="1" g="1" b="1" a="1" nx="0.85699" ny="-0.0332639" nz="0.514258" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.132939" y="-0.0632748" z="4.65315" r="1" g="1" b="1" a="1" nx="-0.0195629" ny="-0.999592" nz="0.0208151" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0945728" y="-0.0483918" z="4.25531" r="1" g="1" b="1" a="1" nx="0.907902" ny="-0.0350448" nz="0.417716" u="0.951531" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.132939" y="-0.0632748" z="4.65315" r="1" g="1" b="1" a="1" nx="-0.0195629" ny="-0.999592" nz="0.0208151" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0682519" y="-0.0751232" z="4.24389" r="1" g="1" b="1" a="1" nx="-0.0248251" ny="-0.999603" nz="0.0133389" u="0.972813" v="0.538804">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0702258" y="-0.0197001" z="4.24427" r="1" g="1" b="1" a="1" nx="0.0463503" ny="0.998555" nz="0.0271966" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.131571" y="-0.0232873" z="4.65353" r="1" g="1" b="1" a="1" nx="0.049" ny="0.998023" nz="0.039364" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.115199" y="-0.0439648" z="4.66377" r="1" g="1" b="1" a="1" nx="0.85699" ny="-0.0332639" nz="0.514258" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0702258" y="-0.0197001" z="4.24427" r="1" g="1" b="1" a="1" nx="0.0463503" ny="0.998555" nz="0.0271966" u="0.930256" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.115199" y="-0.0439648" z="4.66377" r="1" g="1" b="1" a="1" nx="0.85699" ny="-0.0332639" nz="0.514258" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0945728" y="-0.0483918" z="4.25531" r="1" g="1" b="1" a="1" nx="0.907902" ny="-0.0350448" nz="0.417716" u="0.951531" v="0.538813">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.043905" y="-0.0464315" z="4.23285" r="1" g="1" b="1" a="1" nx="-0.919348" ny="0.0356736" nz="-0.391825" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.149311" y="-0.0425973" z="4.64291" r="1" g="1" b="1" a="1" nx="-0.877086" ny="0.0356253" nz="-0.479011" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.131571" y="-0.0232873" z="4.65353" r="1" g="1" b="1" a="1" nx="0.049" ny="0.998023" nz="0.039364" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.043905" y="-0.0464315" z="4.23285" r="1" g="1" b="1" a="1" nx="-0.919348" ny="0.0356736" nz="-0.391825" u="0.908889" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.131571" y="-0.0232873" z="4.65353" r="1" g="1" b="1" a="1" nx="0.049" ny="0.998023" nz="0.039364" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0702258" y="-0.0197001" z="4.24427" r="1" g="1" b="1" a="1" nx="0.0463503" ny="0.998555" nz="0.0271966" u="0.930256" v="0.539266">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0682519" y="-0.0751232" z="4.24389" r="1" g="1" b="1" a="1" nx="-0.0248251" ny="-0.999603" nz="0.0133389" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.132939" y="-0.0632748" z="4.65315" r="1" g="1" b="1" a="1" nx="-0.0195629" ny="-0.999592" nz="0.0208151" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.149311" y="-0.0425973" z="4.64291" r="1" g="1" b="1" a="1" nx="-0.877086" ny="0.0356253" nz="-0.479011" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0682519" y="-0.0751232" z="4.24389" r="1" g="1" b="1" a="1" nx="-0.0248251" ny="-0.999603" nz="0.0133389" u="0.972813" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.149311" y="-0.0425973" z="4.64291" r="1" g="1" b="1" a="1" nx="-0.877086" ny="0.0356253" nz="-0.479011" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.043905" y="-0.0464315" z="4.23285" r="1" g="1" b="1" a="1" nx="-0.919348" ny="0.0356736" nz="-0.391825" u="0.994186" v="0.539257">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.115199" y="-0.0439648" z="4.66377" r="1" g="1" b="1" a="1" nx="0.85699" ny="-0.0332639" nz="0.514258" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.319214" y="-0.040523" z="4.95845" r="1" g="1" b="1" a="1" nx="0.702323" ny="-0.0305041" nz="0.711204" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.327957" y="-0.0524123" z="4.94929" r="1" g="1" b="1" a="1" nx="-0.0460857" ny="-0.996007" nz="0.076467" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.115199" y="-0.0439648" z="4.66377" r="1" g="1" b="1" a="1" nx="0.85699" ny="-0.0332639" nz="0.514258" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.327957" y="-0.0524123" z="4.94929" r="1" g="1" b="1" a="1" nx="-0.0460857" ny="-0.996007" nz="0.076467" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.132939" y="-0.0632748" z="4.65315" r="1" g="1" b="1" a="1" nx="-0.0195629" ny="-0.999592" nz="0.0208151" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.131571" y="-0.0232873" z="4.65353" r="1" g="1" b="1" a="1" nx="0.049" ny="0.998023" nz="0.039364" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.327248" y="-0.0278598" z="4.94968" r="1" g="1" b="1" a="1" nx="0.0157544" ny="0.994476" nz="0.103776" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.319214" y="-0.040523" z="4.95845" r="1" g="1" b="1" a="1" nx="0.702323" ny="-0.0305041" nz="0.711204" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.131571" y="-0.0232873" z="4.65353" r="1" g="1" b="1" a="1" nx="0.049" ny="0.998023" nz="0.039364" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.319214" y="-0.040523" z="4.95845" r="1" g="1" b="1" a="1" nx="0.702323" ny="-0.0305041" nz="0.711204" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.115199" y="-0.0439648" z="4.66377" r="1" g="1" b="1" a="1" nx="0.85699" ny="-0.0332639" nz="0.514258" u="0.951531" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.149311" y="-0.0425973" z="4.64291" r="1" g="1" b="1" a="1" nx="-0.877086" ny="0.0356253" nz="-0.479011" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.335991" y="-0.0397491" z="4.94052" r="1" g="1" b="1" a="1" nx="-0.820124" ny="0.0348599" nz="-0.571123" u="0.908889" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.327248" y="-0.0278598" z="4.94968" r="1" g="1" b="1" a="1" nx="0.0157544" ny="0.994476" nz="0.103776" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.149311" y="-0.0425973" z="4.64291" r="1" g="1" b="1" a="1" nx="-0.877086" ny="0.0356253" nz="-0.479011" u="0.908889" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.327248" y="-0.0278598" z="4.94968" r="1" g="1" b="1" a="1" nx="0.0157544" ny="0.994476" nz="0.103776" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.131571" y="-0.0232873" z="4.65353" r="1" g="1" b="1" a="1" nx="0.049" ny="0.998023" nz="0.039364" u="0.930256" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.132939" y="-0.0632748" z="4.65315" r="1" g="1" b="1" a="1" nx="-0.0195629" ny="-0.999592" nz="0.0208151" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.327957" y="-0.0524123" z="4.94929" r="1" g="1" b="1" a="1" nx="-0.0460857" ny="-0.996007" nz="0.076467" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.335991" y="-0.0397491" z="4.94052" r="1" g="1" b="1" a="1" nx="-0.820124" ny="0.0348599" nz="-0.571123" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.132939" y="-0.0632748" z="4.65315" r="1" g="1" b="1" a="1" nx="-0.0195629" ny="-0.999592" nz="0.0208151" u="0.972814" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.335991" y="-0.0397491" z="4.94052" r="1" g="1" b="1" a="1" nx="-0.820124" ny="0.0348599" nz="-0.571123" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.149311" y="-0.0425973" z="4.64291" r="1" g="1" b="1" a="1" nx="-0.877086" ny="0.0356253" nz="-0.479011" u="0.994186" v="0.297757">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.327957" y="-0.0524123" z="4.94929" r="1" g="1" b="1" a="1" nx="-0.0460857" ny="-0.996007" nz="0.076467" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.385442" y="-0.0393419" z="5.00364" r="1" g="1" b="1" a="1" nx="-0.729929" ny="0.0100229" nz="0.68345" u="0.982595" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.335991" y="-0.0397491" z="4.94052" r="1" g="1" b="1" a="1" nx="-0.820124" ny="0.0348599" nz="-0.571123" u="0.994186" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.327248" y="-0.0278598" z="4.94968" r="1" g="1" b="1" a="1" nx="0.0157544" ny="0.994476" nz="0.103776" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.385442" y="-0.0393419" z="5.00364" r="1" g="1" b="1" a="1" nx="-0.729929" ny="0.0100229" nz="0.68345" u="0.938832" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.319214" y="-0.040523" z="4.95845" r="1" g="1" b="1" a="1" nx="0.702323" ny="-0.0305041" nz="0.711204" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.319214" y="-0.040523" z="4.95845" r="1" g="1" b="1" a="1" nx="0.702323" ny="-0.0305041" nz="0.711204" u="0.951531" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.385442" y="-0.0393419" z="5.00364" r="1" g="1" b="1" a="1" nx="-0.729929" ny="0.0100229" nz="0.68345" u="0.961889" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.327957" y="-0.0524123" z="4.94929" r="1" g="1" b="1" a="1" nx="-0.0460857" ny="-0.996007" nz="0.076467" u="0.972814" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.335991" y="-0.0397491" z="4.94052" r="1" g="1" b="1" a="1" nx="-0.820124" ny="0.0348599" nz="-0.571123" u="0.908889" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.385442" y="-0.0393419" z="5.00364" r="1" g="1" b="1" a="1" nx="-0.729929" ny="0.0100229" nz="0.68345" u="0.917771" v="0.0811446">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.327248" y="-0.0278598" z="4.94968" r="1" g="1" b="1" a="1" nx="0.0157544" ny="0.994476" nz="0.103776" u="0.930256" v="0.110095">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.333431" y="-0.044386" z="3.4879" r="1" g="1" b="1" a="1" nx="-0.542062" ny="-0.820037" nz="-0.1836" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0803487" y="-0.0378691" z="4.206" r="1" g="1" b="1" a="1" nx="-0.513638" ny="-0.818256" nz="-0.258134" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.116539" y="0.759465" z="3.69748" r="1" g="1" b="1" a="1" nx="-0.812901" ny="-0.442347" nz="-0.378842" u="0.887832" v="0.326532">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0803487" y="-0.0378691" z="4.206" r="1" g="1" b="1" a="1" nx="-0.513638" ny="-0.818256" nz="-0.258134" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.333431" y="-0.044386" z="3.4879" r="1" g="1" b="1" a="1" nx="-0.542062" ny="-0.820037" nz="-0.1836" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="1.04143" y="-0.100074" z="4.10846" r="1" g="1" b="1" a="1" nx="-0.0758617" ny="-0.990359" nz="-0.115902" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.487429" y="0.576002" z="4.53601" r="1" g="1" b="1" a="1" nx="-0.750441" ny="-0.494522" nz="-0.438504" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.116539" y="0.759465" z="3.69748" r="1" g="1" b="1" a="1" nx="-0.812901" ny="-0.442347" nz="-0.378842" u="0.887832" v="0.326532">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0803487" y="-0.0378691" z="4.206" r="1" g="1" b="1" a="1" nx="-0.513638" ny="-0.818256" nz="-0.258134" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="1.04143" y="-0.100074" z="4.10846" r="1" g="1" b="1" a="1" nx="-0.0758617" ny="-0.990359" nz="-0.115902" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.595526" y="-0.227851" z="4.92037" r="1" g="1" b="1" a="1" nx="-0.145377" ny="-0.976103" nz="-0.161518" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0803487" y="-0.0378691" z="4.206" r="1" g="1" b="1" a="1" nx="-0.513638" ny="-0.818256" nz="-0.258134" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0803487" y="-0.0378691" z="4.206" r="1" g="1" b="1" a="1" nx="-0.513638" ny="-0.818256" nz="-0.258134" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.091817" y="-0.0394816" z="4.59521" r="1" g="1" b="1" a="1" nx="-0.504" ny="-0.817171" nz="-0.279673" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.487429" y="0.576002" z="4.53601" r="1" g="1" b="1" a="1" nx="-0.750441" ny="-0.494522" nz="-0.438504" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.091817" y="-0.0394816" z="4.59521" r="1" g="1" b="1" a="1" nx="-0.504" ny="-0.817171" nz="-0.279673" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0803487" y="-0.0378691" z="4.206" r="1" g="1" b="1" a="1" nx="-0.513638" ny="-0.818256" nz="-0.258134" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.595526" y="-0.227851" z="4.92037" r="1" g="1" b="1" a="1" nx="-0.145377" ny="-0.976103" nz="-0.161518" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.091817" y="-0.0394816" z="4.59521" r="1" g="1" b="1" a="1" nx="-0.504" ny="-0.817171" nz="-0.279673" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.425622" y="-0.0396519" z="5.07719" r="1" g="1" b="1" a="1" nx="-0.525654" ny="-0.76874" nz="-0.364317" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.487429" y="0.576002" z="4.53601" r="1" g="1" b="1" a="1" nx="-0.750441" ny="-0.494522" nz="-0.438504" u="0.853739" v="0.110357">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.425622" y="-0.0396519" z="5.07719" r="1" g="1" b="1" a="1" nx="-0.525654" ny="-0.76874" nz="-0.364317" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.091817" y="-0.0394816" z="4.59521" r="1" g="1" b="1" a="1" nx="-0.504" ny="-0.817171" nz="-0.279673" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.595526" y="-0.227851" z="4.92037" r="1" g="1" b="1" a="1" nx="-0.145377" ny="-0.976103" nz="-0.161518" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="0.0836391" y="-0.0443963" z="4.20718" r="1" g="1" b="1" a="1" nx="-0.706294" ny="0.629305" nz="-0.324229" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.333431" y="-0.044386" z="3.4879" r="1" g="1" b="1" a="1" nx="-0.774672" ny="0.572286" nz="-0.269022" u="0.651657" v="0.430285">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.254777" y="-0.762746" z="3.65354" r="1" g="1" b="1" a="1" nx="-0.716704" ny="0.604985" nz="-0.346883" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.254777" y="-0.762746" z="3.65354" r="1" g="1" b="1" a="1" nx="-0.716704" ny="0.604985" nz="-0.346883" u="0.412668" v="0.32653">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.590502" y="-0.563717" z="4.50326" r="1" g="1" b="1" a="1" nx="-0.645177" ny="0.654385" nz="-0.39437" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0836391" y="-0.0443963" z="4.20718" r="1" g="1" b="1" a="1" nx="-0.706294" ny="0.629305" nz="-0.324229" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.0888122" y="-0.0454418" z="4.59628" r="1" g="1" b="1" a="1" nx="-0.639676" ny="0.682622" nz="-0.35333" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="0.0836391" y="-0.0443963" z="4.20718" r="1" g="1" b="1" a="1" nx="-0.706294" ny="0.629305" nz="-0.324229" u="0.651659" v="0.247739">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.590502" y="-0.563717" z="4.50326" r="1" g="1" b="1" a="1" nx="-0.645177" ny="0.654385" nz="-0.39437" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+        <polygon>
+            <vertex x="-0.426144" y="-0.0386125" z="5.07701" r="1" g="1" b="1" a="1" nx="-0.606634" ny="0.66532" nz="-0.435138" u="0.650589" v="0.0152305">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.0888122" y="-0.0454418" z="4.59628" r="1" g="1" b="1" a="1" nx="-0.639676" ny="0.682622" nz="-0.35333" u="0.651659" v="0.149356">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+            <vertex x="-0.590502" y="-0.563717" z="4.50326" r="1" g="1" b="1" a="1" nx="-0.645177" ny="0.654385" nz="-0.39437" u="0.445062" v="0.110354">
+                <skin bone="Head" weight="1"/>
+            </vertex>
+        </polygon>
+    </polygons>
+</mesh>

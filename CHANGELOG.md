@@ -12,9 +12,14 @@ section when a release is cut.
 
 ## [Unreleased]
 
+### Added
+
+- Christmas looks through December: festive outfits and hats on units, hats on chickens, and decorations on buildings and rally points.
+- Let it snow, let it snow, let it snow
+
 ### Changed
 
-- The sea now ripples instead of looking veiny, with rougher water around Northern islands and calmer water around Tropical ones. Ground detail is also sharper.
+- The sea now ripples instead of looking veiny, with rougher water around Northern islands and calmer water around Tropical ones. Ground detail is also sharper. On Low graphical detail the ripples are off, so the game runs lighter on older computers.
 - Chieftain magic activation now starts immediately and takes priority over walking or attacking.
 - Peons rallied into a damaged quarters now enter it instead of repairing it.
 - You can now place a building on ground your own units are walking over. Units in the way step aside to the nearest free spot.
@@ -26,6 +31,7 @@ section when a release is cut.
 
 ### Fixed
 
+- Rally points now show their seasonal decorations, such as the Halloween pumpkins, and the decorations glow at night.
 - Fixed a crash at startup on some graphics cards, right after the game window opened.
 - On Archipelago maps, every island now has a shore ships can dock at. Sending a ship to a very small or steep island used to crash the game, and units landed there could get stuck.
 - On Archipelago maps, land connected to an island only diagonally now counts as part of that island, since units can walk across diagonal connections. Ships and computer players no longer treat it as a separate island.
@@ -33,6 +39,8 @@ section when a release is cut.
 - Fixed a crash when placing a ship near the edge of the map.
 - Fixed a crash in the Native campaign when the chieftain died while Thor was still talking.
 - Fixed a rare crash when a unit walked at the far edge of the map.
+- Changing the game speed from the Options menu during a single player game no longer sometimes leaves you unable to give orders or change the speed again.
+- Repeating an order now works once the units have stopped carrying it out. For example, peons that helped build a quarters can be sent inside as soon as it is finished, peons sent off to build can be sent back to the tree they were chopping, and a unit that just left a tower can be sent straight back in.
 
 ## [2.2.207] - 2026-10-31
 
