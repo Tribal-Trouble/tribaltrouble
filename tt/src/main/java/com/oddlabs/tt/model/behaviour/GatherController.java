@@ -97,7 +97,7 @@ public final class GatherController<S extends Supply> extends Controller {
             unit.getSupplyContainer().increaseSupply(-num_supplies, unit_supply_type);
             if (unit.getSupplyContainer().getNumSupplies() > 0) {
                 unit.popController();
-                unit.pushController(new EnterController(unit, building));
+                unit.pushGivenOrder(new EnterController(unit, building));
             } else
                 gather();
         } else if (!shouldGiveUp(State.DROPOFF.ordinal())) {
