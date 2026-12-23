@@ -19,6 +19,7 @@ import com.oddlabs.tt.gui.MenuButton;
 import com.oddlabs.tt.input.GameAction;
 import com.oddlabs.tt.input.InputEvent;
 import com.oddlabs.tt.input.InputPhase;
+import com.oddlabs.tt.landscape.WeatherConditions;
 import com.oddlabs.tt.landscape.WorldParameters;
 import com.oddlabs.tt.net.Client;
 import com.oddlabs.tt.net.GameNetwork;
@@ -313,7 +314,7 @@ public abstract class Menu extends CameraDelegate<Camera> {
                 .mapSize(game.getSize())
                 .maxBuildingCount(game.getMaxBuildingCount())
                 .ships(game.isShips())
-                .night(game.isNight())
+                .weather(new WeatherConditions(game.isNight(), WeatherConditions.Precip.NONE))
                 .build();
         // spotless:on
         Client client = new Client(null, network, gui, host_id, world_params,

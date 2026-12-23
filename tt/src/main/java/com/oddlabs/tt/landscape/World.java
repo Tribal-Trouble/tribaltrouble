@@ -44,7 +44,7 @@ public final class World {
     private final int max_unit_count;
     private final int max_building_count;
     private final boolean ships;
-    private boolean night;
+    private @NonNull WeatherConditions weather;
     private final @NonNull NotificationListener notification_listener;
 
     private final @NonNull Player @NonNull [] players;
@@ -192,7 +192,7 @@ public final class World {
         this.max_unit_count = world_params.getMaxUnitCount();
         this.max_building_count = world_params.getMaxBuildingCount();
         this.ships = world_params.isShipsEnabled();
-        this.night = world_params.isNight();
+        this.weather = world_params.getWeather();
         this.notification_listener = notification_listener;
         this.gamespeed = world_params.getInitialGameSpeed();
         this.map_size = world_params.getMapSize();
@@ -275,12 +275,12 @@ public final class World {
         return ships;
     }
 
-    public boolean isNight() {
-        return night;
+    public @NonNull WeatherConditions getWeather() {
+        return weather;
     }
 
     public void toggleNight() {
-        night = !night;
+        weather = weather.withNight(!weather.isNight());
     }
 
     public @NonNull NotificationListener getNotificationListener() {

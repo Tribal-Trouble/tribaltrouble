@@ -23,6 +23,7 @@ import com.oddlabs.tt.gui.GUIObject;
 import com.oddlabs.tt.gui.GUIRoot;
 import com.oddlabs.tt.gui.Group;
 import com.oddlabs.tt.gui.HorizButton;
+import com.oddlabs.tt.gui.IconToggleButton;
 import com.oddlabs.tt.gui.Label;
 import com.oddlabs.tt.gui.MouseButton;
 import com.oddlabs.tt.gui.OKButton;
@@ -36,9 +37,11 @@ import com.oddlabs.tt.gui.ScrollableGroup;
 import com.oddlabs.tt.gui.ScrollablePulldownMenu;
 import com.oddlabs.tt.gui.Skin;
 import com.oddlabs.tt.gui.Slider;
+import com.oddlabs.tt.gui.VerticalSeparator;
 import com.oddlabs.tt.guievent.ItemChosenListener;
 import com.oddlabs.tt.guievent.MouseClickListener;
 import com.oddlabs.tt.guievent.ValueListener;
+import com.oddlabs.tt.landscape.WeatherConditions;
 import com.oddlabs.tt.landscape.WorldParameters;
 import com.oddlabs.tt.model.GeometryRegistry;
 import com.oddlabs.tt.model.RacesResources;
@@ -77,6 +80,12 @@ public final class TerrainMenu extends Group {
     private static final int SLIDER_LENGTH = 250;
     private static final int BUTTON_WIDTH = 100;
     private static final int SLIDER_MAX_VALUE = 10;
+    private static final int WEATHER_BUTTON_SIZE = 48;
+    private static final String SUN_ICON = "/textures/gui/sun";
+    private static final String MOON_ICON = "/textures/gui/moon";
+    private static final String NORAIN_ICON = "/textures/gui/no_rain";
+    private static final String RAIN_ICON = "/textures/gui/rain";
+    private static final String SNOW_ICON = "/textures/gui/snow";
 
     private static final String SEED_CARDINALITY = "40000";
     private static final int SLIDER_CARDINALITY = 11;
@@ -102,7 +111,11 @@ public final class TerrainMenu extends Group {
     private final @NonNull PulldownMenu<Void> pulldown_size;
     private final @NonNull EditLine editline_name;
     private final @NonNull PulldownMenu<Void> pm_terrain_type;
-    private final @NonNull PulldownMenu<Void> pm_time_of_day;
+    private final @NonNull IconToggleButton button_day;
+    private final @NonNull IconToggleButton button_night;
+    private final @NonNull IconToggleButton button_norain;
+    private final @NonNull IconToggleButton button_rain;
+    private final @NonNull IconToggleButton button_snow;
     private final @NonNull Slider slider_hills;
     private final @NonNull Slider slider_vegetation;
     private final @NonNull Slider slider_supplies;
@@ -126,11 +139,10 @@ public final class TerrainMenu extends Group {
     private final @Nullable ModeAndPresetsPanel mode_and_presets;
     private final @NonNull ScrollablePulldownMenu<Void> pulldown_menu_slots;
     private static final int DEFAULT_PLAYER_COUNT = 6;
-    private static final int DAY = 0;
-    private static final int NIGHT = 1;
     private int player_count = DEFAULT_PLAYER_COUNT;
     private int seed;
     private AdvancedSettingsForm.@NonNull Values advanced_settings = AdvancedSettingsForm.Values.defaults();
+    private @NonNull WeatherConditions weather = WeatherConditions.DEFAULT;
     private @Nullable Preset current_preset;
     private boolean modified;
     private boolean apply_in_progress;
@@ -282,20 +294,47 @@ public final class TerrainMenu extends Group {
         pm_terrain_type.addItemChosenListener(new PulldownUpdateMapcodeListener());
         group_map_options.addChild(group_terrain_type);
 
-        // time of day
-        Group group_time_of_day = new Group();
-        Label label_time_of_day = new Label(i18n("time_of_day"), Skin.getSkin().getEditFont());
-        group_time_of_day.addChild(label_time_of_day);
-        pm_time_of_day = new PulldownMenu<>();
-        pm_time_of_day.addItem(new PulldownItem<>(i18n("day")));
-        pm_time_of_day.addItem(new PulldownItem<>(i18n("night")));
-        var pb_time_of_day = new PulldownButton<>(gui_root, pm_time_of_day, 0, 150);
-        group_time_of_day.addChild(pb_time_of_day);
-        label_time_of_day.place();
-        pb_time_of_day.place(label_time_of_day, RIGHT_MID);
-        group_time_of_day.compileCanvas();
-        pm_time_of_day.addItemChosenListener((_, _) -> markModified());
-        group_map_options.addChild(group_time_of_day);
+        // weather
+        Group group_weather = new Group();
+        Label label_weather = new Label(i18n("weather"), Skin.getSkin().getEditFont());
+        group_weather.addChild(label_weather);
+        button_day = new IconToggleButton(SUN_ICON, WEATHER_BUTTON_SIZE, !weather.isNight(), () -> i18n("day"));
+        button_day.addMouseClickListener((_, _, _, _) -> applyWeather(weather.withNight(false)));
+        group_weather.addChild(button_day);
+        button_night = new IconToggleButton(MOON_ICON, WEATHER_BUTTON_SIZE, weather.isNight(), () -> i18n("night"));
+        button_night.addMouseClickListener((_, _, _, _) -> applyWeather(weather.withNight(true)));
+        group_weather.addChild(button_night);
+        VerticalSeparator weather_separator = new VerticalSeparator();
+        group_weather.addChild(weather_separator);
+
+        button_norain = new IconToggleButton(NORAIN_ICON, WEATHER_BUTTON_SIZE,
+                weather.getPrecip() == WeatherConditions.Precip.NONE, () -> i18n("norain"));
+        button_norain.addMouseClickListener((_, _, _, _) -> applyWeather(new WeatherConditions(weather.isNight(),
+                WeatherConditions.Precip.NONE)));
+        group_weather.addChild(button_norain);
+
+        button_rain = new IconToggleButton(RAIN_ICON, WEATHER_BUTTON_SIZE,
+                weather.getPrecip() == WeatherConditions.Precip.RAIN, () -> i18n("rain"));
+        button_rain.addMouseClickListener((_, _, _, _) -> applyWeather(new WeatherConditions(weather.isNight(),
+                WeatherConditions.Precip.RAIN)));
+        group_weather.addChild(button_rain);
+
+        button_snow = new IconToggleButton(SNOW_ICON, WEATHER_BUTTON_SIZE,
+                weather.getPrecip() == WeatherConditions.Precip.SNOW, () -> i18n("snow"));
+        button_snow.addMouseClickListener((_, _, _, _) -> applyWeather(new WeatherConditions(weather.isNight(),
+                WeatherConditions.Precip.SNOW)));
+        group_weather.addChild(button_snow);
+
+        label_weather.place();
+        button_day.place(label_weather, RIGHT_MID);
+        button_night.place(button_day, RIGHT_MID);
+        weather_separator.place(button_night, RIGHT_MID, 10);
+        button_norain.place(weather_separator, RIGHT_MID, 10);
+        button_rain.place(button_norain, RIGHT_MID);
+        button_snow.place(button_rain, RIGHT_MID);
+
+        group_weather.compileCanvas();
+        group_map_options.addChild(group_weather);
 
         Group group_sliders = new Group();
         // hills
@@ -416,7 +455,10 @@ public final class TerrainMenu extends Group {
             group_size.place();
         }
         group_terrain_type.place(group_size, BOTTOM_RIGHT);
-        group_time_of_day.place(group_terrain_type, BOTTOM_RIGHT);
+        group_weather.place(group_terrain_type, BOTTOM_LEFT);
+        // The rows above line up on their right edges, which this narrower row would break, so align the labels.
+        group_weather.setPos(group_weather.getX() + label_terrain_type.getWidth() - label_weather.getWidth(),
+                group_weather.getY());
         group_map_options.compileCanvas();
         standard.addChild(group_map_options);
 
@@ -477,7 +519,9 @@ public final class TerrainMenu extends Group {
         if (!Renderer.isRegistered())
             pm_terrain_type.chooseItem(0);
         if (GeometryRegistry.isEventActive(GeometryRegistry.HALLOWEEN))
-            pm_time_of_day.chooseItem(NIGHT);
+            setWeather(weather.withNight(true));
+        if (GeometryRegistry.isEventActive(GeometryRegistry.XMAS))
+            setWeather(new WeatherConditions(weather.isNight(), WeatherConditions.Precip.SNOW));
 
         cb_rated.addCheckBoxListener(marked -> {
             // Rated games play with the default limits so ratings stay comparable.
@@ -492,6 +536,22 @@ public final class TerrainMenu extends Group {
             advanced_settings = values;
             markModified();
         }
+    }
+
+    private void applyWeather(@NonNull WeatherConditions values) {
+        if (values.isNight() != weather.isNight() || values.getPrecip() != weather.getPrecip()) {
+            setWeather(values);
+            markModified();
+        }
+    }
+
+    private void setWeather(@NonNull WeatherConditions values) {
+        weather = values;
+        button_day.setMarked(!values.isNight());
+        button_night.setMarked(values.isNight());
+        button_norain.setMarked(values.getPrecip() == WeatherConditions.Precip.NONE);
+        button_rain.setMarked(values.getPrecip() == WeatherConditions.Precip.RAIN);
+        button_snow.setMarked(values.getPrecip() == WeatherConditions.Precip.SNOW);
     }
 
     private void markModified() {
@@ -819,10 +879,6 @@ public final class TerrainMenu extends Group {
         return i == 0 ? 0 : 1;
     }
 
-    private boolean isNight() {
-        return pm_time_of_day.getChosenItemIndex() == NIGHT;
-    }
-
     private boolean isChosen(@NonNull PulldownMenu<Void> menu) {
         return menu.getChosenItemIndex() != 0;
     }
@@ -840,7 +896,6 @@ public final class TerrainMenu extends Group {
         int size = pulldown_size.getChosenItemIndex();
         // Archipelago islands are only reachable by ship, so it always plays with boats.
         boolean ships = Globals.SHIPS_ENABLED && (settings.ships() || ARCHIPELAGO[size]);
-        boolean night = isNight();
         if (multiplayer) {
             String game_name = editline_name.getContents();
             if (game_name.length() < Game.MIN_LENGTH) {
@@ -865,7 +920,7 @@ public final class TerrainMenu extends Group {
                     .initialUnitCount(settings.startingUnits())
                     .maxBuildingCount(settings.maxBuildings())
                     .ships(ships)
-                    .night(night)
+                    .night(weather.isNight())
                     .build();
             // spotless:on
         } else {
@@ -908,7 +963,7 @@ public final class TerrainMenu extends Group {
                 .mapSize(size)
                 .maxBuildingCount(settings.maxBuildings())
                 .ships(ships)
-                .night(night)
+                .weather(weather)
                 .build();
         // spotless:on
         GameNetwork game_network = Menu.startNewGame(network, gui_root,
@@ -1132,7 +1187,8 @@ public final class TerrainMenu extends Group {
                 .startingUnits(advanced_settings.startingUnits())
                 .maxBuildings(advanced_settings.maxBuildings())
                 .ships(advanced_settings.ships())
-                .night(isNight())
+                .night(weather.isNight())
+                .precip(weather.getPrecip().ordinal())
                 .build();
         // spotless:on
     }
@@ -1144,7 +1200,7 @@ public final class TerrainMenu extends Group {
         pm_gamespeed.chooseItem(clampIndex(world.getGamespeed(), pm_gamespeed.getSize()));
         pulldown_size.chooseItem(clampIndex(world.getIslandSize(), pulldown_size.getSize()));
         pm_terrain_type.chooseItem(clampIndex(world.getTerrainType(), pm_terrain_type.getSize()));
-        pm_time_of_day.chooseItem(world.isNight() ? 1 : 0);
+        setWeather(new WeatherConditions(world.isNight(), WeatherConditions.Precip.fromIndex(world.getPrecip())));
         slider_hills.setValue(world.getHills());
         slider_vegetation.setValue(world.getVegetation());
         slider_supplies.setValue(world.getSupplies());
@@ -1213,9 +1269,9 @@ public final class TerrainMenu extends Group {
         }
     }
 
-    /** Applies the settings a map code does not hold: the time of day and the advanced settings. */
+    /** Applies the settings a map code does not hold: the weather and the advanced settings. */
     public void applyWorldParameters(@NonNull WorldParameters params) {
-        pm_time_of_day.chooseItem(params.isNight() ? NIGHT : DAY);
+        setWeather(params.getWeather());
         applyAdvancedSettings(new AdvancedSettingsForm.Values(params.getMaxUnitCount(), params.getInitialUnitCount(),
                 params.getMaxBuildingCount(), params.isShipsEnabled()));
     }

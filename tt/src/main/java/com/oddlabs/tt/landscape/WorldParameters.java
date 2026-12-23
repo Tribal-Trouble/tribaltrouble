@@ -17,6 +17,7 @@ public final class WorldParameters implements Serializable {
     private final int max_building_count;
     private final boolean ships;
     private final boolean night;
+    private final byte precip;
 
     public WorldParameters(int initial_game_speed, @NonNull String map_code, int initial_unit_count,
             int max_unit_count) {
@@ -37,7 +38,8 @@ public final class WorldParameters implements Serializable {
         this.map_size = b.map_size;
         this.max_building_count = b.max_building_count;
         this.ships = b.ships;
-        this.night = b.night;
+        this.night = b.weather.isNight();
+        this.precip = (byte) b.weather.getPrecip().ordinal();
     }
 
     public static @NonNull Builder builder() {
@@ -72,8 +74,8 @@ public final class WorldParameters implements Serializable {
         return ships;
     }
 
-    public boolean isNight() {
-        return night;
+    public @NonNull WeatherConditions getWeather() {
+        return new WeatherConditions(night, WeatherConditions.Precip.fromIndex(precip));
     }
 
     public static final class Builder {
@@ -84,7 +86,7 @@ public final class WorldParameters implements Serializable {
         private int map_size = Game.SIZE_NONE;
         private int max_building_count = Game.DEFAULT_MAX_BUILDING_COUNT;
         private boolean ships;
-        private boolean night;
+        private @NonNull WeatherConditions weather = WeatherConditions.DEFAULT;
 
         private Builder() {
         }
@@ -124,8 +126,8 @@ public final class WorldParameters implements Serializable {
             return this;
         }
 
-        public @NonNull Builder night(boolean v) {
-            this.night = v;
+        public @NonNull Builder weather(@NonNull WeatherConditions v) {
+            this.weather = v;
             return this;
         }
 

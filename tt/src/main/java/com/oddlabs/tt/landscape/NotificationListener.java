@@ -17,6 +17,10 @@ public interface NotificationListener {
     default void unitExitedTower(@NonNull Building tower, @NonNull Unit unit) {
     }
 
+    /** A player's order reached the selectable. */
+    default void orderReceived(@NonNull Selectable<?> selectable) {
+    }
+
     default void registerTarget(@NonNull Target target) {
     }
 

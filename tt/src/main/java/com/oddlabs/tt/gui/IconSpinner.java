@@ -27,7 +27,7 @@ public abstract class IconSpinner extends GUIObject {
     private final @NonNull TextField label;
     private final @NonNull IconButton button_plus;
     private final @NonNull IconButton button_minus;
-    private final @NonNull WorldViewer viewer;
+    protected final @NonNull WorldViewer viewer;
     private @Nullable IconDisabler icon_disabler = null;
 
     private int text_count = 0;
