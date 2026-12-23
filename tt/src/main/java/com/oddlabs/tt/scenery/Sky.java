@@ -148,7 +148,7 @@ public final class Sky implements SceneRenderer, AutoCloseable {
 
             skyShader.setUniformMatrix4(SkyShader.Uniforms.MODEL_VIEW_MATRIX, false, modelView.current());
             skyShader.setUniform(SkyShader.Uniforms.SKY_COLOR, color.get(0), color.get(1), color.get(2), color.get(3));
-            skyShader.setUniform(SkyShader.Uniforms.NIGHT_FACTOR, world.isNight() ? 1.0f : 0.0f);
+            skyShader.setUniform(SkyShader.Uniforms.NIGHT_FACTOR, world.getWeather().isNight() ? 1.0f : 0.0f);
             skyShader.setUniform(SkyShader.Uniforms.RAYS_INTENSITY, context.isReflectionPass() ? 0.0f : 0.1f);
             var skyBodyDir = Globals.FAKE_SKY_BODY_DIRECTION;
             skyShader.setUniform(SkyShader.Uniforms.SKY_BODY_DIRECTION, skyBodyDir.x(), skyBodyDir.y(), skyBodyDir.z());
@@ -281,7 +281,7 @@ public final class Sky implements SceneRenderer, AutoCloseable {
         this.subdiv_axis = subdiv_axis;
         this.subdiv_height = subdiv_height;
         this.color = tex_env_color[terrain.ordinal()].get(BufferUtils.createFloatBuffer(4)).rewind();
-        TextureGenerator clouds_desc = new GeneratorClouds(terrain);
+        TextureGenerator clouds_desc = new GeneratorClouds(terrain, world.getWeather());
         clouds = Resources.findResource(clouds_desc);
         moon = Resources.findResource(new TextureFile("/textures/models/moon", GL11.GL_RGBA, GL11.GL_LINEAR,
                 GL11.GL_LINEAR, GL15.GL_CLAMP_TO_EDGE, GL15.GL_CLAMP_TO_EDGE));
