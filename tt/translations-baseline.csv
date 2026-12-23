@@ -154,6 +154,7 @@ form/CreditsForm,game_design_and_programming,GAME DESIGN & PROGRAMMING,SPILDESIG
 form/CreditsForm,3d_artwork_and_animation,3D ARTWORK & ANIMATION,3D GRAFIK & ANIMATION,3D-ART & ANIMATION,ANIMACIÓN Y DISEÑO 3D,3D ARTWORK & ANIMAZIONE,ARTE 3D & ANIMAÇÃO,GRAFIKA 3D I ANIMACJA
 form/CreditsForm,audio,AUDIO,LYD,AUDIO,AUDIO,AUDIO,ÁUDIO,DŹWIĘK
 form/CreditsForm,moon_texture,MOON TEXTURE,MÅNETEKSTUR,Mondtextur,TEXTURA LUNA,TEXTURE LUNA,TEXTURA DA LUA,TEKSTURA KSIĘŻYCA
+form/CreditsForm,weather_icons,WEATHER ICONS,,,,,,
 form/CreditsForm,programming,PROGRAMMING,PROGRAMMERING,PROGRAMMIERUNG,PROGRAMACIÓN,PROGRAMMAZIONE,PROGRAMAÇÃO,PROGRAMOWANIE
 form/CreditsForm,translations,TRANSLATIONS,OVERSÆTTELSER,ÜBERSETZUNGEN,TRADUCCIONES,TRADUZIONI,TRADUÇÕES,TŁUMACZENIE
 form/CreditsForm,community,COMMUNITY,FÆLLESSKAB,GEMEINSCHAFT,COMUNIDAD,COMUNITÀ,COMUNIDADE,SPOŁECZNOŚĆ
@@ -700,6 +701,10 @@ form/TerrainMenu,terrain_type,Terrain type:,Terræntype:,Geländeart:,Tipo de te
 form/TerrainMenu,time_of_day,Time of day:,Tidspunkt på dagen:,Uhrzeit:,Hora del día:,Ora del giorno:,Horário:,Pora dnia:
 form/TerrainMenu,day,Day,Dag,Tag,Día,Giorno,Dia,Dzień
 form/TerrainMenu,night,Night,Nat,Nacht,Noche,Notte,Noite,Noc
+form/TerrainMenu,weather,Weather:,,,,,,
+form/TerrainMenu,snow,Snow,,,,,,
+form/TerrainMenu,rain,Rain,,,,,,
+form/TerrainMenu,norain,Partially cloudy,,,,,,
 form/TerrainMenu,map_code,Map code:,Ø-kode,Kartencode:,Código del mapa:,Codice mappa:,Código do mapa:,Kod mapy:
 form/TerrainMenu,min,Min,Min,Min,Mínimo,Minimo,Min,Min.
 form/TerrainMenu,max,Max,Max,Max,Máximo,Massimo,Máx,Maks.
