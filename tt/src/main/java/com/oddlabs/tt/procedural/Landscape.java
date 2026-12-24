@@ -1293,6 +1293,7 @@ public final class Landscape {
             lower_bound -= interval_size;
             upper_bound -= interval_size;
         }
+        plants[plant_type] = Arrays.copyOf(plants[plant_type], i << 1);
         return place;
     }
 
