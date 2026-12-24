@@ -5,6 +5,7 @@ import com.oddlabs.tt.landscape.World;
 import com.oddlabs.tt.pathfinder.UnitGrid;
 import com.oddlabs.tt.procedural.Landscape;
 import com.oddlabs.tt.render.SpriteKey;
+import com.oddlabs.tt.resource.PlantPosition;
 import com.oddlabs.tt.util.BoundingBox;
 import com.oddlabs.util.LinkedList;
 import org.jspecify.annotations.NonNull;
@@ -108,18 +109,18 @@ public abstract class AbstractElementNode<T extends Element<T>> extends Bounding
         }
     }
 
-    public static void addPlants(@NonNull World world, float @NonNull [] @NonNull [] plants,
+    public static void addPlants(@NonNull World world, @NonNull List<@NonNull List<@NonNull PlantPosition>> plants,
             Landscape.@NonNull TerrainType terrain, int seed) {
         // Plants are render-only and must not draw from `world.getRandom()`; otherwise the simulation would depend on them.
         Random random = new Random(seed);
         int num_plants = 0;
-        for (int t = 0; t < plants.length; t++) {
-            num_plants += plants[t].length / 2;
-            for (int p = 0; p < plants[t].length >> 1; p++) {
+        for (int t = 0; t < plants.size(); t++) {
+            num_plants += plants.get(t).size();
+            for (PlantPosition position : plants.get(t)) {
                 double angle = random.nextDouble() * 2 * Math.PI;
                 float dir_x = (float) Math.cos(angle);
                 float dir_y = (float) Math.sin(angle);
-                new Plants(world, plants[t][2 * p], plants[t][2 * p + 1], dir_x, dir_y,
+                new Plants(world, position.x(), position.y(), dir_x, dir_y,
                         world.getLandscapeResources().getPlants()[terrain.ordinal()][t], 2, 0.6f);
             }
         }
