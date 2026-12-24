@@ -41,6 +41,7 @@ section when a release is cut.
 - Fixed a rare crash when a unit walked at the far edge of the map.
 - Changing the game speed from the Options menu during a single player game no longer sometimes leaves you unable to give orders or change the speed again.
 - Repeating an order now works once the units have stopped carrying it out. For example, peons that helped build a quarters can be sent inside as soon as it is finished, peons sent off to build can be sent back to the tree they were chopping, and a unit that just left a tower can be sent straight back in.
+- Fixed a large clump of plants piled up in one corner of every map. Plants also now face every direction instead of all roughly the same way.
 
 ## [2.2.207] - 2026-10-31
 

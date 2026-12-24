@@ -13,6 +13,7 @@ import com.oddlabs.tt.resource.DistanceFogInfo;
 import com.oddlabs.tt.resource.FogInfo;
 import com.oddlabs.tt.resource.GLByteImage;
 import com.oddlabs.tt.resource.GLIntImage;
+import com.oddlabs.tt.resource.PlantPosition;
 import com.oddlabs.tt.resource.StructureBlend;
 import com.oddlabs.util.Color;
 import com.oddlabs.util.Utils;
@@ -157,7 +158,7 @@ public final class Landscape {
     private byte @NonNull [] @NonNull [] water;
     private float @NonNull [] @NonNull [] player_locations;
     private int @NonNull [] @NonNull [] supply_locations;
-    private float @NonNull [] @NonNull [] plants;
+    private @NonNull List<@NonNull List<@NonNull PlantPosition>> plants;
     private byte @NonNull [] @NonNull [] ground;
 
     public Landscape(int num_players, int meters_per_world, @NonNull TerrainType terrain, float detail_alpha_value,
@@ -1142,7 +1143,7 @@ public final class Landscape {
         ProgressForm.progress(1 / 14f);
 
         // generate plant maps
-        plants = new float[NUM_PLANT_TYPES][max_plants << 1];
+        plants = new ArrayList<>(NUM_PLANT_TYPES);
         tree_channel.channelBrightest(palmtree_channel).brightness(.5f);
         noise.scaleFast(noise.width >> 1, noise.height >> 1).tileDouble();
 
@@ -1156,10 +1157,10 @@ public final class Landscape {
         Channel plants3 = plantsmap.copy().channelMultiply(noise.rotate(90));
         Channel plants4 = plantsmap.copy().channelMultiply(noise.rotate(90));
         Channel place = new Channel(unit_grids_per_world, unit_grids_per_world);
-        place = placePlants(plants1, place, 64, max_plants >> 2, 0);
-        place = placePlants(plants2, place, 64, max_plants >> 2, 1);
-        place = placePlants(plants3, place, 64, max_plants >> 2, 2);
-        place = placePlants(plants4, place, 64, max_plants >> 2, 3);
+        plants.add(placePlants(plants1, place, 64, max_plants >> 2));
+        plants.add(placePlants(plants2, place, 64, max_plants >> 2));
+        plants.add(placePlants(plants3, place, 64, max_plants >> 2));
+        plants.add(placePlants(plants4, place, 64, max_plants >> 2));
     }
 
     private @NonNull Channel generateShadowcast(@NonNull Vector3f light_direction) {
@@ -1254,25 +1255,26 @@ public final class Landscape {
     }
 
     // place plants on map
-    private @NonNull Channel placePlants(@NonNull Channel probability, @NonNull Channel place, int intervals,
-            int max_count, int plant_type) {
+    private @NonNull List<@NonNull PlantPosition> placePlants(@NonNull Channel probability, @NonNull Channel place,
+            int intervals, int max_count) {
         max_count = Math.min(probability.width * probability.height, max_count);
-        int i = 0;
+        List<PlantPosition> positions = new ArrayList<>();
         float interval_size = 1f / intervals;
         float upper_bound = 1f;
         float lower_bound = upper_bound - interval_size;
 
         // place plants
         out:
-        while (i < max_count && lower_bound > interval_size) {
+        while (positions.size() < max_count && lower_bound > interval_size) {
             for (int y = 2; y < probability.height - 2; y++) {
                 for (int x = 2; x < probability.width - 2; x++) {
                     float val = probability.getPixel(x, y);
                     if (val <= upper_bound && val > lower_bound && place.getPixel(x, y) < 2
                             && random.nextFloat() < .25) {
                         // place plant
-                        plants[plant_type][2 * i] = meters_per_height_unit * (x + random.nextFloat());
-                        plants[plant_type][2 * i + 1] = meters_per_height_unit * (y + random.nextFloat());
+                        float plant_x = meters_per_height_unit * (x + random.nextFloat());
+                        float plant_y = meters_per_height_unit * (y + random.nextFloat());
+                        positions.add(new PlantPosition(plant_x, plant_y));
 
                         place.putPixelWrap(x, y, place.getPixel(x, y) + 1f);
 
@@ -1285,15 +1287,14 @@ public final class Landscape {
                         }
                         */
 
-                        i++;
-                        if (i >= max_count) break out;
+                        if (positions.size() >= max_count) break out;
                     }
                 }
             }
             lower_bound -= interval_size;
             upper_bound -= interval_size;
         }
-        return place;
+        return positions;
     }
 
 
@@ -1551,7 +1552,7 @@ public final class Landscape {
         return list;
     }
 
-    public float[][] getPlants() {
+    public @NonNull List<@NonNull List<@NonNull PlantPosition>> getPlants() {
         return plants;
     }
 
