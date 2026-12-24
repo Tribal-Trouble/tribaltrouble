@@ -70,7 +70,7 @@ public abstract class AbstractElementNode<T extends Element<T>> extends Bounding
     }
 
     public static void buildSupplies(@NonNull World world, @NonNull List<int[]> iron_positions,
-            @NonNull List<int[]> rock_positions, float @NonNull [] @NonNull [] plants,
+            @NonNull List<int[]> rock_positions, List<List<float[]>> plants,
             Landscape.@NonNull TerrainType terrain) {
         buildRockSupplies(world, rock_positions);
         buildIronSupplies(world, iron_positions);
@@ -109,12 +109,13 @@ public abstract class AbstractElementNode<T extends Element<T>> extends Bounding
         }
     }
 
-    private static void addPlants(@NonNull World world, float @NonNull [] @NonNull [] plants,
+    private static void addPlants(@NonNull World world, List<List<float[]>> plants,
             Landscape.@NonNull TerrainType terrain) {
         int num_plants = 0;
-        for (int t = 0; t < plants.length; t++) {
-            num_plants += plants[t].length / 2;
-            for (int p = 0; p < plants[t].length >> 1; p++) {
+        for (int t = 0; t < plants.size(); t++) {
+            List<float[]> positions = plants.get(t);
+            num_plants += positions.size();
+            for (float[] position : positions) {
                 float dir_x = world.getRandom().nextFloat();
                 float dir_y = world.getRandom().nextFloat();
                 float len_sqr = dir_x * dir_x + dir_y * dir_y;
@@ -126,7 +127,7 @@ public abstract class AbstractElementNode<T extends Element<T>> extends Bounding
                     dir_x *= inv_len;
                     dir_y *= inv_len;
                 }
-                new Plants(world, plants[t][2 * p], plants[t][2 * p + 1], dir_x, dir_y,
+                new Plants(world, position[0], position[1], dir_x, dir_y,
                         world.getLandscapeResources().getPlants()[terrain.ordinal()][t], 2, 0.6f);
             }
         }

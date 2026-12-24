@@ -157,7 +157,7 @@ public final class Landscape {
     private byte @NonNull [] @NonNull [] water;
     private float @NonNull [] @NonNull [] player_locations;
     private int @NonNull [] @NonNull [] supply_locations;
-    private float @NonNull [] @NonNull [] plants;
+    private List<List<float[]>> plants;
     private byte @NonNull [] @NonNull [] ground;
 
     public Landscape(int num_players, int meters_per_world, @NonNull TerrainType terrain, float detail_alpha_value,
@@ -1142,7 +1142,10 @@ public final class Landscape {
         ProgressForm.progress(1 / 14f);
 
         // generate plant maps
-        plants = new float[NUM_PLANT_TYPES][max_plants << 1];
+        plants = new ArrayList<>(NUM_PLANT_TYPES);
+        for (int type = 0; type < NUM_PLANT_TYPES; type++) {
+            plants.add(new ArrayList<>());
+        }
         tree_channel.channelBrightest(palmtree_channel).brightness(.5f);
         noise.scaleFast(noise.width >> 1, noise.height >> 1).tileDouble();
 
@@ -1271,8 +1274,9 @@ public final class Landscape {
                     if (val <= upper_bound && val > lower_bound && place.getPixel(x, y) < 2
                             && random.nextFloat() < .25) {
                         // place plant
-                        plants[plant_type][2 * i] = meters_per_height_unit * (x + random.nextFloat());
-                        plants[plant_type][2 * i + 1] = meters_per_height_unit * (y + random.nextFloat());
+                        float plant_x = meters_per_height_unit * (x + random.nextFloat());
+                        float plant_y = meters_per_height_unit * (y + random.nextFloat());
+                        plants.get(plant_type).add(new float[]{plant_x, plant_y});
 
                         place.putPixelWrap(x, y, place.getPixel(x, y) + 1f);
 
@@ -1551,7 +1555,7 @@ public final class Landscape {
         return list;
     }
 
-    public float[][] getPlants() {
+    public List<List<float[]>> getPlants() {
         return plants;
     }
 
