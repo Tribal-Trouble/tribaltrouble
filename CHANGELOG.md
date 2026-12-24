@@ -40,7 +40,7 @@ section when a release is cut.
 - Fixed a crash in the Native campaign when the chieftain died while Thor was still talking.
 - Fixed a rare crash when a unit walked at the far edge of the map.
 - Changing the game speed from the Options menu during a single player game no longer sometimes leaves you unable to give orders or change the speed again.
-- Removing the plant singularity at the map's corner.
+- Repeating an order now works once the units have stopped carrying it out. For example, peons that helped build a quarters can be sent inside as soon as it is finished, peons sent off to build can be sent back to the tree they were chopping, and a unit that just left a tower can be sent straight back in.
 
 ## [2.2.207] - 2026-10-31
 

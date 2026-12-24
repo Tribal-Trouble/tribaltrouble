@@ -149,6 +149,11 @@ public final class WorldViewer implements Animated, AutoCloseable {
             }
 
             @Override
+            public void orderReceived(@NonNull Selectable<?> selectable) {
+                getPicker().orderReceived(selectable);
+            }
+
+            @Override
             public void registerTarget(@NonNull Target target) {
                 distributable_table.register(target);
             }

@@ -27,6 +27,12 @@ public abstract class Selectable<T extends Template> extends Model implements Ta
     private boolean dead;
     private boolean should_decide;
     private Behaviour.@NonNull State last = Behaviour.State.DONE;
+    /**
+     * Whether the selectable still carries out an order it was given; read only by the GUI, never by the
+     * simulation. The default controller gives itself orders only while it is alone on the stack, so its
+     * orders never set this.
+     */
+    private boolean obeying;
 
     private int grid_x;
     private int grid_y;
@@ -214,7 +220,24 @@ public abstract class Selectable<T extends Template> extends Model implements Ta
     public final void popController() {
         assert !isDead();
         controller_stack.removeLast();
+        forgetFinishedOrder();
         decide();
+    }
+
+    /** Pushes the controller of an order the selectable was given, rather than one it gives itself. */
+    public final void pushGivenOrder(@NonNull Controller controller) {
+        obeying = true;
+        pushController(controller);
+    }
+
+    public final boolean isObeyingOrder() {
+        return obeying;
+    }
+
+    private void forgetFinishedOrder() {
+        if (controller_stack.size() == 1) {
+            obeying = false;
+        }
     }
 
     public final void setBehaviour(@NonNull Behaviour behaviour) {
@@ -232,14 +255,19 @@ public abstract class Selectable<T extends Template> extends Model implements Ta
         Controller default_controller = controller_stack.getFirst();
         controller_stack.clear();
         controller_stack.add(default_controller);
+        obeying = false;
     }
 
     public final void initTarget(@Nullable Target target, @NonNull Action action, boolean aggressive) {
         assert !isDead();
+        owner.getWorld().getNotificationListener().orderReceived(this);
         if (target == null)
             return;
         clearControllerStack();
+        obeying = true;
         setTarget(target, action, aggressive);
+        // If setTarget pushed nothing, as when a unit is told to target itself, the order is already over.
+        forgetFinishedOrder();
     }
 
     protected abstract void setTarget(@NonNull Target target, @NonNull Action action, boolean aggressive);
