@@ -150,7 +150,7 @@ val renderImpactFont = tasks.register<JavaExec>("renderImpactFont") {
         outDir.get().file("impact_24.png")
     )
 
-    args = listOf(ttfFile.absolutePath, "24", "1024", "600", "2", fontInfoDir.get().asFile.absolutePath, outDir.get().asFile.absolutePath, fontTexClasspath, "…–—•°™∞␡␈c←↑→↓⌃⇧⌥⌘□")
+    args = listOf(ttfFile.absolutePath, "24", "1024", "1200", "2", fontInfoDir.get().asFile.absolutePath, outDir.get().asFile.absolutePath, fontTexClasspath, "…–—•°™∞␡␈c←↑→↓⌃⇧⌥⌘□")
     onlyIf { ttfFile.exists() }
 }
 
